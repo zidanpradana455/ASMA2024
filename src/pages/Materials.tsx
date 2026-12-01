@@ -15,7 +15,7 @@ function SearchField({value, onChange, label}: {value: string; onChange: (value:
 }
 
 function SourceNote() {
-  return <p className="library-source-note">Bahan belajar dari arsip ASMA. Dokumen dan video dibuka di tab baru; akses mengikuti izin pemilik sumber. Jika tautan tidak bisa dibuka, hubungi <a href="mailto:asmafkkmkugm@gmail.com">ASMA</a>.</p>;
+  return <p className="library-source-note">Dokumen dan video dibuka di tab baru pada sumber aslinya; akses mengikuti izin pemilik file. Jika tautan tidak bisa dibuka, minta akses langsung kepada pemilik file.</p>;
 }
 
 type Result = {resource: Resource; page: MaterialPage};
@@ -49,8 +49,8 @@ export function MaterialsHome() {
   const search = (q: string) => {const next = new URLSearchParams(params); q ? next.set('q', q) : next.delete('q'); setParams(next, {replace: true})};
   return <>
     <header className="library-heading"><div className="container">
-      <h1>Materi Ajar</h1>
-      <p className="serif">Bekal belajar, dari satu angkatan ke angkatan berikutnya.</p>
+      <h1>Sumber Belajar</h1>
+      <p className="serif">Checklist, PPT, dan video OSCE dalam satu tempat.</p>
       <p className="library-intro">Temukan buku Skills Lab, checklist, bahan tentir, dan video untuk persiapan OSCE.</p>
       <SearchField value={query} onChange={search} label="Cari topik di semua angkatan…"/>
     </div></header>
@@ -79,8 +79,6 @@ export function MaterialsHome() {
             <h2>Pilih stase, mulai belajar.</h2>
             <p>Buka fase OSCE, pilih stase, lalu pelajari topiknya lewat checklist, bahan tentir, dan video pendamping.</p>
             <Link className="text-link" to={materialPath(pages[0])}>Buka {pages[0].title} <ArrowUpRight size={18}/></Link>
-            <div className="library-aside-divider"/>
-            <p>Mencari jadwal tentir atau latihan bersama?</p><Link className="text-link" to="/timeline">Lihat timeline kegiatan <ArrowRight size={18}/></Link>
           </aside>
         </div>
       </>}
@@ -105,7 +103,7 @@ export function MaterialDetail() {
     if (value && value !== 'all') next.set(key, value); else next.delete(key);
     setParams(next, {replace});
   };
-  if (!page) return <div className="container library-empty"><h1>Materi tidak ditemukan</h1><p>Angkatan atau fase ini tidak ada di arsip.</p><Link className="button button-primary" to="/materi">Kembali ke Materi Ajar</Link></div>;
+  if (!page) return <div className="container library-empty"><h1>Materi tidak ditemukan</h1><p>Angkatan atau fase ini tidak ada di arsip.</p><Link className="button button-primary" to="/materi">Kembali ke Sumber Belajar</Link></div>;
   const directory = stationDirectory(page);
   const stations = filterStations(directory.stations, query, type);
   const general = directory.general.filter(resource => (type === 'all' || resource.type === type) && matchesResource(resource, query));

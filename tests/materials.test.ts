@@ -1,8 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
 import {materialPages, materialPath, materialRouteTitle, matchesResource, availableCount, type Resource} from '../src/lib/materials';
-import members from '../src/data/legacy-members.json';
+import {stationIcons} from '../src/components/StationDirectory';
 import {filterStations, stationCount, stationDirectory} from '../src/lib/stations';
 import stationIndex from '../src/data/material-stations.json';
 
@@ -16,11 +15,11 @@ test('station directory retains every source resource exactly once, including un
       const declared = [...entry.stations.flatMap(s => s.topics.flatMap(t => t.resourceIds)), ...entry.generalResourceIds];
       assert.deepEqual(declared.sort(), page.resources.map(r => r.id).sort(), 'No stale IDs or duplicated resources');
     }
-    for (const station of directory.stations) assert.ok(existsSync(`public/images/stations/${station.image}.webp`));
+    for (const station of directory.stations) assert.ok(stationIcons[station.image], `ikon untuk ${station.image}`);
   }
 });
 
-test('source station numbering differs by cohort and phase, and matching subjects reuse art', () => {
+test('source station numbering differs by cohort and phase, and matching subjects reuse the same icon', () => {
   const find = (year: string, phase = 'fase-1') => materialPages.find(p => p.cohort === year && p.phase === phase)!;
   for (const year of ['2021', '2022', '2023', '2024']) assert.equal(stationCount(find(year)), 14);
   assert.equal(stationCount(find('2020')), 12);
@@ -29,7 +28,7 @@ test('source station numbering differs by cohort and phase, and matching subject
   assert.equal(stationCount(find('2024', 'fase-2')), 0);
   const modern = stationDirectory(find('2024')).stations;
   const old = stationDirectory(find('2020')).stations;
-  assert.equal(modern[2].image, old[4].image, 'THT keeps the same illustration despite a different station number');
+  assert.equal(modern[2].image, old[4].image, 'THT keeps the same icon despite a different station number');
   assert.deepEqual(stationDirectory(find('2021')).stations.map(s => s.image), modern.map(s => s.image));
   assert.equal(modern[3].topics.filter(t => t.resources.some(r => r.type === 'checklist')).length, 4);
   assert.equal(modern[4].topics.filter(t => t.resources.some(r => r.type === 'checklist')).length, 4);
@@ -48,17 +47,6 @@ test('search and type filtering preserve station and topic context', () => {
   assert.equal(filterStations(stations, 'nonexistentxyz', 'all').length, 0);
   const missing = stationDirectory(materialPages.find(p => p.cohort === '2023' && p.phase === 'fase-1')!).stations;
   assert.ok(filterStations(missing, '', 'slides').every(s => s.topics.every(t => t.resources.every(r => !r.url))));
-});
-
-test('all four historical member cohorts have the source counts and local portraits', () => {
-  for (const [year, count] of Object.entries({'2020':20, '2021':21, '2022':20, '2023':21})) {
-    const cohort = members.filter(m => m.cohort === year);
-    assert.equal(cohort.length, count);
-    assert.equal(new Set(cohort.map(m => m.id)).size, count);
-    for (const member of cohort) assert.ok(existsSync('public'+member.image), member.image);
-  }
-  assert.equal(members.find(m => m.cohort === '2020' && m.id === 1)?.name, 'Alifta Faramesty K');
-  assert.equal(members.find(m => m.cohort === '2023' && m.id === 21)?.name, 'Ruth Aiko Siswanta');
 });
 
 test('source phase structure is complete and empty phases stay empty', () => {

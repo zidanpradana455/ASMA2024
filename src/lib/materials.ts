@@ -24,7 +24,7 @@ export function resourceProvider(url: string) {
   return 'Google Drive';
 }
 export function materialRouteTitle(pathname: string) {
-  if (pathname === '/materi' || pathname === '/materi/') return 'Materi Ajar';
+  if (pathname === '/materi' || pathname === '/materi/') return 'Sumber Belajar';
   const page = materialPages.find(p => materialPath(p) === pathname.replace(/\/$/, ''));
   return page ? `${page.title} · Kedokteran ${page.cohort}` : 'Halaman tidak ditemukan';
 }

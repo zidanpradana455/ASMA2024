@@ -287,3 +287,28 @@ a.k-row:hover .k-tag{color:var(--gold)}
  .peer-item{break-inside:avoid}
  *{color:#000!important;border-color:#999!important}
 }
+
+/* rubrik: deskriptor & catatan kompetensi */
+.draft-banner.ok span{background:transparent;color:var(--text);border:1px solid var(--border-hover)}
+.peer-dx{margin-top:6px;padding:10px 12px;border-left:2px solid var(--gold);color:var(--text);font-weight:600}
+.pi-more{margin:8px 0 0 48px}
+.pi-more summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.pi-more summary:hover{color:var(--gold)}
+.pi-more summary::-webkit-details-marker{display:none}
+.pi-more[open] summary{color:var(--gold)}
+.pi-more[open] summary svg{transform:rotate(180deg)}
+.pi-scale{display:grid;gap:4px;margin-top:4px}
+.pi-scale div{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 10px;border:1px solid var(--hair);font-size:13.5px;color:var(--text-2);line-height:1.55}
+.pi-scale div.on{border-color:var(--gold);color:var(--text)}
+.pi-scale dt{font-family:var(--font-mono);color:var(--gold)}
+.cnote{margin-top:6px;padding:12px 14px;border:1px solid var(--hair);background:color-mix(in srgb,var(--bg-2) 60%,transparent);font-size:13.5px;line-height:1.65;color:var(--text-2);max-height:420px;overflow:auto}
+.cnote h5{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px}
+.cnote h5:first-child{margin-top:0}
+.cnote p+p{margin-top:4px}
+.cnote strong{color:var(--text)}
+.cnote ol,.cnote ul{padding-left:20px;margin:4px 0}
+.cnote ol{list-style:decimal}.cnote ul{list-style:disc}
+@media (max-width:640px){.pi-more{margin-left:0}}
+@media print{.pi-more{display:none}}
+.pi-comp{display:block;margin-bottom:3px;font-size:10px}
+.pi-desc,.pi-scale dd{white-space:pre-line}

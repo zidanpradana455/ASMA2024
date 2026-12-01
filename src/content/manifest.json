@@ -1,0 +1,54 @@
+{
+  "abo-blood-grouping": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "airway-ett": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "apusan-darah": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-abdomen-anak": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-abdomen-dewasa": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-dermatovenerologi": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-kardiologi": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-mata": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-muskuloskeletal": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-neurologi": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-paru": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ipm-tht": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "radiologi-intermediate": {
+    "status": "draft",
+    "rubrics": 1
+  }
+}

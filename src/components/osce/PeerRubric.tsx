@@ -1,9 +1,10 @@
 import {useEffect, useMemo, useState} from 'react';
 import {AlertTriangle, Check, ChevronDown, Copy, Printer, RotateCcw, Save, Trash2} from 'lucide-react';
 import type {Osce, Rubric} from '../../data/osce/types';
-import {mmss, peerSummaryText, rubricScore} from '../../lib/scoring';
+import {descriptorFor, itemLevels, mmss, peerSummaryText, rubricScore} from '../../lib/scoring';
 import {addPeerRecord, removePeerRecord, useProgress} from '../../lib/progress';
 import {StationTimer, useStationTimer} from './StationTimer';
+import {CompetencyNote} from './CompetencyNote';
 
 export type RubricOption = {skillTitle: string; rubric: Rubric};
 
@@ -27,7 +28,6 @@ export function PeerRubric({osce, stationTitle, stationPath, options}: {osce: Os
   const score = useMemo(() => rubricScore(rubric, f, scores), [rubric, f, scores]);
   const kase = rubric.cases?.find(c => c.id === caseId);
   const globalLabel = f.globalRating?.options.find(o => o.value === global)?.label;
-  const range = Array.from({length: f.max - f.min + 1}, (_, i) => f.min + i);
 
   const summary = () => peerSummaryText({
     station: stationTitle, rubric: rubric.title, caseTitle: kase?.title, examiner, candidate,
@@ -45,7 +45,7 @@ export function PeerRubric({osce, stationTitle, stationPath, options}: {osce: Os
   const reset = () => { setScores({}); setGlobal(undefined); setNotes(''); setSaved(null); timer.reset(); };
 
   return <div className="peer">
-    {!rubric.official && <p className="draft-banner warn"><span>Bukan checklist resmi</span>{rubric.source}.</p>}
+    {rubric.official ? <p className="draft-banner ok"><span>Rubrik resmi</span>{rubric.source}.</p> : <p className="draft-banner warn"><span>Bukan checklist resmi</span>{rubric.source}.</p>}
     {f.pending && <p className="draft-banner"><span>Skala sementara</span>{f.description}</p>}
 
     <div className="peer-setup">
@@ -65,9 +65,11 @@ export function PeerRubric({osce, stationTitle, stationPath, options}: {osce: Os
       {rubric.scenario && <p>{rubric.scenario}</p>}
       {kase && <p className="peer-case"><b>{kase.title}.</b> {kase.prompt}</p>}
       {rubric.tasks && <ol className="peer-tasks">{rubric.tasks.map(t => <li key={t}>{t}</li>)}</ol>}
+      {kase?.diagnosis && <details className="peer-guide"><summary>Untuk penguji: diagnosis target <ChevronDown size={14}/></summary><p className="peer-dx">{kase.diagnosis}</p></details>}
       {kase?.patient && <details className="peer-guide"><summary>Panduan pasien simulasi <ChevronDown size={14}/></summary>
         <dl>{Object.entries(kase.patient).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? <ul>{v.map(x => <li key={x}>{x}</li>)}</ul> : v}</dd></div>)}</dl>
       </details>}
+      {rubric.casesNote && kase && <p className="note">{rubric.casesNote}</p>}
     </section>}
 
     <ol className="peer-items">
@@ -76,14 +78,21 @@ export function PeerRubric({osce, stationTitle, stationPath, options}: {osce: Os
         return <li key={it.id} className={`peer-item ${v !== undefined ? 'scored' : ''}`}>
           <div className="pi-head">
             <span className="pi-no">{String(n + 1).padStart(2, '0')}</span>
-            <div className="pi-name"><h4>{it.name}</h4>{it.step && <p>{it.step}</p>}</div>
+            <div className="pi-name">{it.competency && <span className="mono-label pi-comp">{it.competency}</span>}<h4>{it.name}</h4>{it.step && <p>{it.step}</p>}</div>
             <div className="pi-tags">{it.critical && <span className="critical">Critical</span>}{it.weight && it.weight !== 1 && <span className="weight">×{it.weight}</span>}</div>
           </div>
           <div className="pi-scores" role="radiogroup" aria-label={`Skor ${it.name}`}>
-            {range.map(s => <button key={s} role="radio" aria-checked={v === s} className="pi-score" onClick={() => setScores(x => ({...x, [it.id]: x[it.id] === s ? undefined : s}))}
-              title={it.descriptors?.[s] || f.labels?.[s]}>{s}</button>)}
+            {itemLevels(it, f).map(s => <button key={s} role="radio" aria-checked={v === s} className="pi-score" onClick={() => setScores(x => ({...x, [it.id]: x[it.id] === s ? undefined : s}))}
+              title={descriptorFor(it, s) || f.labels?.[s]}>{s}</button>)}
           </div>
-          {v !== undefined && (it.descriptors?.[v] || f.labels?.[v]) && <p className="pi-desc">{it.descriptors?.[v] || f.labels?.[v]}</p>}
+          {v !== undefined && (descriptorFor(it, v) || f.labels?.[v]) && <p className="pi-desc">{descriptorFor(it, v) || f.labels?.[v]}</p>}
+          {it.descriptors && <details className="pi-more"><summary>Deskriptor skor <ChevronDown size={13}/></summary>
+            <dl className="pi-scale">{itemLevels(it, f).filter(sv => it.descriptors?.[sv]).map(sv => {
+              const group = it.mergedLevels?.find(g => g.includes(sv));
+              return <div key={sv} className={v !== undefined && (v === sv || group?.includes(v)) ? 'on' : ''}><dt>{group ? `${Math.min(...group)}–${Math.max(...group)}` : sv}</dt><dd>{it.descriptors![sv]}</dd></div>;
+            })}</dl>
+          </details>}
+          {kase?.itemNotes?.[it.id] && <details className="pi-more"><summary>Catatan kompetensi <ChevronDown size={13}/></summary><CompetencyNote text={kase.itemNotes[it.id]}/></details>}
         </li>;
       })}
     </ol>

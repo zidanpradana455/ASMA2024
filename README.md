@@ -62,6 +62,8 @@ tests/                     tes data, rute, skor, dan kecocokan konten
 2. Daftarkan jumlah modulnya di `src/content/manifest.ts`.
 3. Jalankan `npm test`: tes memastikan manifest cocok, kunci jawaban valid, dan alur simulasi tidak putus.
 
+Mini OSCE Semester 4 dibuat ulang dengan `node scripts/import-mini-osce.mjs "<folder repo JStudyC>"`: item rubrik dari `content-src/mini-osce-2026/` (salinan PDF FINAL), kasus dan catatan kompetensi dari JStudyC. Kejanggalan di PDF asli dicatat di `docs/rubrik-mini-osce-2026-catatan.md`.
+
 Skill yang sama dipakai di semua kurikulum yang merujuknya, jadi konten cukup ditulis sekali. Stase baru cukup ditambahkan di `src/data/osce/curricula.ts`.
 
 ## Tema

@@ -1,0 +1,148 @@
+{
+  "id": "apusan-darah",
+  "pdf": "Rubrik Pemeriksaan Lab Apusan Darah FINAL.pdf",
+  "pages": 4,
+  "header": "RUBRIK PENILAIAN OSCE\nSTATION 1-Lab Apus Darah",
+  "notes": [
+    "*sesuaikan dengan kasus",
+    "I. Rubrik"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "competency": "Anamesis",
+      "step": "Menyampaikan informasi terkait prosedur dan meminta persetujuan tindakan secara lisan.",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak menyampaikan informasi terkait prosedur maupun meminta persetujuan tindakan secara lisan.",
+        "1": "Peserta ujian satu dari empat hal informasi berikut:\n1. Tujuan pemeriksaan apusan darah.\n2. Lokasi dan tata cara pengambilan sampel darah.\n3. Risiko ketidaknyamanan yang mungkin dirasakan selama prosedur tindakan.\n4. Permohonan persetujuan tindakan pada secara lisan pada penguji.",
+        "2": "Peserta ujian satu dari empat hal informasi berikut:\n1. Tujuan pemeriksaan apusan darah.\n2. Lokasi dan tata cara pengambilan sampel darah.\n3. Risiko ketidaknyamanan yang mungkin dirasakan selama prosedur tindakan.\n4. Permohonan persetujuan tindakan pada secara lisan pada penguji.",
+        "3": "Peserta ujian menyampaikan seluruh hal berikut:\n1. Tujuan pemeriksaan apusan darah.\n2. Lokasi dan tata cara pengambilan sampel darah.\n3. Risiko ketidaknyamanan yang mungkin dirasakan selama prosedur tindakan.\n4. Permohonan persetujuan tindakan pada secara lisan pada penguji."
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 2,
+      "competency": "Pemeriksaan Lanjutan",
+      "step": "Pemilihan lokasi pengambilan sampel darah finger prick.",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak mengambil sampel darah dari sisi medial ruas distal digit.",
+        "3": "Peserta ujian mengambil sampel darah dari sisi medial ruas distal digit."
+      },
+      "levels": [
+        0,
+        3
+      ]
+    },
+    {
+      "no": 3,
+      "competency": "Pemeriksaan Lanjutan",
+      "step": "Pengambilan sampel darah finger prick.",
+      "weight": 4,
+      "descriptors": {
+        "0": "Peserta ujian mengerjakan < 3 dari 9 hal berikut secara benar:\n1. Persiapan alat.\n2. Mengenakan sarung tangan bersih.\n3. Menorehkan kode sampel, tanggal pemeriksaan, dan jenis pemeriksaan pada glass slide dengan pensil.\n4. Membersihkan lokasi pengambilan sampel dengan alcohol swab,\n5. Pasang lancet steril pada lancet pen.\n6. Tekan lancet pen pada area pengambilan sampel, lalu tembakkan lancet steril.\n7. Hapus tetesan darah pertama dengan kapas bersih.\n8. Tekan 1 - 2 tetes darah pada tepi glass slide untuk preparat apusan darah tipis.\n9. Tekan 3 - 4 tetes darah pada bagian tengah glass slide untuk preparat apusan darah tebal.",
+        "1": "Peserta ujian mengerjakan 3 - 5 dari 9 hal berikut secara benar:\n1. Persiapan alat.\n2. Mengenakan sarung tangan bersih.\n3. Menorehkan kode sampel, tanggal pemeriksaan, dan jenis pemeriksaan pada glass slide dengan pensil.\n4. Membersihkan lokasi pengambilan sampel dengan alcohol swab,\n5. Pasang lancet steril pada lancet pen.\n6. Tekan lancet pen pada area pengambilan sampel, lalu tembakkan lancet steril.\n7. Hapus tetesan darah pertama dengan kapas bersih.\n8. Tekan 1 - 2 tetes darah pada tepi glass slide untuk preparat apusan darah tipis.\n9. Tekan 3 - 4 tetes darah pada bagian tengah glass slide untuk preparat apusan darah tebal.",
+        "2": "Peserta ujian mengerjakan 6 - 8 dari 9 hal berikut secara benar:\n1. Persiapan alat.\n2. Mengenakan sarung tangan bersih.\n3. Menorehkan kode sampel, tanggal pemeriksaan, dan jenis pemeriksaan pada glass slide dengan pensil.\n4. Membersihkan lokasi pengambilan sampel dengan alcohol swab,\n5. Pasang lancet steril pada lancet pen.\n6. Tekan lancet pen pada area pengambilan sampel, lalu tembakkan lancet steril.\n7. Hapus tetesan darah pertama dengan kapas bersih.\n8. Tekan 1 - 2 tetes darah pada tepi glass slide untuk preparat apusan darah tipis.\n9. Tekan 3 - 4 tetes darah pada bagian tengah glass slide untuk preparat apusan darah tebal.",
+        "3": "Peserta ujian mengerjakan seluruh hal berikut secara sistematis:\n1. Persiapan alat.\n2. Mengenakan sarung tangan bersih.\n3. Menorehkan kode sampel, tanggal pemeriksaan, dan jenis pemeriksaan pada glass slide dengan pensil.\n4. Membersihkan lokasi pengambilan sampel dengan alcohol swab,\n5. Pasang lancet steril pada lancet pen.\n6. Tekan lancet pen pada area pengambilan sampel, lalu tembakkan lancet steril.\n7. Hapus tetesan darah pertama dengan kapas bersih.\n8. Tekan 1 - 2 tetes darah pada tepi glass slide untuk preparat apusan darah tipis.\n9. Tekan 3 - 4 tetes darah pada bagian tengah glass slide untuk preparat apusan darah tebal."
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 4,
+      "competency": "Pemeriksaan Lanjutan",
+      "step": "Pembuatan apusan darah tipis",
+      "weight": 4,
+      "descriptors": {
+        "0": "Peserta ujian mengerjakan < 4 dari 7 hal berikut secara benar:\n1. Mengusap tetesan darah di tepi slide dengan menggunakan tepi glass slide bersih yang diposisikan 30 - 45 derajat terhadap slide.\n2. Memfiksasi preparat apusan darah tipis pada methanol absolut selama 30 detik.\n3. Membiarkan methanol mengering (cukup dinarasikan).\n4. Mewarnai preparat apusan darah tipis dengan larutan Giemsa 3 - 5%.\n5. Membiarkan cat Giemsa selama 30 - 45 menit (cukup dinarasikan).\n6. Mencuci cat giemsa dengan menggunakan air mengalir.\n7. Membiarkan preparat mengering (cukup dinarasikan).",
+        "2": "Peserta ujian mengerjakan 4 - 6 dari 7 hal berikut secara benar:\n1. Mengusap tetesan darah di tepi slide dengan menggunakan tepi glass slide bersih yang diposisikan 30 - 45 derajat terhadap slide.\n2. Memfiksasi preparat apusan darah tipis pada methanol absolut selama 30 detik.\n3. Membiarkan methanol mengering (cukup dinarasikan).\n4. Mewarnai preparat apusan darah tipis dengan larutan Giemsa 3 - 5%.\n5. Membiarkan cat Giemsa selama 30 - 45 menit (cukup dinarasikan).\n6. Mencuci cat giemsa dengan menggunakan air mengalir.\n7. Membiarkan preparat mengering (cukup dinarasikan).",
+        "3": "Peserta ujian mengerjakan seluruh hal berikut secara sistematis:\n1. Mengusap tetesan darah di tepi slide dengan menggunakan tepi glass slide bersih yang diposisikan 30 - 45 derajat terhadap slide.\n2. Memfiksasi preparat apusan darah tipis pada methanol absolut selama 30 detik.\n3. Membiarkan methanol mengering (cukup dinarasikan).\n4. Mewarnai preparat apusan darah tipis dengan larutan Giemsa 3 - 5%.\n5. Membiarkan cat Giemsa selama 30 - 45 menit (cukup dinarasikan).\n6. Mencuci cat giemsa dengan menggunakan air mengalir.\n7. Membiarkan preparat mengering (cukup dinarasikan)."
+      },
+      "levels": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 5,
+      "competency": "Pemeriksan Lanjutan",
+      "step": "Pembuatan apusan darah tebal",
+      "weight": 4,
+      "descriptors": {
+        "0": "Peserta ujian mengerjakan < 3 dari 5 hal berikut secara sistematis:\n8. Meratakan tetesan darah dengan ujung glass slide bersih.\n9. Mewarnai preparat apusan darah tipis dengan larutan Giemsa 3 - 5%.\n10. Membiarkan cat Giemsa selama 30 - 45 menit (cukup dinarasikan).\n11. Mencuci cat giemsa dengan menggunakan air mengalir.\n12. Membiarkan preparat mengering (cukup dinarasikan).",
+        "2": "Peserta ujian mengerjakan 3 - 4 dari 5 hal berikut secara sistematis:\n1. Meratakan tetesan darah dengan ujung glass slide bersih.\n2. Mewarnai preparat apusan darah tipis dengan larutan Giemsa 3 - 5%.\n3. Membiarkan cat Giemsa selama 30 - 45 menit (cukup dinarasikan).\n4. Mencuci cat giemsa dengan menggunakan air mengalir.\n5. Membiarkan preparat mengering (cukup dinarasikan).",
+        "3": "Peserta ujian mengerjakan seluruh hal berikut secara sistematis:\n1. Meratakan tetesan darah dengan ujung glass slide bersih.\n2. Mewarnai preparat apusan darah tipis dengan larutan Giemsa 3 - 5%.\n3. Membiarkan cat Giemsa selama 30 - 45 menit (cukup dinarasikan).\n4. Mencuci cat giemsa dengan menggunakan air mengalir.\n5. Membiarkan preparat mengering (cukup dinarasikan)."
+      },
+      "levels": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 6,
+      "competency": "Diagnosis",
+      "step": "Identifikasi spesies Plasmodium sp.",
+      "weight": 3,
+      "descriptors": {
+        "0": "Peserta ujian tidak dapat menjawab spesies dengan benar.",
+        "2": "Peserta ujian menjawab spesies namun tidak lengkap",
+        "3": "Peserta ujian menjawab spesies dengan benar lengkap dan tepat"
+      },
+      "levels": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 7,
+      "competency": "Perilaku Profesional",
+      "step": "Perilaku profesional",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak meminta izin secara lisan dan sama sekali tidak melakukan poin berikut:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "1": "Meminta izin secara lisan dan 1-2 poin berikut:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "2": "Meminta izin secara lisan dan 3-4 poin berikut:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "3": "Meminta izin secara lisan dan melakukan di bawah ini secara lengkap:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "globalRating": {
+    "instruction": "II. Global rating\nBeri tanda (√) pada kolom yang disediakan sesuai dengan penilaian Anda secara umum terhadap kemampuan peserta ujian!",
+    "options": [
+      "TIDAK LULUS",
+      "BORDERLINE",
+      "LULUS",
+      "SUPERIOR"
+    ]
+  },
+  "issues": [
+    "p1 item 1: score 1 and score 2 cells are printed with identical text (\"Peserta ujian satu dari empat hal informasi berikut:\"); the score-2 cell probably intended a higher count (e.g. dua/tiga), and both lack a verb (e.g. \"menyampaikan\"). Kept verbatim.",
+    "p1 item 2: score columns 1 and 2 are a single blacked-out (filled black) cell - no descriptor; only scores 0 and 3 are available.",
+    "p2-p4 items 4, 5 and 6: score column 1 is blacked out (filled black) - no descriptor; only scores 0, 2, 3 are available.",
+    "p3 item 5, score 0: the sub-list is numbered 8-12 in the PDF (continuing numbering from item 4) while scores 2 and 3 number the same five points 1-5. Kept as printed.",
+    "p3 item 5 (Pembuatan apusan darah tebal): all three cells say \"Mewarnai preparat apusan darah tipis\" for the thick-smear staining step; kept as written by the authors.",
+    "p3 item 5: KOMPETENSI cell is printed \"5.Pemeriksan Lanjutan\" (sic, missing \"a\"); kept verbatim. Item 1 KOMPETENSI is printed \"Anamesis\" (sic); kept verbatim.",
+    "p4 item 6: \"Plasmodium\" is italic in the PDF; \"spesies namun tidak lengkap\" and \"spesies dengan benar lengkap dan tepat\" are bold/italic emphasis (formatting not captured).",
+    "Score 3 cells of items 3, 4, 5 say \"secara sistematis\" whereas lower levels say \"secara benar\" - kept as printed.",
+    "No skenario/tugas text, critical items, or total/passing-score notes are printed in this rubric. SKOR column is empty."
+  ]
+}

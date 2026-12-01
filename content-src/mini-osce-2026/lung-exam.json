@@ -1,0 +1,153 @@
+{
+  "id": "lung-exam",
+  "pdf": "Rubrik Lung Exam FINAL.pdf",
+  "pages": 4,
+  "header": "RUBRIK PENILAIAN OSCE\nSTATION 2-Lung Examination\n*RUBRIK DISESUAIKAN DENGAN KASUS",
+  "notes": [
+    "*RUBRIK DISESUAIKAN DENGAN KASUS"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "competency": "Anamnesis",
+      "step": "",
+      "weight": 2,
+      "descriptors": {
+        "0": "Peserta ujian tidak memfasilitasi pasien untuk menceritakan kesakitannya.",
+        "1": "Peserta ujian:\n• Memfasilitasi pasien untuk menceritakan kesakitannya namun sebagian besar pertanyaan tidak mengarah pada informasi yang relevan, akurat dan adekuat\n• Melakukan 1-2 item pertanyaan di bawah ini:\n1. Memperkenalkan diri\n2. Menanyakan identitas pasien\n3. Mengeksplorasi keluhan nyeri dada (onset, lokasi, durasi, sifat nyeri, hal yang memperberat dan meringankan nyeri, terapi)\n4. Mengeksplorasi keluhan penyerta : batuk, demam, sesak napas\n5. Membuat ringkasan/menyimpulkan anamnesis",
+        "2": "Peserta ujian:\n• Memfasilitasi pasien untuk menceritakan kesakitannya, namun sebagian kecil pertanyaan tidak mengarah pada informasi yang relevan, akurat dan adekuat.\n• Melakukan 3-5 item pertanyaan di bawah ini:\n1. Memperkenalkan diri\n2. Menanyakan identitas pasien\n3. Mengeksplorasi keluhan nyeri dada (onset, lokasi, durasi, sifat nyeri, hal yang memperberat dan meringankan nyeri, terapi)\n4. Mengeksplorasi keluhan penyerta : batuk, demam, sesak napas\n5. Membuat ringkasan/menyimpulkan anamnesis",
+        "3": "Peserta ujian:\n• Memfasilitasi pasien untuk menceritakan kesakitannya dengan pertanyaan-pertanyaan yang sesuai untuk mendapatkan informasi yang relevan, akurat dan adekuat.\n• Melakukan semua pertanyaan di bawah ini:\n1. Memperkenalkan diri\n2. Menanyakan identitas pasien\n3. Mengeksplorasi keluhan nyeri dada (onset, lokasi, durasi, sifat nyeri, hal yang memperberat dan meringankan nyeri, terapi)\n4. Mengeksplorasi keluhan penyerta : batuk, demam, sesak napas\n5. Membuat ringkasan/menyimpulkan anamnesis"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 2,
+      "competency": "Pemeriksaan Fisik",
+      "step": "",
+      "weight": 3,
+      "descriptors": {
+        "0": "Peserta ujian tidak melakukan pemeriksaan fisik yang sesuai dengan masalah klinik pasien",
+        "1": "Peserta ujian melakukan pemeriksaan fisik sesuai masalah klinik pasien\nMelakukan satu (1) pemeriksaan di bawah ini:\nATAU\nPeserta tidak melakukan cuci tangan sebelum dan setelah memeriksa dengan teknik yang benar\nMeskipun peserta ujian telah melakukan pemeriksaan fisik dengan benar, tetapi bila peserta ujian lupa mencuci tangan dengan benar saat sebelum dan setelah memeriksa pasien, maka nilai yang didapatkan hanya 1 (SATU)",
+        "2": "Peserta ujian melakukan cuci tangan sebelum dan setelah pemeriksaan dengan teknik yang benar\nDAN\nPeserta ujian melakukan dua (2) pemeriksaan fisik sesuai masalah klinik pasien dengan menggunakan teknik pemeriksaan yang benar:\nTetapi tidak secara sistematik dan ada kesalahan pemeriksaan",
+        "3": "Peserta ujian melakukan cuci tangan sebelum dan setelah pemeriksaan dengan teknik yang benar\nDAN\nPeserta ujian melakukan tiga (3) pemeriksaan fisik sesuai masalah klinik pasien dengan menerapkan prinsip teknik pemeriksaan yang benar dan secara sistematik/runut"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 3,
+      "competency": "Melakukan tes/prosedur klinik atau interpretasi data untuk menunjang diagnosis banding/diagnosis",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian mengusulkan pemeriksaan penunjang yang tidak sesuai masalah klinik pasien,\nATAU\nsalah menginterpretasikan data hasil pemeriksaan penunjang",
+        "1": "Peserta ujian mengusulkan 1-2 pemeriksaan penunjang\nTETAPI\nTidak dapat menginterpretasi hasil pemeriksaan penunjang dengan lengkap dan menjelaskan kepada pasien dengan tepat",
+        "2": "Peserta ujian mengusulkan 1 (satu) pemeriksaan penunjang\nDAN\nMenginterpretasi hasil pemeriksaan penunjang dengan lengkap",
+        "3": "Peserta ujian mengusulkan 2 (dua) pemeriksaan penunjang\nDAN\nMenginterpretasi hasil pemeriksaan penunjang dengan tepat dan lengkap"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 4,
+      "competency": "Menentukan diagnosis dan diagnosis banding",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak dapat menentukan diagnosis dan diagnosis banding",
+        "1": "Peserta ujian hanya dapat menetapkan satu diagnosis banding\nDiagnosis kerja\nDiagnosis Banding :",
+        "2": "Peserta ujian dapat menetapkan diagnosis kerja dengan tepat tanpa diagnosis banding\nDiagnosis kerja\nDiagnosis Banding :",
+        "3": "Peserta ujian menetapkan 1 diagnosis dan 1 diagnosis banding, sesuai dengan masalah klinik pasien\nDiagnosis kerja :\nDiagnosis Banding :\na."
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 5,
+      "competency": "Tatalaksana farmakoterapi",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian memilih obat yang tidak tepat",
+        "1": "Peserta ujian memilih obat dengan menerapkan beberapa prinsip berikut:\n1. Tepat indikasi\n2. Tepat dosis\n3. Tepat sediaan\n4. Tepat cara pemberian\nPeserta ujian memilih obat-obat simtomatik",
+        "2": "Peserta ujian memilih obat dengan tepat sesuai seluruh prinsip berikut:\na. Tepat indikasi\nb. Tepat dosis\nc. Tepat sediaan\nd. Tepat cara pemberian\ne. Tepat harga\nTETAPI tidak menuliskan resep dengan lengkap",
+        "3": "Peserta ujian memilih obat dengan tepat sesuai seluruh prinsip berikut:\na. Tepat indikasi\nb. Tepat dosis\nc. Tepat sediaan\nd. Tepat cara pemberian\ne. Tepat harga\nDAN menuliskan resep dengan lengkap dan benar."
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 6,
+      "competency": "Komunikasi dan atau edukasi pasien",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian sama sekali tidak melakukan 4 prinsip komunikasi",
+        "1": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan salah satu prinsip berikut:\n1. mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. mampu memberikan kesempatan pasien untuk bercerita dan mengarahkan cerita\n3. mampu untuk melibatkan pasien dalam membuat keputusan klinik, pemeriksaan klinik.\n4. mampu memberikan penyuluhan yang isinya sesuai dengan masalah pasien",
+        "2": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan 2-3 dari 4 prinsip berikut:\n1. mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. mampu memberikan kesempatan pasien untuk bercerita dan mengarahkan cerita\n3. mampu untuk melibatkan pasien dalam membuat keputusan klinik, pemeriksaan klinik.\n4. mampu memberikan penyuluhan yang isinya sesuai dengan masalah pasien",
+        "3": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan seluruh prinsip berikut:\n1. mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. mampu memberikan kesempatan pasien untuk bercerita dan mengarahkan cerita\n3. mampu untuk melibatkan pasien dalam membuat keputusan klinik, pemeriksaan klinik.\n4. mampu memberikan penyuluhan yang isinya sesuai dengan masalah pasien"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 7,
+      "competency": "Perilaku profesional",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak meminta izin secara lisan dan sama sekali tidak melakukan poin berikut:\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "1": "Meminta izin secara lisan dan 1-2 poin berikut :\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "2": "Meminta izin secara lisan dan 3-4 poin berikut:\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "3": "Meminta izin secara lisan dan melakukan di bawah ini secara lengkap:\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "globalRating": {
+    "instruction": "Beri tanda (√) pada kolom yang disediakan sesuai dengan penilaian Anda secara umum terhadap kemampuan peserta ujian!",
+    "options": [
+      "TIDAK LULUS",
+      "BORDERLINE",
+      "LULUS",
+      "SUPERIOR"
+    ]
+  },
+  "issues": [
+    "Rubrik ini tidak memiliki kolom LANGKAH (hanya KOMPETENSI, 0, 1, 2, 3, BOBOT, SKOR); \"step\" dikosongkan dan nomor kompetensi dipindah ke \"no\".",
+    "Hal. 1, item 2 skor 1: \"Melakukan satu (1) pemeriksaan di bawah ini:\" tidak diikuti daftar pemeriksaan apa pun pada PDF; dipertahankan apa adanya.",
+    "Hal. 2, item 4 skor 1-3: baris \"Diagnosis kerja\" / \"Diagnosis Banding :\" (dan \"a.\" kosong di skor 3) tampak sebagai label isian kasus; dipertahankan.",
+    "Hal. 2, item 3 kolom KOMPETENSI: \"banding/diagnosi s\" terpotong baris karena sel sempit; disatukan menjadi \"banding/diagnosis\".",
+    "Hal. 2, item 5: skor 1 memakai penomoran 1.-4., sedangkan skor 2 dan 3 memakai a.-e.; dipertahankan sesuai PDF."
+  ]
+}

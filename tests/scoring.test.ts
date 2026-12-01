@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
-import {bellAt, gradeFor, mmss, peerSummaryText, quizScore, rubricScore, simulationProblems, simulationResult} from '../src/lib/scoring';
+import {bellAt, descriptorFor, gradeFor, itemLevels, mmss, peerSummaryText, quizScore, rubricScore, simulationProblems, simulationResult} from '../src/lib/scoring';
 import {parseProgress, skillCompletion} from '../src/lib/progress';
 import type {Rubric, ScoringFormat, Simulation} from '../src/data/osce/types';
 import demo from '../src/content/demo';
@@ -25,6 +25,19 @@ test('skor rubrik memakai bobot dan menandai critical item bernilai minimum', ()
   assert.ok(s.complete);
   const partial = rubricScore(r, kts, {intro: 1});
   assert.equal(partial.answered, 1); assert.ok(!partial.complete); assert.deepEqual(partial.criticalFails, []);
+});
+
+test('item dengan level terbatas atau sel gabungan dinilai dari level yang tersedia', () => {
+  const r: Rubric = {id: 'x', title: 'x', source: 's', official: true, items: [
+    {id: 'a', name: 'Dua level', weight: 1, levels: [0, 1], descriptors: {0: 'tidak', 1: 'ya'}},
+    {id: 'b', name: 'Gabungan', weight: 2, levels: [0, 1, 3], mergedLevels: [[1, 2]], descriptors: {0: 'nol', 1: 'satu-dua', 3: 'tiga'}},
+  ]};
+  assert.deepEqual(itemLevels(r.items[0], kts), [0, 1]);
+  assert.deepEqual(itemLevels(r.items[1], kts), [0, 1, 2, 3]);
+  assert.equal(descriptorFor(r.items[1], 2), 'satu-dua');
+  const s = rubricScore(r, kts, {a: 1, b: 3});
+  assert.equal(s.max, 1 * 1 + 2 * 3); assert.equal(s.got, 7); assert.equal(s.pct, 100);
+  assert.deepEqual(itemLevels({id: 'c', name: 'c'}, kts), [0, 1, 2, 3]);
 });
 
 test('simulasi: jalur terbaik 100%, struktur valid', () => {

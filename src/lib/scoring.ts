@@ -1,4 +1,4 @@
-import type {QuizQuestion, Rubric, ScoringFormat, SimAspect, SimChoice, Simulation} from '../data/osce/types';
+import type {QuizQuestion, Rubric, RubricItem, ScoringFormat, SimAspect, SimChoice, Simulation} from '../data/osce/types';
 import {simAspects} from '../data/osce/types';
 
 /* ── Pretest ── */
@@ -44,12 +44,27 @@ export function simulationProblems(sim: Simulation) {
 }
 
 /* ── Rubrik peer ── */
+/** Level skor yang bisa dipilih untuk satu item. */
+export function itemLevels(item: RubricItem, format: ScoringFormat) {
+  if (item.levels?.length) {
+    const merged = (item.mergedLevels || []).flat();
+    return [...new Set([...item.levels, ...merged])].sort((a, b) => a - b);
+  }
+  return Array.from({length: format.max - format.min + 1}, (_, i) => format.min + i);
+}
+/** Deskriptor untuk level tertentu, termasuk bila selnya digabung dengan level lain. */
+export function descriptorFor(item: RubricItem, level: number) {
+  if (item.descriptors?.[level]) return item.descriptors[level];
+  const group = item.mergedLevels?.find(g => g.includes(level));
+  return group ? item.descriptors?.[Math.min(...group)] : undefined;
+}
+
 export function rubricScore(rubric: Rubric, format: ScoringFormat, scores: Record<string, number | undefined>) {
   let got = 0, max = 0, answered = 0;
   const criticalFails: string[] = [];
   for (const item of rubric.items) {
     const w = item.weight ?? 1;
-    max += w * format.max;
+    max += w * Math.max(...itemLevels(item, format));
     const v = scores[item.id];
     if (v === undefined) continue;
     answered++;

@@ -1,0 +1,114 @@
+{
+  "id": "radiologi",
+  "pdf": "Rubrik Radiologi FINAL.pdf",
+  "pages": 2,
+  "header": "RUBRIK PENILAIAN OSCE\nSTATION 3 - Intermediate Radiology Interpretation Skills",
+  "notes": [
+    "I. Rubrik"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "competency": "Menentukan diagnosis dan diagnosis banding",
+      "step": "",
+      "weight": 2,
+      "descriptors": {
+        "0": "Peserta ujian tidak dapat menentukan diagnosis dan diagnosis banding",
+        "1": "Peserta ujian dapat menetapkan satu diagnosis banding",
+        "2": "Peserta ujian dapat menetapkan beberapa diagnosis banding secara tidak lengkap",
+        "3": "Peserta ujian menetapkan diagnosis dan diagnosis banding yang lengkap, sesuai dengan masalah klinik pasien"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 2,
+      "competency": "Menentukan jenis pemeriksaan radiologi yang tepat",
+      "step": "",
+      "weight": 2,
+      "descriptors": {
+        "0": "Peserta ujian tidak dapat menyebutkan jenis pemeriksaan radiologi yang tepat",
+        "1": "Peserta ujian dapat menyebutkan jenis pemeriksaan radiologi yang tepat, namun tidak lengkap",
+        "3": "Peserta ujian dapat mmenyebutkan jenis pemeriksaan radiologi yang tepat dan lengkap, sesuai dengan masalah klinik pasien"
+      },
+      "levels": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "no": 3,
+      "competency": "Interpretasi Foto Radiologi",
+      "step": "",
+      "weight": 5,
+      "descriptors": {
+        "0": "Peserta ujian tidak dapat melakukan interpretasi foto radiologi",
+        "1": "Peserta ujian hanya dapat menyebutkan beberapa poin interpretasi foto berikut dengan tepat:\n1. Nama pemeriksaan radiologi\n2. Kualitas foto\n3. Deskripsi lesi\n4. Diagnosis akhir",
+        "2": "Peserta ujian dapat melakukan interpretasi foto dengan tepat sesuai seluruh prinsip berikut:\n1. Nama pemeriksaan radiologi\n2. Kualitas foto\n3. Deskripsi lesi\n4. Diagnosis akhir\nTETAPI\ntidak melaporkannya secara urut.",
+        "3": "Peserta ujian dapat melakukan interpretasi foto dengan tepat sesuai seluruh prinsip berikut:\n1. Nama pemeriksaan radiologi\n2. Kualitas foto\n3. Deskripsi lesi\n4. Diagnosis akhir\nDAN\nmelaporkannya secara urut."
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 4,
+      "competency": "Komunikasi dan atau edukasi pasien",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian sama sekali tidak melakukan prinsip komunikasi",
+        "1": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan beberapa prinsip berikut:\n1. Mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. Mampu memberikan edukasi yang isinya sesuai dengan masalah pasien",
+        "3": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan seluruh prinsip berikut:\n1. Mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. Mampu memberikan edukasi yang isinya sesuai dengan masalah pasien."
+      },
+      "levels": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "no": 5,
+      "competency": "Perilaku profesional",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak meminta izin secara lisan dan sama sekali tidak melakukan poin berikut:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "1": "Meminta izin secara lisan dan 1-2 poin berikut :\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "2": "Meminta izin secara lisan dan 3-4 poin berikut:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "3": "Meminta izin secara lisan dan melakukan di bawah ini secara lengkap:\n1. Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. Memperhatikan kenyamanan pasien\n3. Melakukan tindakan sesuai prioritas\n4. Menunjukan rasa hormat kepada pasien\n5. Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "globalRating": {
+    "instruction": "II. Global rating\nBeri tanda (√) pada kolom yang disediakan sesuai dengan penilaian Anda secara umum terhadap kemampuan peserta ujian!",
+    "options": [
+      "TIDAK LULUS",
+      "BORDERLINE",
+      "LULUS",
+      "SUPERIOR"
+    ]
+  },
+  "issues": [
+    "Table has no LANGKAH column (columns: No., KOMPETENSI, 0, 1, 2, 3, BOBOT, SKOR); \"step\" is left empty for all items.",
+    "p1 items 2 and 4: the score-2 cell contains only \"-\" (no descriptor); recorded as not available (levels 0, 1, 3).",
+    "p1 item 2, score 3: \"mmenyebutkan\" (sic, double m) as printed; kept verbatim.",
+    "p2 item 5, score 1: printed \"poin berikut :\" with a space before the colon; kept verbatim.",
+    "p1-p2 item 4: list point 2 wraps across the page break (\"Mampu memberikan edukasi\" / \"yang isinya sesuai dengan masalah pasien\"); joined. Score 1 ends without a period, score 3 ends with a period.",
+    "No skenario/tugas text, critical items, or total/passing-score notes are printed in this rubric. SKOR column is empty."
+  ]
+}

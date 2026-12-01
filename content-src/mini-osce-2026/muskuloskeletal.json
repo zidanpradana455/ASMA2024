@@ -1,0 +1,156 @@
+{
+  "id": "muskuloskeletal",
+  "pdf": "Rubrik Muskuloskeletal FINAL.pdf",
+  "pages": 3,
+  "header": "RUBRIK PENILAIAN OSCE\nSTATION 2 IPM Musculoskeletal",
+  "notes": [
+    "*RUBRIK DISESUAIKAN DENGAN KASUS"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "competency": "Anamnesis",
+      "step": "",
+      "weight": 2,
+      "descriptors": {
+        "0": "Peserta ujian TIDAK memfasilitasi pasien untuk menceritakan kesakitannya.",
+        "1": "Peserta ujian memfasilitasi pasien untuk menceritakan kesakitannya dengan pertanyaan-pertanyaan yang TIDAK relevan\nATAU\nPertanyaan yang diajukan meliputi 1-2 jenis pertanyaan dibawah ini :\n1. Keluhan utama dan onset penyakit\n2. Gejala penyerta\n3. Riwayat penyakit dahulu\n4. Riwayat pengobatan\n5. Faktor risiko\n6. Faktor yang memperberat dan mengurangi keluhan\n7. Riwayat penyakit keluarga dan kondisi lingkungan\n8. Gaya hidup",
+        "2": "Peserta ujian memfasilitasi pasien untuk menceritakan kesakitannya dengan pertanyaan-pertanyaan yang relevan\nPertanyaan yang diajukan meliputi 3-4 jenis pertanyaan dibawah ini :\n1. Keluhan utama dan onset penyakit\n2. Gejala penyerta\n3. Riwayat penyakit dahulu\n4. Riwayat pengobatan\n5. Faktor risiko\n6. Faktor yang memperberat dan mengurangi keluhan\n7. Riwayat penyakit keluarga dan kondisi lingkungan\n8. Gaya hidup",
+        "3": "Peserta ujian memfasilitasi pasien untuk menceritakan kesakitannya dengan pertanyaan-pertanyaan yang relevan\nPertanyaan yang diajukan meliputi 5-8 jenis pertanyaan dibawah ini :\n1. Keluhan utama dan onset penyakit\n2. Gejala penyerta\n3. Riwayat penyakit dahulu\n4. Riwayat pengobatan\n5. Faktor risiko\n6. Faktor yang memperberat dan mengurangi keluhan\n7. Riwayat penyakit keluarga dan kondisi lingkungan\n8. Gaya hidup"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 2,
+      "competency": "Pemeriksaan Fisik",
+      "step": "",
+      "weight": 3,
+      "descriptors": {
+        "0": "Peserta ujian tidak melakukan pemeriksaan fisik yang sesuai dengan masalah klinik pasien",
+        "1": "Peserta ujian TIDAK melakukan pemeriksaan fisik yang relevan dengan masalah klinik pasien\nATAU\nTIDAK melakukan dengan benar seluruh pemeriksaan fisik berikut:\n1. Kesan Umum\n2. Px St lokalis Inspeksi\n3. Px St lokalis Palpalsi\n4. Px St lokalis Movement\n5. Px St lokalis Measurement\n6. Membandingkan kaki kanan dan kiri",
+        "2": "Peserta ujian melakukan dengan benar 1-2 pemeriksaan fisik yang relevan berikut:\n1. Kesan Umum\n2. Px St lokalis Inspeksi\n3. Px St lokalis Palpalsi\n4. Px St lokalis Movement\n5. Px St lokalis Measurement\n6. Membandingkan kaki kanan dan kiri",
+        "3": "Peserta ujian melakukan dengan benar 3-4 pemeriksaan fisik yang relevan berikut:\n1. Kesan Umum\n2. Px St lokalis Inspeksi\n3. Px St lokalis Palpalsi\n4. Px St lokalis Movement\n5. Px St lokalis Measurement\n6. Membandingkan kaki kanan dan kiri"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 3,
+      "competency": "Mengusulkan diagnosis dan diagnosis banding",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian salah/tidak dapat menentukan diagnosis utama dan diagnosis banding",
+        "1": "Peserta ujian meyebutkan salah satu penyakit berikut sebagai kemungkinan diagnosis",
+        "2": "Peserta ujian meyebutkan dua penyakit dibawah ini sebagai kemungkinan diagnosis",
+        "3": "Peserta ujian meyebutkan tiga penyakit dibawah ini sebagai kemungkinan diagnosis"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 4,
+      "competency": "Mengusulkan Pemeriksaan Penunjang",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian TIDAK meminta pemeriksaan penunjang",
+        "1": "Peserta mengajukan salah satu pemeriksaan penunjang",
+        "2": "Peserta mengajukan 2 pemeriksaan penunjang",
+        "3": "Peserta mengajukan 3 pemeriksaan penunjang"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 5,
+      "competency": "Tatalaksana farmakoterapi",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian memilih obat yang tidak tepat",
+        "1": "Peserta ujian memilih obat dengan menerapkan beberapa prinsip berikut:\n1. Tepat indikasi\n2. Tepat dosis\n3. Tepat sediaan\n4. Tepat cara pemberian\n5. Tepat harga",
+        "2": "Peserta ujian memilih obat dengan tepat sesuai seluruh prinsip berikut:\n1. Tepat indikasi\n2. Tepat dosis\n3. Tepat sediaan\n4. Tepat cara pemberian\n5. Tepat harga\nTETAPI tidak menuliskan resep dengan lengkap",
+        "3": "Peserta ujian memilih obat dengan tepat sesuai seluruh prinsip berikut:\n1. Tepat indikasi\n2. Tepat dosis\n3. Tepat sediaan\n4. Tepat cara pemberian\n5. Tepat harga\nDAN\nmenuliskan resep dengan lengkap dan benar."
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 6,
+      "competency": "Komunikasi dan atau edukasi pasien",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian sama sekali tidak melakukan 4 prinsip komunikasi",
+        "1": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan salah satu prinsip berikut:\n1. mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. mampu memberikan kesempatan pasien untuk bercerita dan mengarahkan cerita\n3. mampu untuk melibatkan pasien dalam membuat keputusan klinik, pemeriksaan klinik.\n4. mampu memberikan penyuluhan yang isinya sesuai dengan masalah pasien",
+        "2": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan 2-3 dari 4 prinsip berikut:\n1. mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. mampu memberikan kesempatan pasien untuk bercerita dan mengarahkan cerita\n3. mampu untuk melibatkan pasien dalam membuat keputusan klinik, pemeriksaan klinik.\n4. mampu memberikan penyuluhan yang isinya sesuai dengan masalah pasien",
+        "3": "Peserta ujian menunjukkan kemampuan berkomunikasi dengan menerapkan seluruh prinsip berikut:\n1. mampu membina hubungan baik dengan pasien secara verbal non verbal (ramah, terbuka, kontak mata, salam, empati dan hubungan komunikasi dua arah, respon)\n2. mampu memberikan kesempatan pasien untuk bercerita dan mengarahkan cerita\n3. mampu untuk melibatkan pasien dalam membuat keputusan klinik, pemeriksaan klinik.\n4. mampu memberikan penyuluhan yang isinya sesuai dengan masalah pasien"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "no": 7,
+      "competency": "Perilaku profesional",
+      "step": "",
+      "weight": 1,
+      "descriptors": {
+        "0": "Peserta ujian tidak meminta izin secara lisan dan sama sekali tidak melakukan poin berikut:\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "1": "Meminta izin secara lisan dan 1-2 poin berikut :\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "2": "Meminta izin secara lisan dan 3-4 poin berikut:\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan",
+        "3": "Meminta izin secara lisan dan melakukan di bawah ini secara lengkap:\n1. melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri\n2. memperhatikan kenyamanan pasien\n3. melakukan tindakan sesuai prioritas\n4. menunjukan rasa hormat kepada pasien\n5. mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"
+      },
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "globalRating": {
+    "instruction": "Beri tanda (√) pada kolom yang disediakan sesuai dengan penilaian Anda secara umum terhadap kemampuan peserta ujian!",
+    "options": [
+      "TIDAK LULUS",
+      "BORDERLINE",
+      "LULUS",
+      "SUPERIOR"
+    ]
+  },
+  "issues": [
+    "The table has no LANGKAH column (columns are KOMPETENSI, 0, 1, 2, 3, BOBOT, SKOR); \"step\" is left empty and the KOMPETENSI text is in \"competency\".",
+    "Item 3, scores 1-3 say 'penyakit berikut' / 'penyakit dibawah ini', but no list of diseases is printed (case-dependent, cf. note '*RUBRIK DISESUAIKAN DENGAN KASUS') (p2).",
+    "Author typos kept verbatim: 'meyebutkan' (item 3), 'Palpalsi' (item 2) (p1-2).",
+    "Item 2 score 3 says '3-4' pemeriksaan although six are listed; kept verbatim. In the PDF '3-4' sits on its own line between 'dengan benar' and 'pemeriksaan fisik'; joined into one sentence (p1).",
+    "Item 2 score 1 is a negative descriptor ('TIDAK melakukan ... ATAU TIDAK melakukan dengan benar seluruh pemeriksaan fisik berikut'); kept verbatim (p1-2).",
+    "'Movement' and 'Measurement' are italic in the PDF; formatting not preserved.",
+    "Item 2 spans pages 1-2, item 6 spans pages 2-3; continuation rows merged.",
+    "No total-score or passing-score note is printed."
+  ]
+}

@@ -95,14 +95,30 @@ export type Simulation = {id: string; title: string; intro: string; start: strin
 export type RubricItem = {
   id: string;
   name: string;
+  /** Kolom KOMPETENSI pada rubrik resmi (mis. "Pemeriksaan Lanjutan"). */
+  competency?: string;
   step?: string;
   weight?: number;
   critical?: boolean;
   /** Deskriptor tiap skor, mis. {0: '...', 1: '...', 2: '...', 3: '...'} */
   descriptors?: Record<number, string>;
+  /** Level skor yang dipakai baris ini bila tidak semua 0–3 (mis. [0, 3]). */
+  levels?: number[];
+  /** Sel deskriptor yang mencakup beberapa level sekaligus, mis. [[1, 2]]. */
+  mergedLevels?: number[][];
 };
 
-export type RubricCase = {id: string; title: string; prompt: string; patient?: Record<string, string | string[]>};
+export type RubricCase = {
+  id: string;
+  title: string;
+  prompt: string;
+  /** Diagnosis target; hanya ditampilkan untuk penguji. */
+  diagnosis?: string;
+  /** Panduan pasien simulasi, per bagian. */
+  patient?: Record<string, string | string[]>;
+  /** Catatan kompetensi untuk penguji, per id item rubrik. */
+  itemNotes?: Record<string, string>;
+};
 
 export type Rubric = {
   id: string;
@@ -114,6 +130,8 @@ export type Rubric = {
   /** Asal item: checklist resmi, atau tambahan (mis. komunikasi dari slide sosialisasi). */
   source: string;
   official: boolean;
+  /** Keterangan asal kasus & catatan penguji bila bukan bagian rubrik resmi. */
+  casesNote?: string;
 };
 
 export type SkillContent = {

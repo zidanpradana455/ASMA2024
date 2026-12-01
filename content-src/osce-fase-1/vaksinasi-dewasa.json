@@ -1,0 +1,54 @@
+{
+  "skill": "vaksinasi-dewasa",
+  "station": "08",
+  "pdf": "CEKLIS Station 8 - Vaksinasi Dewasa.pdf",
+  "driveId": "1nnljr2LtlG-8yFvP1IYKfm8Hi2YZ5KB6",
+  "cohort": "2024",
+  "title": "OSCE Vaksinasi Dewasa *disesuaikan dengan kasus",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 63,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "KOMUNIKASI INTERPERSONAL", "text": "Menanyakan tujuan kedatangan, kebutuhan akan vaksinasi, persepsi - pendapat mengenai vaksinasi dengan menggunakan pertanyaan terbuka serta meresume pembicaraan. Prinsip yang digunakan: HALO (Health-Age-Lifestyle-Occupation)", "scale": {"min": 0, "max": 3, "labels": {"0": "tidak menggunakan prinsip HALO", "1": "menggunakan 1-2 prinsip HALO", "2": "menggunakan 3 prinsip HALO", "3": "menggunakan 4 prinsip HALO"}}},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: PENGGALIAN PERMASALAHAN", "text": "Memastikan keamanan vaksinasi dengan ketepatan waktu, menanyakan riwayat penyakit sekarang, riwayat penyakit dahulu, riwayat pengobatan dan alergi. (Lembar skrining vaksinasi)"},
+    {"no": 4, "section": "ACTION: EDUCATE", "text": "Menginformasikan efektivitas tindakan vaksinasi, mekanisme kerja vaksinasi, vaksin yang tersedia, efek samping vaksinasi sampai mencapai kesepakatan tindakan vaksinasi yang akan dilakukan.", "points": ["a) Vaksinasi yang dianjurkan pada pasien", "b) Jadwal pemberian vaksin dan rute yang direncanakan"], "scale": {"min": 0, "max": 3, "labels": {"0": "tidak dapat menyebutkan satu jenis vaksin yang akan diberikan (tepat jenis, rute dan jadwal)", "1": "menyebutkan 1 jenis vaksin yang akan diberikan (tepat jenis, rute dan jadwal)", "2": "menyebutkan 2 jenis vaksin yang akan diberikan (tepat jenis, rute dan jadwal)", "3": "menyebutkan 3 jenis vaksin yang akan diberikan (tepat jenis, rute dan jadwal)"}}},
+    {"no": 5, "section": "ACTION: EDUCATE", "text": "Menilai kesiapan pasien untuk melakukan vaksinasi dan menginformasikan tahapan dari tindakan vaksinasi yg akan dikerjakan", "points": ["Mengecek persiapan vaksin ( alat dan vaksin), termasuk kelayakan vaksin untuk diberikan", "Melakukan tindakan vaksinasi dengan benar", "Melakukan pencatatan post vaksinasi pemantauan risiko KIPI yang mungkin terjadi"]},
+    {"no": 6, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Meminta persetujuan tindakan yang akan dilakukan dan memeriksa ketersediaan alat"},
+    {"no": 7, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Mengecek vial vaksin yang diberikan apakah sudah sesuai jenis dan tanggal kadaluarsa vaksin"},
+    {"no": 8, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Mencuci tangan dan menggunakan sarung tangan"},
+    {"no": 9, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Mengambil jarum suntik ukuran 23 sampai 25 G yang baru dan membuang sisa udara di dalam jarum dengan mendorong plunger"},
+    {"no": 10, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Mengambil vial vaksin dan mengoleskan alkohol swab di permukaan vial"},
+    {"no": 11, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Melakukan aspirasi vaksin sesuai dosis/volume yang diperlukan dan Membuang udara dari dalam spuit"},
+    {"no": 12, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Menentukan tempat yang akan dilakukan injeksi : deltoid/ vastus lateralis atau kuadran atas kanan otot gluteus"},
+    {"no": 13, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Membersihkan daerah suntikan dengan alkohol swab. Mulai dari tengah ke perifer. Menunggu sampai alcohol kering"},
+    {"no": 14, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Ibu jari dan telunjuk tangan yang bebas meregangkan kulit pada daerah suntikan"},
+    {"no": 15, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Memasukkan jarum dengan posisi sudut 900 secara cepat dan lurus hingga ke otot dan menyuntikkan vaksin"},
+    {"no": 16, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Menarik jarum dengan cepat lalu menekan daerah bekas suntikan dengan alkohol swab"},
+    {"no": 17, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Melepaskan alcohol swab dan lihat apakah ada perdarahan ditempat suntik"},
+    {"no": 18, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Mempersilahkan pasien kembali ke tempat duduk"},
+    {"no": 19, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Merapikan alat dan membuang bahan medis habis pakai ke tempat sampah medis"},
+    {"no": 20, "section": "Melakukan prosedur Tindakan Injeksi Intramuskular (im)", "text": "Membuka sarung tangan, lalu mencuci tangan"},
+    {"no": 21, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri.", "Memperhatikan kenyamanan pasien,", "Melakukan tindakan sesuai prioritas.", "Menunjukkan rasa hormat kepada pasien.", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan."]}
+  ],
+  "notes": [
+    "GLOSARIUM Global rating scale adalah kesan penguji setelah melihat kemampuan peserta dalam melakukan pemeriksaan secara keseluruhan dengan mengacu pada tujuan belajar Fase 1. Tujuan belajar Fase 1 adalah melakukan keterampilan klinis dasar pemeriksaan anemia. Kategori penilaian terdiri atas gagal (fail), minimal kemampuan untuk dinyatakan lulus (borderline), lulus (pass), dan sempurna (excellent)."
+  ],
+  "issues": [
+    "Item 2 dan 4 mencetak kriteria skor khusus item (\"Nilai 0: … Nilai 3: …\") yang menggantikan keterangan skor umum; disimpan sebagai `scale` per item (field tambahan di luar skema README). Skor maksimal item tetap 3, sehingga 21 item × 3 = 63 cocok dengan penyebut tercetak.",
+    "Teks \"Melakukan prosedur Tindakan Injeksi Intramuskular (im)\" muncul langsung setelah bullet terakhir item 5 tanpa nomor; ditafsirkan sebagai subjudul kelompok item 6–20 (dipakai sebagai `section`, huruf kecil seperti tercetak), bukan bagian bullet item 5. Tidak pasti apakah ia subbagian dari ACTION: EDUCATE.",
+    "Item 15 \"sudut 900\" kemungkinan besar \"90°\" (superskrip derajat hilang saat ekstraksi teks); disalin apa adanya.",
+    "Glosarium global rating menyebut tujuan belajar \"pemeriksaan anemia\", tampaknya sisa templat checklist lain.",
+    "Kepala halaman tercetak \"OSCE FASE I TAHUN 2025_STATION 8\", padahal berkas ini dicatat sebagai versi angkatan 2024.",
+    "Tanda \"*\" pada judul (\"*disesuaikan dengan kasus\") dan pada \"GLOBAL RATING*\" disalin apa adanya; tidak ada catatan kaki terpisah untuk keduanya selain glosarium global rating."
+  ]
+}

@@ -1,4 +1,8 @@
 {
+  "abdomen": {
+    "status": "draft",
+    "rubrics": 1
+  },
   "abo-blood-grouping": {
     "status": "draft",
     "rubrics": 1
@@ -7,7 +11,55 @@
     "status": "draft",
     "rubrics": 1
   },
+  "akses-intravena": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "anemia-limfe": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "antenatal-care": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "antropometri": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "antropometri-pediatri": {
+    "status": "draft",
+    "rubrics": 1
+  },
   "apusan-darah": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "baby-delivery": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "bls": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "dermatologi": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "ekg": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "fisik-anak": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "gcs-batang-otak": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "hidung": {
     "status": "draft",
     "rubrics": 1
   },
@@ -47,7 +99,79 @@
     "status": "draft",
     "rubrics": 1
   },
+  "jantung": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "konseling-laktasi": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "lokomotor-pembalutan": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "motorik-refleks": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "pap-smear": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "paru": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "penjahitan-kulit": {
+    "status": "draft",
+    "rubrics": 1
+  },
   "radiologi-intermediate": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "saraf-kranial": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "tanda-meningeal": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "telinga": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "tenggorok": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "tiroid": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "vaksinasi-anak": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "vaksinasi-dewasa": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "visus-amsler": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "visus-buta-warna": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "visus-gerak-bola-mata": {
+    "status": "draft",
+    "rubrics": 1
+  },
+  "visus-lapang-pandang": {
     "status": "draft",
     "rubrics": 1
   }

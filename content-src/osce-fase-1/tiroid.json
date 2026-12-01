@@ -1,0 +1,41 @@
+{
+  "skill": "tiroid",
+  "station": "01",
+  "pdf": "Ceklis station 1 (Endokrin) untuk peserta.pdf",
+  "driveId": "1L1lonw4u1TW3mcc84nP7tmilu8sKFrB6",
+  "cohort": "2024",
+  "title": "OSCE Fase 1 IPM Pemeriksaan Kelenjar Tiroid",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 42,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, mengenalkan diri, menanyakan identitas"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI DAN RESUME", "text": "Menanyakan keluhan utama dan riwayat penyakit sekarang (onset penyakit, karakteristik keluhan utama, gejala penyerta, riwayat pengobatan) dan faktor yang memperberat dan memperingan"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI DAN RESUME", "text": "Menanyakan faktor risiko (riwayat diet/gaya hidup, riwayat penyakit serupa pada keluarga/ lingkungan) dan riwayat pribadi (life style)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI DAN RESUME", "text": "Melakukan resume masalah ((Keluhan utama, riwayat penyakit sekarang, dahulu, keluarga dan sosial dan pribadi (lifestyle))"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyampaikan tujuan dan cara pemeriksaan serta meminta persetujuan pasien secara lisan"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Meminta pasien untuk duduk di bed pemeriksaan dan membebaskan bagian leher dan supraclavicula dan retroauricular dari pakaian."},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan dengan alcuta metode WHO"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Meminta pasien mengikuti instruksi pemeriksaan fisik (meminta pasien menelan ludah, menyebutkan bila terasa nyeri, meminta pasien menengadahkan kepala)"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan inspeksi kelenjar tiroid dengan tepat dari depan (gerakan tiroid saat menelan, menilai simetrisitas struktur kanan kiri leher, mengamati adanya pulsasi vasa leher, dan tanda inflamasi)"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan palpasi tiroid dengan tepat dari belakang pasien yaitu tangan pemeriksa meraba di bawah kartilago cricoid saat istirahat atau menelan (menilai ukuran, bentuk, konsistensi, adanya nodul atau nyeri)"},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mahasiswa menjawab perintah penguji. Bila ada pembesaran,yaitu mengukur nodul pada tiroid dengan pita ukur dan auskultasi dengan stetoskop untuk mendengarkan bruit pada kedua lobus."},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyampaikan kepada pasien hasil inspeksi, palpasi dan auskultasi, dan menyimpulkan hasil."},
+    {"no": 13, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 14, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" bertanda * tetapi PDF tidak mencetak catatan kaki/keterangan untuk tanda tersebut.",
+    "Pada item 14, lanjutan baris \"dan diri sendiri\" terekstrak sebagai bullet tersendiri; digabung ke sub-butir pertama karena jelas kelanjutan kalimatnya."
+  ]
+}

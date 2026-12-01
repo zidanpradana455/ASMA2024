@@ -1,0 +1,39 @@
+{
+  "skill": "dermatologi",
+  "station": "06",
+  "pdf": "Ceklis station 6 (Pemeriksaan Kulit) untuk peserta.pdf",
+  "driveId": "1WdWRLjC7ToT2plrBA3e7wiAQSaJZ5QBT",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Dermatologi",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 36,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi keluhan utama dan riwayat penyakit sekarang (onset penyakit, karakteristik keluhan utama, gejala penyerta, riwayat pengobatan)"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi faktor risiko (riwayat diet/ gaya hidup, riwayat penyakit serupa pada keluarga/ lingkungan) dan faktor yang memperberat dan memperingan"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Melakukan anamnesis dengan sistematis menggunakan penalaran klinik yang tepat"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum pemeriksaan"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mempersiapkan alat yang akan digunakan (lup/kaca pembesar dan lampu pemeriksaan sinar putih) dan posisi pasien dengan memperhatikan aspek kenyamanan pasien"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menilai kondisi pasien secara umum (general examination), melakukan inspeksi lesi kulit (menggunakan kaca pembesar, dan lampu senter bila diperlukan), dan melakukan palpasi pada lesi kulit (menilai konsistensi, suhu, dan rasa nyeri)"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menjelaskan kepada penguji mengenai hasil pemeriksaan fisik (deskripsi jenis, konfigurasi dan distribusi ujud kelainan kulit) dan kepada pasien dengan bahasa yang cakap (bahasa pasien)*"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan setelah pemeriksaan"},
+    {"no": 11, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 12, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Item 8 diakhiri tanda \"*\" dan judul \"GLOBAL RATING*\" juga bertanda \"*\", tetapi PDF tidak memuat glosarium maupun catatan kaki yang menjelaskan tanda tersebut.",
+    "Nama file PDF menyebut \"Pemeriksaan Kulit\", sedangkan judul di kepala checklist \"Pemeriksaan Dermatologi\"."
+  ]
+}

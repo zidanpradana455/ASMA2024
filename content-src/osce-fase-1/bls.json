@@ -1,0 +1,48 @@
+{
+  "skill": "bls",
+  "station": "11",
+  "pdf": "Ceklis station 11 (BLS) untuk peserta.pdf",
+  "driveId": "1jXt1s57mp3aUUKMoDH3qd6JdRXIQ1MGP",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Bantuan Hidup Dasar",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 48,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memperkenalkan diri pada orang di sekitar korban dan menyatakan kemampuan untuk melakukan Bantuan Hidup Dasar."},
+    {"no": 2, "section": "KETERAMPILAN PROSEDURAL", "text": "Memastikan lingkungan aman untuk korban dan penolong"},
+    {"no": 3, "section": "KETERAMPILAN PROSEDURAL", "text": "Memeriksa respon korban = Tidak respon (Menepuk bahu korban dengan lembut sambil memanggil korban dengan suara keras)"},
+    {"no": 4, "section": "KETERAMPILAN PROSEDURAL", "text": "Memanggil bantuan orang sekitar"},
+    {"no": 5, "section": "KETERAMPILAN PROSEDURAL", "text": "Menilai apneu atau napas gasping sambil secara simultan melakukan palpasi arteri karotis kurang dari 10 detik."},
+    {"no": 6, "section": "KETERAMPILAN PROSEDURAL", "text": "Meminta orang di sekitar untuk menelpon 119 dan mengambil AED."},
+    {"no": 7, "section": "KETERAMPILAN PROSEDURAL", "text": "Kompresi dada", "points": ["Kecepatan 100-120 kali per menit, kedalaman 5-6 cm, recoil sempurna, interupsi minimal, posisi kedua tangan interlocking dan diletakkan di setengah bawah sternum, lengan tegak lurus dengan tubuh korban."]},
+    {"no": 8, "section": "KETERAMPILAN PROSEDURAL", "text": "Bantuan napas.", "points": ["Membuka jalan napas: memeriksa adanya benda asing dalam mulut, head-tilt dan chin-lift. Memberikan 2 kali bantuan napas: mouth to mouth/ mouth to mask dengan volume adekuat dilihat dari pengembangan dinding dada."]},
+    {"no": 9, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan 5 siklus kompresi dada dan bantuan napas dengan rasio 30:2"},
+    {"no": 10, "section": "KETERAMPILAN PROSEDURAL", "text": "Setelah lima siklus Kompresi dada-bantuan napas, memeriksa respon korban, napas, dan pulsasi arteri karotis."},
+    {"no": 11, "section": "KETERAMPILAN PROSEDURAL", "text": "Melanjutkan Bantuan Hidup Dasar sampai datang bantuan tim ahli."},
+    {"no": 12, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan pemasangan dan penggunaan AED dengan cara:", "points": ["Menyalakan AED", "Menempelkan pads AED pada dada kanan bagian atas dan dada kiri bagian bawah", "Melakukan analisis irama dengan memastikan tidak ada yang menyentuh pasien", "Menekan tombol shock jika dianjurkan", "Segera melanjutkan kompresi dada setelah dilakukan shock ATAU irama yang muncul tidak dilakukan shock"]},
+    {"no": 13, "section": "KETERAMPILAN PROSEDURAL", "text": "Setelah lima siklus Kompresi dada-bantuan napas, memeriksa respon korban, napas, dan pulsasi arteri karotis. Jika korban bernapas spontan dan ada pulsasi arteri karotis, menempatkan korban ke posisi pulih."},
+    {"no": 14, "section": "KETERAMPILAN PROSEDURAL", "text": "Memastikan bantuan tim ahli sudah dalam perjalanan."},
+    {"no": 15, "section": "KETERAMPILAN PROSEDURAL", "text": "Memeriksa kondisi korban secara periodik setiap 2 menit sampai datang bantuan tim ahli."},
+    {"no": 16, "section": "PERILAKU PROFESIONAL", "text": "", "points": ["Melakukan setiap tindakan dengan hati-hati dan teliti sehingga tidak membahayakan korban dan diri sendiri.", "Melakukan setiap tindakan dengan percaya diri.", "Mengetahui keterbatasan sebagai penolong."]}
+  ],
+  "notes": [
+    "*disuaikan dengan kasus"
+  ],
+  "issues": [
+    "Item 12: sel item diawali catatan \"*disuaikan dengan kasus\" sebelum kalimat \"Melakukan pemasangan dan penggunaan AED dengan cara:\"; catatan itu dipindah ke `notes` (tidak ada catatan kaki * lain yang dirujuk). Lima langkah bernomor 1–5 disimpan sebagai `points` tanpa nomornya.",
+    "Item 7 dan 8: judul item (\"Kompresi dada\", \"Bantuan napas.\") diikuti satu paragraf rincian di baris berikutnya; paragraf itu disimpan sebagai satu `points` (bukan butir bertanda di PDF). Untuk item 8 ekstraksi tidak menunjukkan apakah \"Membuka jalan napas...\" dan \"Memberikan 2 kali bantuan napas...\" dua baris terpisah atau satu paragraf, jadi disimpan sebagai satu entri.",
+    "Item 16 tidak punya kalimat induk: sel item hanya berisi tiga butir (•), jadi `text` dikosongkan dan ketiga butir disimpan di `points`.",
+    "Item 10 dan item 13 sama-sama diawali \"Setelah lima siklus Kompresi dada-bantuan napas, memeriksa respon korban, napas, dan pulsasi arteri karotis.\" (item 13 menambah posisi pulih) — disalin apa adanya.",
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi PDF tidak memuat catatan kaki * untuk global rating."
+  ]
+}

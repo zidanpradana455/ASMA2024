@@ -1,0 +1,44 @@
+{
+  "skill": "paru",
+  "station": "02",
+  "pdf": "Ceklis station 2 (Paru) untuk peserta.pdf",
+  "driveId": "1znwJaZ9TqCKcgnj6UWcsbDMi6t4K5LmU",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Paru",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 45,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "INTERAKSI DOKTER-PASIEN", "text": "GREET (Salam, memperkenalkan diri, perilaku non verbal, serta menanyakan identitas pasien secara sekuensial dan empati, ramah, membangun kepercayaan pasien)"},
+    {"no": 2, "section": "PEMERIKSAAN FISIK", "text": "Menjelaskan maksud tujuan dari pemeriksaan, tindakan/ pemeriksaan yang akan dilakukan dan meminta ijin untuk melakukannya serta memposisikan pasien dengan mempertimbangkan aspek kenyamanan pasien."},
+    {"no": 3, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan tekanan darah (prosedural*)", "guide": "Membebaskan lengan atas pasien, palpasi a. brachialis, memasang manset dg tanda arteri di atas a.brachialis, membuka pipa air raksa, menutup saluran balon pompa, meraba a. Radialis, melakukan pengukuran sistolik palpator dengan memompa pelan-pelan sampai nadi tidak teraba, menurunkan tekanan air raksa, memakai ear piece stetoskop dan menempelkan sisi corong pada a. Brachialis, memompa air raksa sesuai sistolik+ 30 mmHg, menurunkan perlahan untuk mendengarkan suara koroffkof sistolik dan diastolik, melepas dan merapikan alat"},
+    {"no": 4, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan suhu (prosedural*)", "guide": "Membersihkan dan mengibaskan termometer(untuk termometer raksa), memberi instruksi ps membuka ketiak, meletakkan ujung termometer pada ketiak pasien dan menunggu sesuai waktu"},
+    {"no": 5, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan denyut nadi (prosedural*)", "guide": "Meminta ps menjulurkan kedua pergelangan tangan, meletakkan dua jari telunjuk dan tengah meraba arteri radialis, membandingkan regularitas, menghitung nadi selama 30 detik bila reguler kemudian hasil dikali 2 atau 1 menit bila ireguler"},
+    {"no": 6, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan laju respirasi (prosedural*)", "guide": "Mengamati dada, perut, mengalihkan perhatian dan menghitung frekuensi napas pasien selama 30 detik bila reguler kemudian dikali 2."},
+    {"no": 7, "section": "MELAKUKAN PEMERIKSAAN FISIK PARU ANTERIOR DENGAN CARA YANG BENAR", "text": "Inspeksi (bentuk dada, simetrisitas, kelainan kulit)"},
+    {"no": 8, "section": "MELAKUKAN PEMERIKSAAN FISIK PARU ANTERIOR DENGAN CARA YANG BENAR", "text": "Palpasi (tenderness, pengembangan paru, taktil fremitus)"},
+    {"no": 9, "section": "MELAKUKAN PEMERIKSAAN FISIK PARU ANTERIOR DENGAN CARA YANG BENAR", "text": "Perkusi (dasar, pengembangan paru*)", "guide": "perhatikan ketepatan titik perkusi anterior paru, terutama untuk menilai apex paru."},
+    {"no": 10, "section": "MELAKUKAN PEMERIKSAAN FISIK PARU ANTERIOR DENGAN CARA YANG BENAR", "text": "Auskultasi (suara dasar paru)"},
+    {"no": 11, "section": "MENYAMPAIKAN HASIL PEMERIKSAAN FISIK DAN MELAKUKAN EDUKASI SEDERHANA", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 12, "section": "MENYAMPAIKAN HASIL PEMERIKSAAN FISIK DAN MELAKUKAN EDUKASI SEDERHANA", "text": "Menyampaikan edukasi sederhana kepada pasien", "points": ["Cek kesehatan secara berkala", "Tetap tidak merokok", "Rutin berolahraga", "Diet seimbang", "Istirahat cukup", "Kelola stress"]},
+    {"no": 13, "section": "PROFESIONALISME", "text": "Melakukan cuci tangan sebelum dan setelah melakukan pemeriksaan"},
+    {"no": 14, "section": "PROFESIONALISME", "text": "Memperhatikan aspek kenyamanan pasien (menghangatkan stetoskop)"},
+    {"no": 15, "section": "PROFESIONALISME", "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan cakap (bahasa pasien)"}
+  ],
+  "notes": [
+    "Langkah pemeriksaan fisik menyesuaikan kasus yang diujikan",
+    "* mahasiswa dapat dinyatakan fail apabila melakukan kesalahan yang dianggap fatal"
+  ],
+  "issues": [
+    "Glosarium memakai nomor lama: \"No.4 Pemeriksaan tekanan darah\" s.d. \"No.7 Pemeriksaan laju respirasi\" merujuk item 3–6, dan \"No. 10\" (titik perkusi) merujuk item 9 (Perkusi). Isi glosarium dipasang ke item sesuai judulnya."
+  ]
+}

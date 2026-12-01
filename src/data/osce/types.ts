@@ -106,6 +106,10 @@ export type RubricItem = {
   levels?: number[];
   /** Sel deskriptor yang mencakup beberapa level sekaligus, mis. [[1, 2]]. */
   mergedLevels?: number[][];
+  /** Sub-butir yang tercetak di bawah item (mis. poin edukasi). */
+  points?: string[];
+  /** Penjelasan prosedur dari glosarium checklist. */
+  guide?: string;
 };
 
 export type RubricCase = {
@@ -132,6 +136,12 @@ export type Rubric = {
   official: boolean;
   /** Keterangan asal kasus & catatan penguji bila bukan bagian rubrik resmi. */
   casesNote?: string;
+  /** OSCE yang memiliki rubrik ini (id Osce). Dipakai OSCE lain → ditandai sebagai pinjaman. */
+  osce?: string;
+  /** Keterangan skor tercetak di rubrik, bila berbeda dari format OSCE. */
+  labels?: Record<number, string>;
+  /** Catatan kaki rubrik (mis. syarat fail). */
+  notes?: string[];
 };
 
 export type SkillContent = {

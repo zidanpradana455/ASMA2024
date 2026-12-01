@@ -1,0 +1,47 @@
+{
+  "skill": "vaksinasi-anak",
+  "station": "08",
+  "pdf": "Ceklis station 8 Vaksinasi Anak.pdf",
+  "driveId": "1P1uXxV0xxVQ6snRQRA5Sw03VVV2lMUes",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Station 8 Vaksinasi Anak (disesuaikan dengan kasus)",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan sama sekali",
+      "1": "Dilakukan, tetapi tidak lengkap dan teknik tidak tepat",
+      "2": "Dilakukan dengan lengkap tetapi tidak tepat",
+      "3": "Dilakukan dengan lengkap dan tepat"
+    }
+  },
+  "maxScore": 45,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas anak (Nama, usia, jenis kelamin) dan ibu (Nama, alamat), serta memastikan adanya buku KIA"},
+    {"no": 2, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Menjelaskan prosedur imunisasi kepada ortu pasien"},
+    {"no": 3, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Meminta persetujuan tindakan (inform consent) kepada orang tua"},
+    {"no": 4, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Mempersiapkan vaksin dan peralatan yang dibutuhkan"},
+    {"no": 5, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Mempersiapkan vaksin yang baik dengan melihat: nama vaksin, tanggal kadaluarsa, tanggal belum terlampaui, tanggal buka (<4 minggu), indicator VVM (kategori A atau B)"},
+    {"no": 6, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Mengambil vaksin dengan mengusap karet penutup vial vaksin terlebih dahulu dengan swab alkohol dan tunggu sampai kering, mengambil vaksin pentabio sejumlah 0,5 ml dengan menggunakan syringe 3 ml, atau ADS 0,5 ml"},
+    {"no": 7, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Melakukan cuci tangan sebelum tindakan dengan langkah yang benar, dapat dengan sarung tangan sekali pakai ATAU tanpa menggunakan sarung tangan sekali pakai, melakukan desinfeksi pada tempat suntikan dengan kapas air hangat/swab alkohol secara sirkuler dan pastikan benar-benar kering."},
+    {"no": 8, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Memberi injeksi di lengan kiri sepertiga proximal secara intramuskular (sudut jarum 90o terhadap kulit),tutup dengan plester, tidak melakukan recapping dan membuang syringe pada safety box."},
+    {"no": 9, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Membuka sarung tangan dan membuang di tempat sampah medis, melakukan cuci tangan setelah tindakan dengan langkah yang benar"},
+    {"no": 10, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Menyampaikan perlu dilakukan pemantauan 30 menit pasca imunisasi untuk melihat kemungkinan kejadian ikutan pasca imunisasi (KIPI)"},
+    {"no": 11, "section": "MELAKUKAN PROSEDUR VAKSINASI", "text": "Melakukan pencatatan imunisasi pentabio yang telah dilakukan di BUKU KIA (Peserta ujian menuliskan nama vaksin, tanggal dilakukan, lokasi penyuntikan, no batch, tanda tangan dan nama terang vaksinator)"},
+    {"no": 12, "section": "EDUKASI", "text": "Manfaat vaksin yang diberikan adalah?, yang bertujuan ?suntikan diberikan secara ?"},
+    {"no": 13, "section": "EDUKASI", "text": "Efek samping yang mungkin muncul diantaranya demam yang akan muncul pada 48 jam pertama setelah pemberian imunisasi, kejang, penurunan kesadaran, bengkak dan nyeri di area suntikan"},
+    {"no": 14, "section": "EDUKASI", "text": "Jadwal imunisasi yang berikutnya adalah BIAS kelas 1 SD mendapatkan MR dan DT"},
+    {"no": 15, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Memperhatikan kenyamanan pasien", "Menunjukkan rasa hormat kepada pasien dan orang tua", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [
+    "GLOSARIUM Global rating scale adalah kesan penguji setelah melihat kemampuan peserta dalam melakukan pemeriksaan secara keseluruhan dengan mengacu pada tujuan belajar Fase 1. Tujuan belajar Fase 1 adalah melakukan keterampilan klinis dasar pemeriksaan anemia. Kategori penilaian terdiri atas gagal (fail), minimal kemampuan untuk dinyatakan lulus (borderline), lulus (pass), dan sempurna (excellent)."
+  ],
+  "issues": [
+    "Item 12 berisi tanda tanya kosong (\"adalah?, yang bertujuan ?suntikan diberikan secara ?\"), tampaknya isian templat yang belum diisi; disalin apa adanya.",
+    "Item 8 \"sudut jarum 90o\" kemungkinan besar \"90°\" (simbol derajat terbaca sebagai huruf o saat ekstraksi); disalin apa adanya.",
+    "Item 5 pada teks hasil ekstraksi tertulis \"(\\<4 minggu)\"; escape markdown dihapus menjadi \"(<4 minggu)\".",
+    "Keterangan skor berbeda dari paru.json: 0 = \"Tidak dilakukan sama sekali\", 1 = \"Dilakukan, tetapi tidak lengkap dan teknik tidak tepat\", 2 = \"Dilakukan dengan lengkap tetapi tidak tepat\", 3 = \"Dilakukan dengan lengkap dan tepat\" (disalin sesuai PDF).",
+    "Glosarium global rating menyebut tujuan belajar \"pemeriksaan anemia\", tampaknya sisa templat checklist lain."
+  ]
+}

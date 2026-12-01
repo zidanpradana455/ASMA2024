@@ -64,6 +64,8 @@ tests/                     tes data, rute, skor, dan kecocokan konten
 
 Mini OSCE Semester 4 dibuat ulang dengan `node scripts/import-mini-osce.mjs "<folder repo JStudyC>"`: item rubrik dari `content-src/mini-osce-2026/` (salinan PDF FINAL), kasus dan catatan kompetensi dari JStudyC. Kejanggalan di PDF asli dicatat di `docs/rubrik-mini-osce-2026-catatan.md`.
 
+Rubrik peer OSCE Fase I dibuat dengan `node scripts/import-osce-fase-1.mjs` dari `content-src/osce-fase-1/` (salinan 31 checklist resmi angkatan 2024; aturan salin di README folder itu). Stase OSCE KKD 1 yang materinya sama memakai rubrik ini sebagai "checklist pinjaman" sampai checklist 2026 terbit. Kejanggalan checklist dicatat di `docs/checklist-osce-fase-1-catatan.md`.
+
 Skill yang sama dipakai di semua kurikulum yang merujuknya, jadi konten cukup ditulis sekali. Stase baru cukup ditambahkan di `src/data/osce/curricula.ts`.
 
 ## Tema

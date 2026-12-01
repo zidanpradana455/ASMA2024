@@ -39,6 +39,11 @@ export function resolvePath(pathname: string) {
   return {c, o, s, mode: mode as Mode | undefined};
 }
 
+/** Nama OSCE + kurikulum, mis. "OSCE Fase I (Kurikulum 2021)". */
+export function osceLabel(osceId: string) {
+  for (const c of curricula) for (const o of c.osces) if (o.id === osceId) return `${o.title} (Kurikulum ${c.year})`;
+  return undefined;
+}
 export const numberedCount = (o: Osce) => o.stations.filter(s => !s.rest).length;
 export function neighbours(o: Osce, s: Station) {
   const list = o.stations.filter(x => !x.rest);

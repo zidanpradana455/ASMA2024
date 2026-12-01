@@ -1,0 +1,53 @@
+{
+  "skill": "antenatal-care",
+  "station": "10",
+  "pdf": "Ceklis station 10 (ANC) untuk peserta.pdf",
+  "driveId": "18dwKA0neL400HTftr9U0vaXpb0JJXiuB",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Sistem Reproduksi - ANC",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 66,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, mengenalkan diri, menggunakan pertanyaan terbuka, dan menanyakan maksud pasien."},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Menanyakan identitas, umur, dan paritas, Hari pertama haid terakhir, berapa lama menikah"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi Keluhan pada kehamilan saat ini (kontraksi, ketuban rembes, gerakan janin, perdarahan, problem lain, riwayat ANC, pengobatan lain)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi riwayat kehamilan sebelumnya (paritas atau adanya abortus, waktu kelahiran sebelumnya, cara kelahiran sebelumnya Spontan/vacuum/forceps atau vacuum, berat bayi sebelumnya, komplikasi pada kehamilan sebelumnya)"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi riwayat penyakit saat ini dan dahulu (penyakit jantung, DM, hipertensi, HIV, STI, TB, riwayat operasi, alergi, asma, kelainan darah, epilepsy), penyakit keluarga (hipertensi, diabetes, TB, thalassemia, dll), Eksplorasi riwayat kontrasepsi, imunisasi, riwayat sosioekonomi (edukasi, pekerjaan, merokok, alcohol)"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Menjelaskan prosedur pemeriksaan dan informed consent"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan tanda vital dan BMI"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyilahkan pasien tidur terlentang dan membuka penutup perut sambil menutup bagian bawah badan ibu mulai dari pangkal paha"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Berdiri di sebelah kanan pasien"},
+    {"no": 11, "section": "Leopold 1:", "text": "Tinggi Fundus Uteri: Menempatkan sisi lateral jari telunjuk kiri di atas fundus uteri untuk menentukan tinggi fundus. Sebutkan tinggi fundus"},
+    {"no": 12, "section": "Leopold 1:", "text": "Berikan tekanan lembut pada area fundus dengan permukaan palmar tangan kiri dan kanan (3-4 jari) secara bergantian untuk mengetahui apa yang ada di fundus (globular dan keras adalah kepala; globular dan lunak adalah bokong; kosong berarti letak melintang) . Sebutkan bagian janin pada fundus"},
+    {"no": 13, "section": "Leopold 2:", "text": "Memberikan tekanan lembut dengan secara bersamaan atau bergantian meletakkan tangan kiri dan kanan dari segmen atas ke bawah rahim. Turunkan tangan di sepanjang dinding perut. Rasakan bagian yang rata, keras dan memanjang (punggung) atau bagian kecil, lunak dan banyak bagian (tungkai). Sebutkan hasil dari palpasi."},
+    {"no": 14, "section": "Leopold 3:", "text": "Ibu jari dan jari dari satu tangan dominan memegang bagian bawah perut ibu, tepat di atas simfisis pubis, untuk meraba bagian janin yang terletak di bagian bawah (globular dan keras adalah kepala; globular dan lunak adalah bokong; kosong berarti letak melintang). Sebutkan bagian terbawah dari janin."},
+    {"no": 15, "section": "Leopold 4:", "text": "Berdiri di sisi kanan pasien, menghadap kaki pasien. Meletakkan ujung distal tangan kanan dan kiri pada segmen bawah uterus. Ujung jari harus diletakkan di tepi atas simfisis (Merapatkan semua jari untuk meraba segmen terbawah rahim)"},
+    {"no": 16, "section": "Leopold 4:", "text": "Mengarahkan tangan ke arah pintu atas panggul. Pada presentasi verteks, cephalic prominence berada pada sisi yang sama dengan bagian-bagian kecil (limbs). Pada presentasi wajah, penonjolan kepala berada pada sisi yang sama dengan bagian datar dan memanjang (punggung). Sebutkan dimana letak cephalic prominence!"},
+    {"no": 17, "section": "Leopold 4:", "text": "Sambil memberikan tekanan yang dalam ke arah pintu atas panggul, gerakkan kedua tangan ke kaudal dan coba temukan apakah kedua tangan konvergen atau divergen. (Divergen berarti kepala sudah masuk panggul, konvergen berarti kepala tidak masuk panggul). Tentukan apakah kepala janin sudah masuk panggul atau belum"},
+    {"no": 18, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mengukur tinggi fundus uteri menggunakan pita pengukur untuk memperkirakan berat janin dan usia kehamilan. Memasang pita pengukur dari simfisis pubis ke fundus uteri. * Sisi 'cm' pita pengukur ditempatkan ke bawah untuk menghindari bias. Pengukuran dilakukan dua kali."},
+    {"no": 19, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Pemantauan denyut jantung janin menggunakan fetoskop laenec atau fetal Doppler selama 1 menit untuk mengevaluasi frekuensi, intensitas dan keteraturan. Periksa arteri radialis ibu sembari pengukuran DJJ untuk memastikan bahwa DJJ bukan denyut nadi ibu."},
+    {"no": 20, "section": "EDUKASI", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 21, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien (edukasi tanda persalinan, edukasi tanda bahaya, follow-up selanjutnya)"},
+    {"no": 22, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Di dalam kelompok MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK ada sub-judul \"Leopold 1:\" (item 11–12), \"Leopold 2:\" (13), \"Leopold 3:\" (14), \"Leopold 4:\" (15–17); sub-judul itu dipakai sebagai `section` item tersebut.",
+    "Ambigu: tidak ada judul baru sebelum item 18–19 (pita ukur TFU dan DJJ; ada pergantian halaman sebelum item 18). Karena isinya bukan bagian manuver Leopold 4, item 18–19 dikembalikan ke section MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK.",
+    "Item 18 memuat tanda \"*\" di tengah kalimat (\"* Sisi 'cm' pita pengukur...\") tanpa glosarium/catatan kaki yang dirujuk; disalin apa adanya.",
+    "Item 16: ekstraksi menulis \"prominence\\!\" (escape markdown); disalin sebagai \"!\".",
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi PDF tidak memuat catatan kaki * apa pun.",
+    "Item 22: butir pertama terpotong menjadi dua butir di ekstraksi (\"...sehingga tidak membahayakan\" / \"pasien dan diri sendiri\"); digabung kembali menjadi satu butir."
+  ]
+}

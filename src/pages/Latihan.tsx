@@ -4,7 +4,7 @@ import {ArrowLeft, ArrowRight, ArrowUpRight, Search, X} from 'lucide-react';
 import type {Curriculum, Mode, Osce, Station} from '../data/osce/types';
 import {modeLabels, modes} from '../data/osce/types';
 import {
-  curricula, curriculumPath, generalResources, getSkill, latestChecklist, neighbours, numberedCount, oscePath,
+  curricula, curriculumPath, generalResources, getSkill, latestChecklist, neighbours, numberedCount, osceLabel, oscePath,
   resolvePath, skillResources, sourcesPath, stationPath, stationResources, type SkillResource,
 } from '../lib/osce';
 import {manifest} from '../content/manifest';
@@ -166,7 +166,7 @@ function StationPage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode?
       </>)}
 
       {mode === 'peer' && (!all ? <p className="note">Memuat…</p> : rubricOptions.length
-        ? <PeerRubric key={s.id} osce={o} stationTitle={`${o.title} · Stase ${s.no} ${s.title}`} stationPath={stationPath(c, o, s)} options={rubricOptions}/>
+        ? <PeerRubric key={s.id} osce={o} stationTitle={`${o.title} · Stase ${s.no} ${s.title}`} stationPath={stationPath(c, o, s)} options={rubricOptions} borrowedFrom={osceLabel}/>
         : <EmptyModule title="Rubrik peer belum tersedia">
           {c.id === 'k2026' && !s.sourceStation ? 'Checklist resmi stase ini belum ada, jadi peer simulation belum bisa dilakukan.' : 'Rubrik interaktif disusun dari checklist resmi. Untuk sementara, pakai checklist PDF-nya:'}
           {s.skills.map(x => latestChecklist(x.skill)).filter((r): r is SkillResource => !!r).length > 0 && <ResourceRows resources={s.skills.map(x => latestChecklist(x.skill)).filter((r): r is SkillResource => !!r)} compact/>}

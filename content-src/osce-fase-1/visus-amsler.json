@@ -1,0 +1,42 @@
+{
+  "skill": "visus-amsler",
+  "station": "04",
+  "pdf": "Ceklis station 4 (Visus dan Amsler Grid) untuk peserta.pdf",
+  "driveId": "1p2UpsvquYtp-17topoDLz1YJdW5NM7wM",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Station 4 - Pemeriksaan Mata (Visus dan Amsler Grid)",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 48,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi permasalahan (kebutuhan pasien, riwayat penyakit sekarang, dahulu, keluarga, riwayat pengobatan)"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "INFORMED CONSENT: Menjelaskan maksud dan tujuan pemeriksaan yang akan dilakukan, tindakan/pemeriksaan yang akan dilakukan, dan meminta ijin untuk melakukannya"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 5, "section": "PEMERIKSAAN VISUS", "text": "Minta pasien agar duduk menghadap Snellen chart dengan jarak 6 meter. Jika pasien memakai kacamata, minta agar ia melepaskannya."},
+    {"no": 6, "section": "PEMERIKSAAN VISUS", "text": "Minta pasien agar menutup sebelah mata satu persatu yang tidak diperiksa tanpa menekannya, pemeriksaan dimulai pada mata kanan"},
+    {"no": 7, "section": "PEMERIKSAAN VISUS", "text": "Minta pasien agar memandang ke depan dengan santai, tanpa memicingkan mata."},
+    {"no": 8, "section": "PEMERIKSAAN VISUS", "text": "Minta pasien untuk mengidentifikasi semua huruf yang tercetak pada Snellen chart, dimulai dari deretan paling atas kemudian menurun, satu persatu tanpa kaca mata dan dengan kaca mata (bila ada)"},
+    {"no": 9, "section": "PEMERIKSAAN VISUS", "text": "Gunakan Snellen chart, menghitung jari, lambaian tangan, atau daya tangkap terhadap cahaya dengan cara yang benar sesuai temuan"},
+    {"no": 10, "section": "PEMERIKSAAN VISUS", "text": "Lakukan prosedur yang sama pada mata kiri"},
+    {"no": 11, "section": "PEMERIKSAAN AMSLER GRID", "text": "Minta pasien untuk menutup sebelah mata yang tidak diperiksa tanpa menekannya, dimulai pada mata kanan"},
+    {"no": 12, "section": "PEMERIKSAAN AMSLER GRID", "text": "Minta pasien untuk melihat amsler grid (Fokus pada titik hitam di central) pada jarak 30-40cm"},
+    {"no": 13, "section": "PEMERIKSAAN AMSLER GRID", "text": "Minta pasien untuk mendeskripsikan apa yang dilihat dari amsler grid", "points": ["Apakah garis yang ada tampak lurus / berkelok?", "Apakah ada yang tertutup area kehitaman / hilang (putih tanpa garis)?"]},
+    {"no": 14, "section": "PEMERIKSAAN AMSLER GRID", "text": "Lakukan prosedur yang sama pada mata kiri"},
+    {"no": 15, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana (hasil pemeriksaan visus dan Amsler Grid) kepada pasien"},
+    {"no": 16, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan:", "points": ["Melakukan setiap tindakan dengan hati-hati & teliti sehingga tidak membahayakan pasien & diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Tanda * pada \"GLOBAL RATING*\" tidak disertai catatan kaki/keterangan di PDF."
+  ]
+}

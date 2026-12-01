@@ -1,0 +1,45 @@
+{
+  "skill": "anemia-limfe",
+  "station": "01",
+  "pdf": "Ceklis station 1 (Hematologi dan Imunologi) untuk peserta.pdf",
+  "driveId": "1WnCYIYoHhzo7FfzpZbHltqBSC-TwDPyK",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Sistem Hematologi dan Imunologi",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 54,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, mengenalkan diri, menanyakan identitas, (nama, umur, alamat tempat tinggal, pekerjaan)"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: PENGGALIAN PERMASALAHAN", "text": "Menggali keluhan utama dan riwayat penyakit sekarang (onset penyakit, karakteristik keluhan utama, gejala penyerta, riwayat pengobatan) dan faktor yang memperberat dan memperingan"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: PENGGALIAN PERMASALAHAN", "text": "Menggali faktor risiko (riwayat diet/gaya hidup, riwayat penyakit serupa pada keluarga/ lingkungan), riwayat penyakit kronik"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PENGGALIAN PERMASALAHAN", "text": "Melakukan penggalian permasalahan dengan sistematis menggunakan penalaran klinik yang tepat dan resume masalah"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyampaikan tujuan dan cara pemeriksaan serta meminta persetujuan pasien secara lisan"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan dengan alcuta metode WHO"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Meminta pasien merespon pemeriksaan (saat menilai tekstur permukaan, ukuran, nyeri, faktor terkait tumor, dan perdarahan atau infeksi)"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan inspeksi konjungtiva dan sklera (tanpa senter), mulut dan lidah (dengan senter) dengan cara yang tepat"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan inspeksi di area leher, area supraclavicula, hingga axilla bilateral (benjolan, warna kulit dan tanda inflamasi)"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan kelenjar limfe di leher dengan tepat pada posisi duduk dan membebaskan area pemeriksaan dari pakaian (palpasi pada occipital, cervicalis posterior, cervicalis superficial, supraclavicular, auricula posterior, cervicalis profundus, tonsilaris, submandibular, submentalis, auricula anterior)"},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan kelenjar limfe axilla bilateral dengan tepat pada posisi pasien duduk dengan membebaskan area pemeriksaan dari pakaian (abduksi lengan sehingga fossa axillaris terekspos) pada area lateral, subscapularis, sentral dan pectoralis"},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Meminta pasien berbaring dan membebaskan area abdomen dari pakaian, lengan di samping badan, lutut ditekuk dan dokter berdiri di kanan pasien"},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Inspeksi abdomen dengan cara berdiri mengamati dari samping dan atas regio abdomen (terutama menilai adanya benjolan di area abdomen)"},
+    {"no": 14, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan perkusi hepar dan lien dengan prosedur yang tepat"},
+    {"no": 15, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan palpasi dengan cara yang benar untuk pembesaran hepar, lien, ginjal atau adanya limfonodi abdomen yang teraba, termasuk inguinal kanan dan kiri"},
+    {"no": 16, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan inspeksi ekstremitas superior-inferior bilateral termasuk kuku (terutama warna pucat, hematoma, dan bentuk kuku)"},
+    {"no": 17, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan hasil pemeriksaan kepada pasien dan menutup sesi pemeriksaan fisik."},
+    {"no": 18, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri.", "Memperhatikan kenyamanan pasien,", "Melakukan tindakan sesuai prioritas.", "Menunjukkan rasa hormat kepada pasien.", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan."]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" bertanda * tetapi PDF tidak mencetak catatan kaki/keterangan untuk tanda tersebut.",
+    "Checklist ini tidak memiliki kelompok/item EDUKASI (berbeda dari checklist stase lain)."
+  ]
+}

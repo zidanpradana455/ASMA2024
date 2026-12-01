@@ -1,0 +1,49 @@
+{
+  "skill": "pap-smear",
+  "station": "10",
+  "pdf": "Ceklis station 10 (Pap Smear) untuk peserta.pdf",
+  "driveId": "1jNI7yq4m8ZrBtpQ0l4HxelZBGKqpbtXb",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Sistem Reproduksi - PAP Smear",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 54,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, memperkenalkan diri, menanyakan identitas pasien (nama, usia, paritas)"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS SEDERHANA", "text": "Menanyakan keluhan utama/maksud kedatangan pasien (keputihan) dan mengeksplorasi riwayat penyakit sekarang (onset penyakit, karakteristik keluhan utama, gejala penyerta, riwayat pengobatan)"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS SEDERHANA", "text": "Menanyakan Riwayat penyakit dahulu dan riwayat penyakit keluarga (Riwayat penyakit serupa pada keluarga)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS SEDERHANA", "text": "Eksplorasi faktor risiko (riwayat diet/gaya hidup, merokok dan faktor yang memperberat dan memperingan, riwayat menstruasi, riwayat kontrasepsi"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS SEDERHANA", "text": "Melakukan verbal informed consent (minta persetujuan kepada pasien akan dilakujan pemberiksaan)"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mempersiapkan instrumen, larutan fiksasi, dan formulir rujukan pemeriksaan sitologi dan menyalakan lampu pemeriksaan"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mempersilakan pasien berkemih dan berbaring pada posisi litotomi"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan 6 langkah kemudian melakukan inspeksi dan palpasi abdomen"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan dan memakai sarung tangan kemudian melakukan pemeriksaan inspeksi, palpasi genitalia eksterna dan inspekulo"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memasukkan dengan benar spatula ke dalam kanalis servikalis, memutarnya 360o untuk mengusap semua permukaan serviks/Memasukan dengan benar cytobrush ke dalam kanalis servikalis memutarnya 180o untuk mengusap semua permukaan serviks"},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mengoles spatula/ cytobrush di atas kaca objek yang disediakan"},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memasukkan kaca objek ke dalam larutan fiksasi Alkohol 90%"},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melepas speculum"},
+    {"no": 14, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memasukkan sarung tangan ke dalam chlorine 0,5%, kemudian mencuci tangan"},
+    {"no": 15, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mematikan lampu pemeriksaan"},
+    {"no": 16, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan setelah pemeriksaan"},
+    {"no": 17, "section": "EDUKASI", "text": "", "points": ["Menjelaskan hasil pemeriksaan ginekologi yang dilakukan", "Menjelaskan bahwa hasil pap smear membutuhkan waktu kurang lebih 1 minggu", "Menjelaskan bahwa apabila hasilnya normal pasien harus deteksi dini secara rutin"]},
+    {"no": 18, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Item 17 tidak punya kalimat induk: sel item hanya berisi tiga butir (•), jadi `text` dikosongkan dan ketiga butir disimpan di `points`.",
+    "Item 18: butir pertama terpotong menjadi dua butir di ekstraksi (\"...sehingga tidak membahayakan\" / \"pasien dan diri sendiri\"); digabung kembali menjadi satu butir.",
+    "Item 8 dicetak tanpa titik setelah nomor (\"8 Mencuci tangan...\").",
+    "Item 10: \"360o\" dan \"180o\" disalin seperti hasil ekstraksi; kemungkinan besar maksudnya 360° dan 180° (simbol derajat terbaca sebagai huruf o).",
+    "Item 4: kurung buka \"(riwayat diet/gaya hidup, ...\" tidak pernah ditutup (seperti tercetak).",
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi PDF tidak memuat catatan kaki * apa pun."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "skill": "ekg",
+  "station": "09",
+  "pdf": "CEKLIS Station 9 - EKG.pdf",
+  "driveId": "1lXnGMLA2GLWuLtMZFb2dK0wLTlFg632J",
+  "cohort": "2024",
+  "title": "OSCE Pemeriksaan EKG",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik"
+    }
+  },
+  "maxScore": 36,
+  "globalRating": [
+    "FAIL",
+    "BORDERLINE",
+    "PASS",
+    "EXCELLENT"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "section": "PERSIAPAN TINDAKAN",
+      "text": "Memberi salam, memperkenalkan diri, menanyakan identitas"
+    },
+    {
+      "no": 2,
+      "section": "PERSIAPAN TINDAKAN",
+      "text": "Memberikan penjelasan mengenai tindakan dan meminta persetujuan pasien"
+    },
+    {
+      "no": 3,
+      "section": "PERSIAPAN TINDAKAN",
+      "text": "Meminta pasien untuk melepaskan barang-barang berbahan logam"
+    },
+    {
+      "no": 4,
+      "section": "PERSIAPAN TINDAKAN",
+      "text": "Meminta pasien untuk membuka baju bagian depan dan berbaring di bed pemeriksaan"
+    },
+    {
+      "no": 5,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Melakukan pengecekan mesin EKG, menyambungkan kabel ke sumber listrik, memastikan kabel-kabel sudah terpasang"
+    },
+    {
+      "no": 6,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Melakukan cuci tangan sebelum dan setelah melakukan tindakan"
+    },
+    {
+      "no": 7,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Membersihkan . elektroda dengan alkohol"
+    },
+    {
+      "no": 8,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Membersihkan kulit pasien dengan alkohol"
+    },
+    {
+      "no": 9,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Memberikan gel pada lokasi yang akan dipasang elektroda"
+    },
+    {
+      "no": 10,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Meletakkan elektroda dengan benar pada lokasi yang telah diberikan gel"
+    },
+    {
+      "no": 11,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Memastikan kertas print sudah terpasang dengan benar"
+    },
+    {
+      "no": 12,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Melakukan perekaman EKG"
+    },
+    {
+      "no": 13,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Menuliskan identitas pasien dan waktu pemeriksaan pada hasil EKG"
+    },
+    {
+      "no": 14,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Melepas seluruh elektroda dari tubuh pasien"
+    },
+    {
+      "no": 15,
+      "section": "TEKNIK PEMERIKSAAN EKG",
+      "text": "Membersihkan gel dari tubuh pasien, meminta untuk memakai baju kembali"
+    },
+    {
+      "no": 16,
+      "section": "INTERPRETASI HASIL EKG",
+      "text": "Menyampaikan bacaan irama dan heart rate hasil EKG pasien kepada penguji"
+    },
+    {
+      "no": 17,
+      "section": "INTERPRETASI HASIL EKG",
+      "text": "Menyampaikan hasil EKG secara umum kepada pasien"
+    },
+    {
+      "no": 18,
+      "section": "PERILAKU PROFESIONAL",
+      "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :",
+      "points": [
+        "Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri",
+        "Memperhatikan kenyamanan pasien",
+        "Melakukan tindakan sesuai prioritas",
+        "Menunjukkan rasa hormat kepada pasien",
+        "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"
+      ]
+    }
+  ],
+  "notes": [],
+  "issues": [
+    "Penyebut nilai tercetak 36, padahal 18 item × skor maksimal 3 = 54 (36 setara 12 item × 3 atau 18 item × 2). Penyebut disalin apa adanya.",
+    "Keterangan skor terpotong: hanya tercetak \"Skor 0 = Tidak dilakukan\", \"Skor 1 = Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)\", dan \"Skor 2 = Dilakukan dengan baik\" (tampaknya terpotong dari \"Dilakukan dengan baik dan lengkap\"); keterangan Skor 3 tidak ada. Kolom SKOR tetap mencetak 0 1 2 3, sehingga `scale.max` = 3 dan label 3 dikosongkan.",
+    "Item 7 tercetak \"Membersihkan . elektroda dengan alkohol\" (ada titik nyasar); disalin apa adanya.",
+    "Judul \"GLOBAL RATING*\" bertanda \"*\", tetapi PDF tidak memuat catatan kaki/glosarium yang menjelaskannya.",
+    "Pembanding: checklist EKG angkatan 2022 (\"Checklist OSCE Fase 1 - Station 9A-B.pdf\", id 1VL9rYlMSkTEnwMHk2zsFNOWDh7EVe0fR) memuat 18 item yang sama dengan keterangan Skor 3 = \"Sempurna (lengkap, sistematis, dan teknik tepat)\" dan penyebut 54. Penyebut 36 dan keterangan yang terpotong di versi 2024 dianggap salah cetak; skala dipakai 0–3 dan skor maksimal dihitung 54."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill": "akses-intravena",
+  "station": "13",
+  "pdf": "Ceklis station 13 (IV LNE) untuk peserta.pdf",
+  "driveId": "1B9W6ytYeSNsxvBK1E4ltW6Bha4SNKoyx",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemasangan Jalur Intravena",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 48,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "KETERAMPILAN PROSEDURAL", "text": "Menjelaskan prosedur yang akan dilakukan serta memperoleh persetujuan dari pasien"},
+    {"no": 3, "section": "KETERAMPILAN PROSEDURAL", "text": "Persiapkan alat yang sesuai pada tempatnya"},
+    {"no": 4, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan Hand rub dengan alcohol 70%"},
+    {"no": 5, "section": "KETERAMPILAN PROSEDURAL", "text": "Memakai handschoen"},
+    {"no": 6, "section": "KETERAMPILAN PROSEDURAL", "text": "M Mempersiapkan infus set dan cairan yang akan digunakan.", "points": ["Memilih infus set, Abocath dan cairan infus.", "Mempersiapkan alcohol swab, kassa steril, plester, kidney bowl, tiang infus, Tourniquet, sharps container.", "Membuka ouflow kantong PRC (jika baru)", "Mengunci regulator transfuse set", "Membuka tutup spike transfusi set", "Pegang botol/kantong PRC menggunakan tangan kiri dan gunakan tangan kanan untuk menusukkan spike ke outflow botol infus.", "Menggantung kantong PRC ke tiang infus", "Isi setengah drip chamber dengan cairan PRC", "Buka regulator sehingga cairan infus mengalir mengisi infus set", "Memastikan tidak ada gelembung udara,dan menggantung di tiang infus"]},
+    {"no": 7, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan identifikasi vena dan menggunakan tourniquet 10-20cm proximal area puncture"},
+    {"no": 8, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan prosedur aseptik pada area vena yang dipilih secara sirkuler dan tunggu kering hingga 30 detik"},
+    {"no": 9, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan traksi vena dan melakukan puncture Abocath dengan sudut 15-300 dengan bevel menghadap ke atas hingga First flashback blood terlihat dengan memperhatikan prinsip sterilitas"},
+    {"no": 10, "section": "KETERAMPILAN PROSEDURAL", "text": "Menurunkan kemiringan sudut, kemudian mendorong Abocath secara perlahan untuk memastikan jarum masih di dalam lumen vena. Kemudian mendorong kanula (nylon part) secara perlahan dan akan terlihat second flash back blood mengisii kanula"},
+    {"no": 11, "section": "KETERAMPILAN PROSEDURAL", "text": "Melepaskan tourniquet, melakukan penekanan pada proximal kanul, kemudian melepas introducer dan menghubungkan kanul ke infus set."},
+    {"no": 12, "section": "KETERAMPILAN PROSEDURAL", "text": "B Membuka regulator memastikan aliran lancar"},
+    {"no": 13, "section": "KETERAMPILAN PROSEDURAL", "text": "Melakukan fiksasi menggunakan plester dan kassa steril"},
+    {"no": 14, "section": "KETERAMPILAN PROSEDURAL", "text": "M Mengatur kecepatan tetesan sesuai perhitungan?"},
+    {"no": 15, "section": "KETERAMPILAN PROSEDURAL", "text": "Membuang alat dan bahan habis pakai sesuai dengan tempatnya (sampah infeksius, Non infeksis dan Tajam)"},
+    {"no": 16, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Item 6, 12, dan 14 diawali huruf lepas (\"M Mempersiapkan\", \"B Membuka\", \"M Mengatur\") — kemungkinan sisa suntingan di dokumen sumber; disalin apa adanya.",
+    "Item 14 diakhiri tanda tanya (\"sesuai perhitungan?\") seperti tercetak.",
+    "Item 9: \"sudut 15-300\" disalin seperti hasil ekstraksi; kemungkinan besar maksudnya 15–30° (simbol derajat terbaca sebagai angka 0).",
+    "Item 6 menyebut kantong PRC/transfusi set di butir persiapan cairan infus — disalin apa adanya.",
+    "Item 16: butir pertama terpotong menjadi dua butir di ekstraksi (\"...sehingga tidak membahayakan\" / \"pasien dan diri sendiri\"); digabung kembali menjadi satu butir.",
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi PDF tidak memuat catatan kaki * apa pun."
+  ]
+}

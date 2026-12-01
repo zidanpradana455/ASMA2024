@@ -1,0 +1,43 @@
+{
+  "skill": "lokomotor-pembalutan",
+  "station": "14",
+  "pdf": "Ceklis station 14 (Muskuloskeletal Exam dan Bandaging) untuk peserta.docx (2).pdf",
+  "driveId": "1DvcpGoFLcCnoE0f7M1ksJVcmCo2FGSQm",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Basic Locomotor Examination And Bandaging",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 36,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi keluhan utama dan riwayat penyakit sekarang (riwayat trauma, gejala penyerta, riwayat pengobatan), faktor risiko, dan riwayat penyakit keluarga"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Menyimpulkan hasil anamnesis dan menjelaskan pemeriksaan fisik yang akan dilakukan"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan cuci tangan sebelum dan sesudah pemeriksaan fisik"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Pemeriksaan musculoskeletal inspeksi, palpasi, movement (Look, Feel dan Move)"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan informed consent tindakan bandaging kepada pasien"},
+    {"no": 7, "section": "TINDAKAN PEMASANGAN BANDAGE", "text": "Memilih perban yang tepat", "guide": "Peserta memilih elastic bandage berukuran 4 atau 6 inci\nPeserta memilih perban yang bersifat elastis"},
+    {"no": 8, "section": "TINDAKAN PEMASANGAN BANDAGE", "text": "Memasang perban dengan tepat (posisi, metode)"},
+    {"no": 9, "section": "TINDAKAN PEMASANGAN BANDAGE", "text": "Memastikan perban tidak terlalu kencang atau kendor, serta memastikan perban dapat menghambat mobilitas sendi.", "guide": "Pasca pemasangan elastic perban peserta memastikan perban tidak terlalu erat dan status neurovaskuler bagian distal tetap baik"},
+    {"no": 10, "section": "TINDAKAN PEMASANGAN BANDAGE", "text": "Melakukan evaluasi sensibilitas, pulsasi, waktu pengisian kapiler, suhu, dan pergerakan di daerah distal luka"},
+    {"no": 11, "section": "EDUKASI", "text": "Menyampaikan edukasi kepada pasien (Prinsip PRICE dan periksa kembali ke dokter jika diperlukan)"},
+    {"no": 12, "section": "PROFESIONALISME", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Ekstraksi teks PDF ini rusak untuk item 5–12 (kata-kata tabel teracak per kolom dan bercampur dengan keterangan skor serta watermark vertikal \"PRODI KEDOKTERAN\"). Teks item 5–12 dan judul kelompoknya disusun ulang dari file Drive lain yang ekstraksinya bersih, \"Ceklis station 14 (Muskuloskeletal Exam dan Bandaging) untuk peserta.pdf\" (id 1BQ7vz9pml3z2syTTSbQsDOnq3V7k3LEj), lalu dicocokkan dengan kumpulan kata di PDF ini: semua kata cocok. Item 1–4, total skor 36, global rating, dan glosarium berasal dari PDF ini. Perlu dicek visual bila ingin kepastian.",
+    "File pembanding (1BQ7vz9…) tidak memuat glosarium; glosarium 7–9 hanya ada di PDF ini.",
+    "Glosarium tidak cocok dengan nomor item: \"8. Peserta memilih perban yang bersifat elastis\" isinya tentang memilih perban (item 7), bukan memasang perban (item 8). Glosarium 7 dan 8 dipasang ke item 7; item 8 tanpa glosarium. Glosarium 9 cocok dengan item 9.",
+    "Item tidak diberi tanda * yang merujuk glosarium.",
+    "Item 9 tertulis \"memastikan perban dapat menghambat mobilitas sendi\" (kemungkinan maksudnya \"tidak menghambat\"); disalin apa adanya.",
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi PDF tidak memuat catatan kaki * apa pun."
+  ]
+}

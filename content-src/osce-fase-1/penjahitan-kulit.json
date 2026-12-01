@@ -1,0 +1,43 @@
+{
+  "skill": "penjahitan-kulit",
+  "station": "12",
+  "pdf": "Ceklis station 12 (Skin Suturing) untuk peserta.pdf",
+  "driveId": "1b2KxdroXPtQ6BO5Vvkmj9thYzj5a8F6m",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Skin Suturing",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 42,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": null, "text": "Menegaskan indikasi, langkah prosedur, dan komplikasi persetujuan tindakan secara singkat (1 menit)"},
+    {"no": 2, "section": "TINDAKAN KLINIS", "text": "Melakukan pengecekan persiapan alat, dan menginstruksikan posisi pasien"},
+    {"no": 3, "section": "TINDAKAN KLINIS", "text": "Menarasikan tindakan aseptik dan menggunakan sarung tangan steril secara open methode"},
+    {"no": 4, "section": "TINDAKAN KLINIS", "text": "Melakukan desinfeksi medan tindakan dengan agen antimicrobial dari sentral ke perifer"},
+    {"no": 5, "section": "TINDAKAN KLINIS", "text": "Memasang linen steril berlubang, dan dipersempit dengan linen forceps"},
+    {"no": 6, "section": "TINDAKAN KLINIS", "text": "Melakukan anastesi local dengan lidokain 2% dengan teknik infiltratif"},
+    {"no": 7, "section": "TINDAKAN KLINIS", "text": "Membuka sachet benang, memasang jarum-benang atraumatik cutting pada needle holder secara benar"},
+    {"no": 8, "section": "TINDAKAN KLINIS", "text": "Membuat 2 jahitan kutis dengan teknik yang tepat dan jarak yang sesuai"},
+    {"no": 9, "section": "TINDAKAN KLINIS", "text": "Membersihkan dan mengeringkan area di sekitar jahitan"},
+    {"no": 10, "section": "TINDAKAN KLINIS", "text": "Menutup 1 luka dengan kassa steril dan plester"},
+    {"no": 11, "section": "TINDAKAN KLINIS", "text": "Melepaskan jahitan sesuai kaidah"},
+    {"no": 12, "section": "TINDAKAN KLINIS", "text": "Menerapkan dan menjaga prinsip aseptic dan antiseptic selama prosedur*", "critical": true, "guide": "Bila ditemukan pelanggaran kaidah, maka peserta dianggap FAILED\n• Memakai sarung tangan open methode tidak sesuai kaidah\n• Membuka kemasan benang dan memasang tidak sesuai kaidah\n• Menyentuh area non-steril setelah memakai sarung tangan steril (memegang kursi, membenarkan kacamata dll)\n• Menggunakan peralatan tidak sesuai kaidah sterilitas , memakai alat sebelumnya sudah diletakkan di area non-steril (pinset, jarum, gunting, dll)\n• Dan beberapa hal lain yang melanggar kaidah aseptik"},
+    {"no": 13, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 14, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Menunjukkan rasa hormat kepada pasien"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Item 12 adalah item kritis: di barisnya tercetak \"FAILED\" dan glosarium \"12 * : Bila ditemukan pelanggaran kaidah, maka peserta dianggap FAILED\" diikuti 5 butir contoh pelanggaran. Ditandai `critical: true`; teks glosarium beserta butirnya disimpan di `guide` (butir dipisah baris baru dengan tanda •).",
+    "Item 1 tidak punya judul kelompok di atasnya (langsung di bawah header tabel), jadi `section` = null.",
+    "Nomor item 11 dicetak \"11..\" (titik ganda).",
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi satu-satunya catatan * di PDF adalah glosarium item 12; tidak jelas apakah * global rating merujuk ke sana."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill": "gcs-batang-otak",
+  "station": "05",
+  "pdf": "Ceklis station 5 (GCS dan Refleks batang otak) untuk peserta.pdf",
+  "driveId": "1hTOAlYoHfv0RynOgm7dUgWE-kLLLCRPe",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Kesadaran dengan GCS dan Pemeriksaan Refleks Batang Otak",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 33,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam dan memastikan identitas pasien"},
+    {"no": 2, "section": "PEMERIKSAAN KESADARAN DENGAN GCS (GLASGOW COMA SCALE)", "text": "Pemeriksaan Respons Mata Terbaik (E):", "points": ["Peserta mengamati apakah mata terbuka secara spontan.", "Jika mata tertutup, peserta memberikan instruksi verbal kepada pasien untuk membuka mata. Jika mata pasien masih tertutup, peserta memberikan rangsangan nyeri (menekan area supraorbital atau sternum)", "Peserta mengamati ada atau tidaknya respons buka mata pada pasien.", "Respon pasien: Pasien membuka mata saat dirangsang nyeri (E2)"]},
+    {"no": 3, "section": "PEMERIKSAAN KESADARAN DENGAN GCS (GLASGOW COMA SCALE)", "text": "Pemeriksaan Respons Verbal Terbaik (V):", "points": ["Peserta bisa mengajukan dua pertanyaan sederhana (contohnya, nama pasien, waktu, lokasi) jika pasien membuka mata.", "Peserta memberikan rangsangan nyeri (menekan area supraorbital atau sternum), yang dilakukan simultan dengan menilai respons mata dan motoric.", "Peserta mengevaluasi respons verbal terbaik pasien.", "Respon pasien: Pasien mengerang (mengeluarkan suara “aaaaaa….” Atau “eeee…” setelah diberikan rangsangan nyeri (V2)"]},
+    {"no": 4, "section": "PEMERIKSAAN KESADARAN DENGAN GCS (GLASGOW COMA SCALE)", "text": "Pemeriksaan Respons Motorik Terbaik (M):", "points": ["Peserta bisa memberikan dua perintah motorik sederhana jika pasien membuka mata (misalnya, buat kepalan tangan kiri/kanan), lalu peserta menilai respons pasien.", "Jika pasien tidak dapat mengikuti perintah, berikan rangsangan nyeri yang sesuai dan nilai respons motorik terbaik, yang dilakukan simultan dengan menilai respons mata dan verbal.", "Respon pasien: pasien memfleksikan kedua sikunya setelah diberikan rangsangan nyeri (M3)"]},
+    {"no": 5, "section": "PEMERIKSAAN REFLEKS BATANG OTAK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 6, "section": "PEMERIKSAAN REFLEKS BATANG OTAK", "text": "Pemeriksaan Refleks pupil/cahaya: (dilakukan pada manekin)", "points": ["Peserta mengarahkan senter ke satu mata manekin, lalu evaluasi respons kontraksi pupil pada mata tersebut (Refleks pupil langsung).", "Secara segera, peserta mengarahkan senter ke mata yang berlawanan (kontralateral) untuk mendeteksi respons konsensual.", "Peserta mengulangi prosedur ini pada mata kontralateral.", "Evaluasi seharusnya mencakup penilaian ukuran pupil dan reaksi pupil."]},
+    {"no": 7, "section": "PEMERIKSAAN REFLEKS BATANG OTAK", "text": "Pemeriksaan Refleks Kornea: (dilakukan pada manekin)", "points": ["Sentuh dengan lembut pinggiran kornea (limbus kornea) menggunakan tisu yang digulung atau kapas, lalu amati respons kedipan yang timbul.", "Stimulus ini diulang pada kornea yang berlawanan (kontralateral)."]},
+    {"no": 8, "section": "PEMERIKSAAN REFLEKS BATANG OTAK", "text": "Pemeriksaan Refleks Vestibulo-okular/Doll’s eye phenomenon: (dilakukan pada manekin)", "points": ["Peserta memposisikan diri di sisi kepala pasien, memegang pipi kanan kiri pasien dengan kedua tangan pemeriksa", "Peserta dengan berhati-hati memutar kepala ke salah satu sisi dan amati respons gerakan mata, lalu mengembalikan kepala ke posisi normal/netral.", "Peserta mengulangi prosedur ini dengan memutar kepala ke sisi yang berlawanan.", "Peserta mengamati gerakan bersama (konjugat) dari kedua mata selama prosedur ini."]},
+    {"no": 9, "section": "PENYAMPAIAN HASIL PEMERIKSAAN", "text": "Peserta melaporkan Skor GCS (baik sebagai skor total maupun skor individu dari setiap komponen) = GCS total"},
+    {"no": 10, "section": "PENYAMPAIAN HASIL PEMERIKSAAN", "text": "Peserta melaporkan bahwa refleks cahaya/pupil direk dan konsensual, refleks kornea, dan refleks vestibulo-okular bilateral positif, menunjukkan refleks batang otak intak"},
+    {"no": 11, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak", "membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Drive id yang diberikan (1Cn51jpioNds7JiJT5eQNZEEFlEhgh5kT) tidak dapat dibaca (\"Requested entity was not found\"). Teks disalin dari file berjudul sama di folder 1iqeMm1iJlvsyzW-9xpjpPWBILKmIKHTT (id 1hTOAlYoHfv0RynOgm7dUgWE-kLLLCRPe); isi file id lama belum diverifikasi.",
+    "Item 9 diakhiri \"= GCS total\" tanpa nilai; kemungkinan isian kosong untuk ditulis peserta/penguji.",
+    "Butir profesionalisme pertama terpotong menjadi dua bullet di PDF (\"... sehingga tidak\" / \"membahayakan pasien dan diri sendiri\"); disalin sebagai dua butir seperti tercetak.",
+    "Tanda * pada \"GLOBAL RATING*\" tidak disertai catatan kaki/keterangan di PDF."
+  ]
+}

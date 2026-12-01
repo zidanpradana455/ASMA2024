@@ -1,0 +1,39 @@
+{
+  "skill": "antropometri-pediatri",
+  "station": "07",
+  "pdf": "CEKLIS Station 7 - Soal Pediatric Anthropometry.pdf",
+  "driveId": "13x1I0CkXuH_WBsGIkMByBr-JQEJoZ26E",
+  "cohort": "2024",
+  "title": "OSCE Pemeriksaan Antropometri Pediatri",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan sama sekali",
+      "1": "Dilakukan, tetapi tidak lengkap dan teknik tidak tepat",
+      "2": "Dilakukan dengan lengkap tetapi tidak tepat",
+      "3": "Dilakukan dengan lengkap dan tepat"
+    }
+  },
+  "maxScore": 33,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Melakukan 9 informed consent pemeriksaan (kepada penguji)."},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Mencuci tangan sebelum dan setelah pengukuran"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan pengukuran berat badan secara lege artis (melepas baju dan asesoris)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan pengukuran panjang badan secara lege artis (memastikan kepala menempel headboard dan kaki menempel foot board)"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan pengukuran lingkar kepala secara lege artis (memastikan pita meter melalui glabela, atas telinga dan protuberantia occipitalis externa)"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan penilaian indikator BB/U sesuai kurva pertumbuhan WHO dan sampaikan kepada penguji"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan penilaian indikator PB/U sesuai kurva pertumbuhan WHO dan sampaikan kepada penguji"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan penilaian indikator BB/PB sesuai kurva pertumbuhan WHO 2006 sampaikan kepada penguji"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PENGUKURAN ANTROPOMETRI", "text": "Melakukan penilaian status gizi bayi sesuai dengan kurva pertumbuhan WHO 2006 untuk indikator Lingkar Kepala/U dan sampaikan kepada penguji"},
+    {"no": 10, "section": "EDUKASI", "text": "Menyebutkan 9 edukasi yang perlu diberikan kepada orang tua berdasarkan hasil yang diperoleh (sampaikan kepada penguji)"},
+    {"no": 11, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Item 1 tercetak \"Melakukan 9 informed consent pemeriksaan\" dan item 10 \"Menyebutkan 9 edukasi\": angka \"9\" di item 1 tampak salah ketik/sisa teks; di item 10 tidak jelas apakah memang 9 poin edukasi atau sisa yang sama. Disalin apa adanya; PDF tidak merinci 9 poin edukasi tersebut.",
+    "Keterangan skor berbeda dari paru.json: 0 = \"Tidak dilakukan sama sekali\", 1 = \"Dilakukan, tetapi tidak lengkap dan teknik tidak tepat\", 2 = \"Dilakukan dengan lengkap tetapi tidak tepat\", 3 = \"Dilakukan dengan lengkap dan tepat\" (disalin sesuai PDF).",
+    "Judul \"GLOBAL RATING*\" bertanda \"*\", tetapi PDF tidak memuat catatan kaki/glosarium yang menjelaskannya."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "baby-delivery",
+  "station": "10",
+  "pdf": "Ceklis station 10 (Baby Delivery) untuk peserta.pdf",
+  "driveId": "16hWVJjxUg-fWjochcgBonCxKDwvRdYuq",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Sistem Reproduksi - Baby Delivery",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 78,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Menanyakan terkait dengan keluhan utama pasien"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Melakukan anamnesis singkat"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Melakukan informed consent"},
+    {"no": 5, "section": "PERSIAPAN", "text": "Menyiapkan instrument untuk persalinan (lampu ginekologi, partus set, lidokain, oksitosin, kassa, linen steril, gunting episiotomy, gunting benang, kateter) dan instrument untuk resusitasi neonatus"},
+    {"no": 6, "section": "PERSIAPAN", "text": "Mempersiapkan diri, mencuci tangan, memakai sarung tangan steril dan apron"},
+    {"no": 7, "section": "PERSIAPAN", "text": "Melakukan persiapan pada pasien: memposisikan posisi litotomi dan mengosongkan kandung kemih"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan abdomen: HIS, DJJ"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan dalam untuk memastikan kala"},
+    {"no": 10, "section": "PERSALINAN", "text": "Melatih pasien untuk mengejan. Ibu mengejan saat ada kontraksi."},
+    {"no": 11, "section": "PERSALINAN", "text": "Meminta asisten untuk monitoring DJJ setiap SELESAI kontraksi"},
+    {"no": 12, "section": "PERSALINAN", "text": "Menyiapkan linen di bawah bokong ibu dan handuk bersih di perut ibu"},
+    {"no": 13, "section": "PERSALINAN", "text": "Memimpin meneran saat ada KONTRAKSI"},
+    {"no": 14, "section": "PERSALINAN", "text": "Membantu lahirnya kepala"},
+    {"no": 15, "section": "PERSALINAN", "text": "Menyeka hidung dan mulut bayi, menghisap jika perlu"},
+    {"no": 16, "section": "PERSALINAN", "text": "Memeriksa lilitan tali pusat dan menggunting tali pusat jika terdapat lilitan erat di leher bayi"},
+    {"no": 17, "section": "PERSALINAN", "text": "Membantu melahirkan bahu dan badan"},
+    {"no": 18, "section": "PERSALINAN", "text": "Menilai bayi dengan cepat, kemudian meletakkan bayi di atas perut ibu"},
+    {"no": 19, "section": "PERSALINAN", "text": "Menjepit dan memotong tali pusat"},
+    {"no": 20, "section": "PERSALINAN", "text": "Menganjurkan ibu memeluk bayi dan inisiasi menyusui dini"},
+    {"no": 21, "section": "PERSALINAN", "text": "Memberikan Oksitosin 10 IU i.m. di lateral paha segera setelah bayi lahir (simulasi)"},
+    {"no": 22, "section": "PERSALINAN", "text": "Melakukan traksi tali pusat terkendali sambil menekan perlahan uterus ke arah dorsokranial (sambil melihat tanda pelepasan plasenta: perubahan bentuk dan tinggi uterus; pemanjangan tali pusat, dan keluarnya darah)"},
+    {"no": 23, "section": "PERSALINAN", "text": "Memeriksa lengkapnya plasenta setelah lahir"},
+    {"no": 24, "section": "PERSALINAN", "text": "Massase uterus hingga uterus berkontraksi keras"},
+    {"no": 25, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 26, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" dicetak dengan tanda *, tetapi PDF tidak memuat catatan kaki * apa pun."
+  ]
+}

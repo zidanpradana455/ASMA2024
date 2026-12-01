@@ -1,0 +1,46 @@
+{
+  "skill": "telinga",
+  "station": "03",
+  "pdf": "Ceklis station 3 (Pemeriksaan Telinga) untuk peserta .pdf",
+  "driveId": "1piuoA8wh999oeY-mRfcNVKKhy_zYsmmF",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Telinga",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 60,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi masalah pasien"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi Riwayat Kesehatan pasien (Riwayat penyakit pasien, riwayat penyakit keluarga pasien, riwayat pola hidup pasien)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Melakukan resume anamnesis dengan sistematis"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Menjelaskan tujuan dilakukan pemeriksaan"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Persiapkan alat dan mengenakan headlamp dengan benar"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Posisi duduk sesuai (pasien dan pemeriksa duduk berhadapan dengan posisi oblique dimana lutut pasien dengan pemeriksa bersentuhan)"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Inspeksi daun telinga dan sekitarnya (scar, bekas luka operasi, inflamasi, pits/ sinus)"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Palpasi pinna, tulang mastoid, tip mastoid, regio parotis, sendi temporomandibular untuk mengetahui adanya nyeri dan tenderness."},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Pemeriksaan telinga luar sampai membrane timpani menggunakan headlamp sedangkan liang telinga dalam sampai membrane timpani menggunakan otoskop."},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Pada pemeriksaan otoskop, memegang otoskop seperti memegang pensil, jari kelingking menyentuh wajah/pipi."},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Saat pemeriksaan kanalis auditorius eksternus dan membrane timpani, telinga kanan pasien diperiksa menggunakan tangan kanan pemeriksa dan telinga kiri diperiksa menggunakan tangan kiri pemeriksa sedangkan tangan lainnya menarik pinna kearah posterosuperior pada pasien dewasa atau menarik kearah posteroinferior pada pasien balita."},
+    {"no": 14, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Lakukan identifikasi kondisi canalis auditorius eksternus dan membrane timpani."},
+    {"no": 15, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan Tes Rinne (menggunakan garpu tala 512 Hz) dan interpretasi hasil"},
+    {"no": 16, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan Tes Weber (menggunakan garpu tala 512 Hz) dan interpretasi hasil"},
+    {"no": 17, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan Tes Schwabach (menggunakan garpu tala 512 Hz) dan interpretasi hasil"},
+    {"no": 18, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 19, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 20, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" bertanda * tetapi PDF tidak mencetak catatan kaki/keterangan untuk tanda tersebut."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill": "saraf-kranial",
+  "station": "05",
+  "pdf": "Ceklis station 5 (Cranial Nerve) untuk peserta.docx (1) (1).pdf",
+  "driveId": "1v1LVyh5OCtkCzD8NYH3Gm1FM6RpbXntJ",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Neurologi (Nervus Cranialis)",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 30,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi keluhan utama dan riwayat penyakit sekarang (onset penyakit, durasi, lokasi, karakteristik keluhan utama, riwayat pengobatan)"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi faktor yang memperberat dan memperingan keluhan utama"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan refleks pupil (dilakukan pada manekin) (Menggunakan penlight, menyinari salah satu mata dengan penlight/memastikan sinar penlight hanya mengenai 1 mata, melihat respons refleks pupil yang miosis pada mata yang disinari/direct reflex dan sisi mata yang tidak disinari/indirect reflex, melakukan hal yang sama untuk sisi mata lainnya)"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan refleks kornea (dilakukan pada manekin) (Menggunakan tissue/kapas yang sudah dipilin, menyentuhkan ujung tissue/kapas yang dipilin pada limbus kornea, melihat respons berkedip pada kedua mata, melakukan hal yang sama untuk sisi mata lainnya)"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan nervus facialis, minimal 4 dari pemeriksaan berikut: mengerutkan dahi, menutup mata, mengangkat alis, menggembungkan pipi, tersenyum (simetris atau tidak), bersiul/mencucu"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 9, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 10, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak", "Membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Ekstraksi teks PDF ini rusak: setelah item 1 kata-kata tabel teracak (urut per kolom), bercampur watermark vertikal \"PRODI KEDOKTERAN\". Urutan kata item 2–10 disusun mengikuti file \"Ceklis station 5 (Cranial Nerve) untuk peserta.pdf\" (id 1GL2xt_DVnZr-zrrgv4njMqvB4PQBwF7x) dikurangi item \"Eksplorasi tanda dan gejala penyerta lainnya ...\"; kumpulan kata hasil susunan ini cocok persis (dicek per kata) dengan kata-kata di PDF ini, tetapi urutan kata dalam item tidak bisa dipastikan dari ekstraksi. Sebaiknya dicek visual ke PDF.",
+    "Ada dua versi checklist Cranial Nerve di Drive. Versi ini (10 item, penyebut 30) tidak punya item \"Eksplorasi tanda dan gejala penyerta lainnya seperti demam, pandangan kabur/dobel, mual, muntah, perot, kelemahan anggota gerak sesisi, sakit gigi, keluar cairan dari telinga, atau riwayat infeksi lainnya\". Versi 1GL2xt_DVnZr-zrrgv4njMqvB4PQBwF7x punya 11 item dengan penyebut 32 (≠ 11 × 3 = 33). Perlu dipastikan versi mana yang dipakai angkatan 2024.",
+    "Teks prosedur dalam kurung pada item 5 dan 6 (\"(Menggunakan penlight, ...)\", \"(Menggunakan tissue/kapas ...)\") dicetak sebagai baris keterangan di bawah judul item; digabung ke `text`.",
+    "Butir profesionalisme pertama terpotong menjadi dua bullet di PDF (\"... sehingga tidak\" / \"Membahayakan pasien dan diri sendiri\"); disalin sebagai dua butir seperti tercetak.",
+    "Tanda * pada \"GLOBAL RATING*\" tidak disertai catatan kaki/keterangan di PDF."
+  ]
+}

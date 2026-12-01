@@ -1,0 +1,46 @@
+{
+  "skill": "fisik-anak",
+  "station": "07",
+  "pdf": "CEKLIS Station 7 - Pediatric Exam.pdf",
+  "driveId": "1D9hqdiwjz5rbpg6sKNAm10FCM36cGndX",
+  "cohort": "2024",
+  "title": "OSCE Pemeriksaan Fisik Pediatri",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan sama sekali",
+      "1": "Dilakukan, tetapi tidak lengkap dan teknik tidak tepat",
+      "2": "Dilakukan dengan lengkap tetapi tidak tepat",
+      "3": "Dilakukan dengan lengkap dan tepat"
+    }
+  },
+  "maxScore": 54,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Melakukan informed consent pemeriksaan (kepada penguji)."},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan keadaan umum pasien dan kesadaran"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan laju napas dengan mengamati pergerakan dinding dada dan perut pada posisi terlentang tidak tertutup pakaian selama 1 menit penuh"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan frekuensi, regularitas dan kualitas denyut nadi pada nadi perifer selama 1 menit penuh"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan suhu tubuh dengan menggunakan termometer digital axilla dan saturasi oksigen"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan tekanan darah dengan manset yang sesuai dan cara yang tepat"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyampaikan interpretasi hasil pemeriksaan tanda vital kepada penguji"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan leher untuk menilai ada tidaknya pembesaran limfonodi."},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan jantung secara sistematis."},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan paru secara sistematis."},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan abdomen secara sistematis."},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan ekstremitas secara sistematis secara spesifik gerak ekstremitas bebas, tanda anemis di telapak tangan"},
+    {"no": 14, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan kepala secara sistematis secara spesifik menilai ada tidaknya kelainan mata, hidung, telinga dan rongga mulut."},
+    {"no": 15, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyampaikan interpretasi hasil pemeriksaan fisik umum kepada penguji"},
+    {"no": 16, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan refleks primitif berupa head lag, suspensi ventral, suspensi horizonal, refleks Moro, refleks palmar grasp, refleks plantar grasp, refleks rooting, dan refleks tonic neck"},
+    {"no": 17, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyampaikan interpretasi hasil pemeriksaan refleks primitif kepada penguji,"},
+    {"no": 18, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Kepala/kaki halaman tercetak \"OSCE FASE I TAHUN 2025_STATION 7\", padahal berkas ini dicatat sebagai versi angkatan 2024.",
+    "Keterangan skor berbeda dari paru.json: 0 = \"Tidak dilakukan sama sekali\", 1 = \"Dilakukan, tetapi tidak lengkap dan teknik tidak tepat\", 2 = \"Dilakukan dengan lengkap tetapi tidak tepat\", 3 = \"Dilakukan dengan lengkap dan tepat\" (disalin sesuai PDF).",
+    "Judul \"GLOBAL RATING*\" bertanda \"*\", tetapi PDF tidak memuat catatan kaki/glosarium yang menjelaskannya."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "skill": "hidung",
+  "station": "03",
+  "pdf": "Ceklis station 3 (Pemeriksaan Hidung) untuk peserta.pdf",
+  "driveId": "1pvQ_z3BkNWhBEQtF-yip3K240otlCyLJ",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Hidung",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 57,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi masalah pasien"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi faktor risiko (riwayat diet/ gaya hidup, riwayat penyakit serupa pada keluarga/ lingkungan)", "guide": "(1.riwayat diet/ pola hidup pasien, 2.riwayat penyakit serupa pada keluarga, 3.riwayat penyakit pada lingkungan sekitar)--> nilai 0: bila tidak menanyakan nilai 1: bila menanyakan 1 poin dari 3 poin diatas nilai 2: bila menanyakan 2 poin dari 3 poin diatas nilai 3: bila menanyakan semua poin"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Melakukan resume anamnesis dengan sistematis", "guide": "nilai 0: bila tidak meyampaikan nilai 1: bila manyampaikan resume tidak lengkap nilai 2: bila menyampaikan resume lengkap tidak dengan sistematis nilai 3: bila menyampaikan resume lengkap dengan sistematis"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Menjelaskan tujuan dilakukan pemeriksaan", "guide": "nilai 0: bila tidak menjelaskan nilai 1: bila menjelaskan tujuan namun tidak lengkap dan tidak jelas nilai 2: bila menjelaskan tujuan dengan lengkap dan jelas saja atau seperti poin 2 namun dengan meminta consent ke pasien nilai 3: bila menjelaskan tujuan dengan lengkap dan jelas dengan meminta consent ke pasien"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mempersiapkan alat dan mengenakan headlamp dengan benar", "guide": "nilai 0: tidak mempersiapkan alat nilai 1: tidak mempersiapkan alat namun memakai headlamp dengan benar atau tidak benar nilai 2: mempersiapkan alat dan mengenakan headlamp tidak benar nilai 3: mempersiapkan alat dan mengenakan headlamp dengan benar *mempersiapkan alat: dianggap mempersiapkan alat bila mahasiswa menyebutkan alat yang akan dipakai *mengenakan headlamp dengan benar: mengenakan headlamp tidak terbalik dan sumber cahaya berada diantara kedua bola mata dengan arah kedepan"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Posisi duduk sesuai (pasien dan pemeriksa duduk berhadapan dengan posisi oblique dimana lutut pasien dengan pemeriksa bersentuhan)", "guide": "nilai 0: bila posisi pemeriksa berdiri dan membungkuk saat memeriksa nilai 2: bila posisi duduk berhadapan namun tidak dengan posisi oblique dimana lutut pasien dengan pemeriksa bersentuhan nilai 3: bila posisi duduk berhadapan dengan posisi oblique dimana lutut pasien dengan pemeriksa bersentuhan Gambar 5. Posisi duduk pemeriksaan THT dokter-pasien (Sumber: Video pemeriksaan THTKL FKKMK UGM)"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Inspeksi hidung dan wajah pasien", "guide": "(1.mendeskripsikan apakah mouth breathing atau nasal breathing dengan melihat bernafas lewat mulut atau hidung atau 2.mendeskripsikan bentuk hidung (apakah simetris/ bengkok) atau 3.mendeskripsikan kulit hidung dan sekitarnya) nilai 0: tidak melakukan inspeksi hidung nilai 1: mendeskripsikan 1 poin dari 3 poin diatas nilai 2: mendeskripsikan 2 poin dari 3 poin diatas nilai 3: mendeskripsikan ke-3 poin diatas"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Palpasi hidung dan sinus paranasal (kedua pipi, antara kedua bola mata, kedua dahi)", "guide": "(palpasi 1.hidung 2.kedua pipi dan antara kedua bola mata, 3.kedua dahi) nilai 0: tidak melakukan palpasi hidung dan area sinus paranasal nilai 1: melakukan 1 poin dari 3 poin diatas nilai 2: melakukan 2 poin dari 3 poin diatas nilai 3: melakukan ke-3 poin diatas"},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memilih speculum hidung yang sesuai", "guide": "nilai 0: tidak menggunakan spekulum hidung nilai 2: menggunakan spekulum hidung tidak sesuai ukuran (terlalu kecil atau terlalu besar) nilai 3: menggunakan spekulum hidung sesuai ukuran"},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memasukkan spekulum dan memeriksa hidung dengan benar (tangan yang lain memegang bagian belakang kepala pasien)", "guide": "Nilai 0: tidak melakukan pemeriksaan rhinoskopi anterior Nilai 1: menggenggam spekulum hidung tidak seperti menggenggam rem tangan dan tangan lainnya tidak memegangi belakang kepala pasien Nilai 2: menggenggam spekulum hidung seperti menggenggam rem tangan dengan jari telunjuk fiksasi daerah dorsum nasi namun tangan lainnya tidak memegangi belakang kepala pasien atau menggenggam spekulum hidung tidak seperti menggenggam rem tangan namun tangan lainnya memegangi belakang kepala pasien Nilai 3: menggenggam spekulum hidung seperti menggenggam rem tangan dengan jari telunjuk fiksasi daerah dorsum nasi dan tangan lainnya memegangi belakang kepala pasien"},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menggenggam spekulum hidung dengan cara ibu jari pada joint spekulum, jari telunjuk diletakkan pada dorsum hidung dan jari lainnya pada batang spekulum untuk memegang.", "guide": "Nilai 0: tidak melakukan pemeriksaan rhinoskopi anterior Nilai 2: menggenggam spekulum tidak sesuai deskripsi Nilai 3: menggenggam spekulum sesuai deskripsi"},
+    {"no": 14, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Evaluasi mukosa cavum nasi, konka, dan septum serta deskripsikan", "guide": "Menarasikan kondisi 1.mukosa cavum nasi, 2.konka, dan 3.septum. Nilai 0: tidak menarasikan Nilai 1: menarasikan 1 dari 3 poin Nilai 2: menarasikan 2 dari 3 poin Nilai 3: menarasikan ke-3 poin tersebut"},
+    {"no": 15, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mengangkat dan memposisikan speculum dengan benar (bibir spekulum tetap terbuka saat dikeluarkan)", "guide": "Nilai 0: tidak melakukan pemeriksaan rhinoskopi anterior Nilai 1: saat mengeluarkan spekulum, kondisi bibir spekulum tertutup sehingga menyebabkan rasa tidak nyaman pada pasien (bulu hidung tercabut) Nilai 2: saat mengeluarkan spekulum, kondisi bibir spekulum tertutup namun pasien tidak mengeluhkan rasa tidak nyaman Nilai 3: mengangkat spekulum dengan kondisi bibir spekulum tetap terbuka"},
+    {"no": 16, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Taruh spekulum hidung yang sudah digunakan pada Nierbeken (bengkok)", "guide": "Nilai 0: tidak melakukan pemeriksaan rhinoskopi anterior Nilai 1: meletakkan spekulum hidung tidak pada Nierbeken Nilai 3: meletakkan spekulum hidung pada Nierbeken"},
+    {"no": 17, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 18, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 19, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" bertanda * tetapi PDF tidak mencetak catatan kaki/keterangan untuk tanda tersebut.",
+    "Glosarium memberi deskriptor nilai 0–3 khusus per item untuk item 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16 (nomor glosarium cocok dengan nomor item). Judul item yang diulang di glosarium dihapus dari guide bila identik dengan teks item; bila berbeda, bagian yang berbeda tetap disalin.",
+    "Beberapa deskriptor glosarium melompati nilai: item 8, 11, dan 13 tidak punya \"nilai 1\"; item 16 tidak punya \"nilai 2\".",
+    "Rumusan glosarium berbeda dari teks item: item 3 (\"pola hidup pasien\" vs \"gaya hidup\"; \"riwayat penyakit pada lingkungan sekitar\"), item 10 (glosarium menambahkan palpasi hidung), item 14 (glosarium: \"Menarasikan kondisi 1.mukosa cavum nasi, 2.konka, dan 3.septum.\").",
+    "Glosarium item 8 merujuk \"Gambar 5. Posisi duduk pemeriksaan THT dokter-pasien\"; gambar tidak tersalin (hanya keterangannya, dimasukkan ke guide item 8).",
+    "Pada item 19, lanjutan baris \"pasien dan diri sendiri\" terekstrak sebagai bullet tersendiri; digabung ke sub-butir pertama."
+  ]
+}

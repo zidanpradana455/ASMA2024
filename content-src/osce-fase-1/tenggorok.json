@@ -1,0 +1,46 @@
+{
+  "skill": "tenggorok",
+  "station": "03",
+  "pdf": "Ceklis station 3 (Pemeriksaan Tenggorok) untuk peserta.pdf",
+  "driveId": "1FdaO0_Vw1rajWkCuc5COZ9Fio4elAHEb",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Tenggorokan",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 60,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi masalah pasien"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi faktor risiko (riwayat diet/ gaya hidup, riwayat penyakit serupa pada keluarga/ lingkungan)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Melakukan resume anamnesis dengan sistematis"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Menjelaskan tujuan dilakukan pemeriksaan"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mempersiapkan alat dan mengenakan headlamp dengan benar"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Posisi duduk sesuai (pasien dan pemeriksa duduk berhadapan dengan posisi oblique dimana lutut pasien dengan pemeriksa bersentuhan)"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Periksa bibir dan sekitar serta deskripsikan"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Meminta pasien membuka mulut"},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Periksa buccal dekstra dan sinistra menggunakan spatula lidah serta deskripsikan"},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Periksa gigi geligi dan gusi serta deskripsikan"},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Periksa lidah, palatum durum, dan palatum mole serta deskripsikan"},
+    {"no": 14, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Periksa tonsil dan dinding faring posterior dengan menekan lidah menggunakan spatula lidah serta deskripsikan"},
+    {"no": 15, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Meminta pasien untuk mengucapkan, “aaaa” dan deskripsikan pergerakan palatum mole"},
+    {"no": 16, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Tekan dinding faring posterior menggunakan spatula lidah, evaluasi adakah refleks muntah pasien"},
+    {"no": 17, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Angkat spatula lidah, buang pada tempat sampah infeksius bila menggunakan spatula disposable atau taruh pada Nierbeken (bengkok) bila menggunakan spatula berbahan stainless steel/ non-disposable"},
+    {"no": 18, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 19, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 20, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" bertanda * tetapi PDF tidak mencetak catatan kaki/keterangan untuk tanda tersebut."
+  ]
+}

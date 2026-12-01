@@ -9,8 +9,13 @@ const st = (n: number, title: string, icon: string, skills: (string | {skill: st
 });
 
 const checklistFormat: ScoringFormat = {
-  id: 'checklist', min: 0, max: 2, pending: true,
-  description: 'Skala mengikuti checklist resmi tiap stase. Dipastikan saat isi checklist diekstrak.',
+  id: 'checklist', min: 0, max: 3,
+  labels: {0: 'Tidak dilakukan', 1: 'Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)', 2: 'Dilakukan dengan baik dan lengkap', 3: 'Sempurna (lengkap, sistematis, dan teknik tepat)'},
+  globalRating: {label: 'Global rating', options: [
+    {value: 'fail', label: 'Fail'}, {value: 'borderline', label: 'Borderline'},
+    {value: 'pass', label: 'Pass'}, {value: 'excellent', label: 'Excellent'},
+  ]},
+  description: 'Tiap item 0–3 (keterangan skor tercetak di tiap checklist); nilai = skor total ÷ skor maksimal × 100%. Penguji memberi global rating; peserta dapat dinyatakan fail bila melakukan kesalahan fatal. Sumber: checklist OSCE Fase I angkatan 2024.',
 };
 const ktsFormat: ScoringFormat = {
   id: 'kts', min: 0, max: 3,

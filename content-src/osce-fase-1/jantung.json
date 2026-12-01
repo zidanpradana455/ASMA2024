@@ -1,0 +1,42 @@
+{
+  "skill": "jantung",
+  "station": "02",
+  "pdf": "Ceklis station 2 (Jantung) untuk peserta.pdf",
+  "driveId": "1J4x-tRXMRTulz_07v3BnymiLMyMc5uWY",
+  "cohort": "2024",
+  "title": "OSCE Pemeriksaan Jantung",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 45,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, memperkenalkan diri, menanyakan identitas"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: ANAMNESIS", "text": "Eksplorasi keluhan utama dan riwayat penyakit sekarang menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menjelaskan maksud tujuan dari pemeriksaan, tindakan/ pemeriksaan yang akan dilakukan dan meminta ijin untuk melakukannya"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memposisikan pasien dengan mempertimbangkan aspek kenyamanan pasien"},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Inspeksi : melihat bentuk, kesimetrisan dada dan pulsasi ictus cordis"},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Palpasi : merasakan pulsasi, thrill, heaving pada area 4 katup jantung ictus cordis"},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Perkusi : mencari batas jantung kanan, atas dan bawah"},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Auskultasi : mendengar S1 dan S2, ada/tidak bising jantung (sambil meraba karotis jantung)"},
+    {"no": 10, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Memposisikan pasien dengan posisi semierect 45∘ dan menoleh ke arah berlawanan dari pemeriksa"},
+    {"no": 11, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menunjukkan lokasi vena jugularis interna/eksterna dextra"},
+    {"no": 12, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mengukur ketinggian vertikal pulsasi vena jugularis terhadap angulus sternum"},
+    {"no": 13, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 14, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien"},
+    {"no": 15, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "\"GLOBAL RATING*\" bertanda * tetapi PDF tidak mencetak catatan kaki/keterangan untuk tanda tersebut.",
+    "Item 10: tanda derajat terekstrak sebagai karakter \"∘\" (45∘); disalin apa adanya."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill": "motorik-refleks",
+  "station": "05",
+  "pdf": "Ceklis station 5 (Kekuatan otot dan Refleks fisiologis) untuk peserta.pdf",
+  "driveId": "1pX54EXtnbFciab2SlISBA4FESGKLyUqR",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Kekuatan Otot dan Refleks Fisiologis",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 33,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, menggunakan pertanyaan terbuka dan membuat resume"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi keluhan utama dan riwayat penyakit sekarang (onset, lokasi, progresi, gejala penyerta, riwayat pengobatan)"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI MASALAH", "text": "Eksplorasi riwayat penyakit dahulu (faktor risiko, riwayat penyakit dahulu, riwayat penyakit keluarga, dan riwayat pribadi/gaya hidup yang relevan)"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 5, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan minimal 4 dari pemeriksaan kekuatan otot ekstremitas atas berikut(*)", "points": ["Pemeriksaan Otot deltoids", "Pemeriksaan Otot Biceps", "Pemeriksaan Otot Triceps", "Pemeriksaan pergelangan tangan", "Pemeriksaan jari-jari"]},
+    {"no": 6, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan minimal 6 pemeriksaan otot berikut (masing-masing regio harus diperiksa 2 pemeriksaan) pemeriksaan kekuatan otot ekstremitas bawah(*) Pasien diminta untuk berbaring", "points": ["Pemeriksaan Fleksi Panggul", "Pemeriksaan Adduksi Panggul", "Pemeriksaan Abduksi Panggul", "Pemeriksaan Ekstensi Panggul", "Pemeriksaan Ekstensi Lutut", "Pemeriksaan Fleksi Lutut", "Pemeriksaan Dorsofleksi Kaki", "Pemeriksaan Plantarfleksi Kaki"]},
+    {"no": 7, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan minimal 2 pemeriksaan refleks fisiologis ekstremitas atas berikut ini(*)", "points": ["Refleks Biceps", "Refleks Triceps", "Refleks Brachioradialis"]},
+    {"no": 8, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Melakukan pemeriksaan refleks fisiologis ekstremitas bawah berikut ini:", "points": ["Refleks Patella", "Refleks Achilles"]},
+    {"no": 9, "section": "MENGUMPULKAN INFORMASI: PEMERIKSAAN FISIK", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 10, "section": "EDUKASI", "text": "Menyampaikan edukasi sederhana kepada pasien (meliputi: hasil pemeriksaan, hubungan penyakit saat ini dengan faktor risiko, dan kemungkinan untuk dirujuk)"},
+    {"no": 11, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak", "membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Drive id yang diberikan (1SS87hUkPSGJZGjhpcLSWDRysguHzAgVF) tidak dapat dibaca (\"Requested entity was not found\"). Teks disalin dari file berjudul sama di folder 1iqeMm1iJlvsyzW-9xpjpPWBILKmIKHTT (id 1pX54EXtnbFciab2SlISBA4FESGKLyUqR); isi file id lama belum diverifikasi.",
+    "Tanda (*) pada item 5, 6, dan 7 tidak disertai glosarium/catatan kaki di PDF.",
+    "Item 6: urutan frasa hasil ekstraksi janggal (\"... 2 pemeriksaan) pemeriksaan kekuatan otot ekstremitas bawah(*) Pasien diminta untuk berbaring\"); \"Pasien diminta untuk berbaring\" mungkin baris/keterangan terpisah. Disalin sesuai urutan ekstraksi.",
+    "Butir profesionalisme pertama terpotong menjadi dua bullet di PDF (\"... sehingga tidak\" / \"membahayakan pasien dan diri sendiri\"); disalin sebagai dua butir seperti tercetak.",
+    "Tanda * pada \"GLOBAL RATING*\" tidak disertai catatan kaki/keterangan di PDF."
+  ]
+}

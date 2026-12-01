@@ -1,0 +1,48 @@
+{
+  "skill": "abdomen",
+  "station": "02",
+  "pdf": "Ceklis station 2 (Abdomen) untuk peserta.pdf",
+  "driveId": "1usB6e0kNGLSrKmktnHOXcVBsNCwN_YeU",
+  "cohort": "2024",
+  "title": "OSCE FASE 1 Pemeriksaan Abdomen",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 56,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "INTERAKSI DOKTER-PASIEN", "text": "GREET (Salam, memperkenalkan diri, perilaku non verbal, serta menanyakan identitas pasien secara sekuensial dan empati, ramah, membangun kepercayaan pasien)"},
+    {"no": 2, "section": "PEMERIKSAAN FISIK", "text": "Menjelaskan maksud tujuan dari pemeriksaan, tindakan/ pemeriksaan yang akan dilakukan dan meminta ijin untuk melakukannya serta memposisikan pasien dengan mempertimbangkan aspek kenyamanan pasien."},
+    {"no": 3, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan tekanan darah (prosedural*)"},
+    {"no": 4, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan suhu (prosedural*)"},
+    {"no": 5, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan denyut nadi (prosedural*)"},
+    {"no": 6, "section": "MELAKUKAN PEMERIKSAAN TANDA VITAL", "text": "Pemeriksaan laju respirasi (prosedural*)"},
+    {"no": 7, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Mencuci tangan sebelum dan setelah pemeriksaan"},
+    {"no": 8, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Berdiri di kanan pasien dan meminta pasien membuka area abdomen kemudian menekuk lutut pasien dengan diberi 2 bantal untuk disangga"},
+    {"no": 9, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Inspeksi seluruh abdomen"},
+    {"no": 10, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Melakukan auskultasi di 1 titik sebelum perkusi dan palpasi"},
+    {"no": 11, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Melakukan perkusi 13 titik di 4 kuadran atau 9 regio serta perkusi hepar & lien"},
+    {"no": 12, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Melakukan perkusi liver span, menentukan batas lobus kanan dan lobus kiri hepar"},
+    {"no": 13, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Melakukan perkusi di lien pada saat ekspirasi dan saat inspirasi dalam"},
+    {"no": 14, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Melakukan palpasi"},
+    {"no": 15, "section": "MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR", "text": "Menyimpulkan hasil pemeriksaan fisik dan menyampaikan kepada pasien"},
+    {"no": 16, "section": "MENYAMPAIKAN HASIL PEMERIKSAAN FISIK DAN MELAKUKAN EDUKASI SEDERHANA", "text": "Menyampaikan edukasi sederhana kepada pasien", "points": ["Cek kesehatan secara berkala", "Tetap tidak merokok", "Rutin berolahraga", "Diet seimbang dan teratur", "Istirahat cukup", "Kelola stress"]},
+    {"no": 17, "section": "PROFESIONALISME", "text": "Melakukan cuci tangan sebelum dan setelah melakukan pemeriksaan"},
+    {"no": 18, "section": "PROFESIONALISME", "text": "Memperhatikan aspek kenyamanan pasien (menghangatkan stetoskop)"},
+    {"no": 19, "section": "PROFESIONALISME", "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan cakap (bahasa pasien)"}
+  ],
+  "notes": [],
+  "issues": [
+    "Total skor tercetak 56, padahal 19 item × skor maksimal 3 = 57.",
+    "Tanda * pada \"(prosedural*)\" item 3–6 dan pada \"GLOBAL RATING*\" tidak punya glosarium/catatan kaki di PDF ini (di checklist paru, glosarium tanda vital dan catatan kaki fail-fatal dicetak).",
+    "Pada teks hasil ekstraksi, judul kelompok \"MENYAMPAIKAN HASIL PEMERIKSAAN FISIK DAN MELAKUKAN EDUKASI SEDERHANA\" muncul sesudah item 15 (Menyimpulkan hasil pemeriksaan fisik...), sehingga item 15 dimasukkan ke kelompok \"MELAKUKAN PEMERIKSAAN KLINIS DASAR DENGAN CARA YANG BENAR\"; tidak dapat dipastikan dari teks apakah di PDF item 15 sebenarnya berada di bawah judul MENYAMPAIKAN HASIL (seperti item padanannya di checklist paru).",
+    "Cuci tangan dinilai dua kali: item 7 (Mencuci tangan sebelum dan setelah pemeriksaan) dan item 17 (Melakukan cuci tangan sebelum dan setelah melakukan pemeriksaan)."
+  ]
+}

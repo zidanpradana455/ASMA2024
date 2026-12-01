@@ -1,0 +1,36 @@
+{
+  "skill": "konseling-laktasi",
+  "station": "08",
+  "pdf": "CEKLIS Station 8 - Konseling Laktasi.pdf",
+  "driveId": "1ZGP1FG1RZPQfTJ0-mOOPadITfV3CXHfT",
+  "cohort": "2024",
+  "title": "OSCE Konseling Laktasi",
+  "scale": {
+    "min": 0,
+    "max": 3,
+    "labels": {
+      "0": "Tidak dilakukan",
+      "1": "Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)",
+      "2": "Dilakukan dengan baik dan lengkap",
+      "3": "Sempurna (lengkap, sistematis, dan teknik tepat)"
+    }
+  },
+  "maxScore": 24,
+  "globalRating": ["FAIL", "BORDERLINE", "PASS", "EXCELLENT"],
+  "items": [
+    {"no": 1, "section": "KOMUNIKASI INTERPERSONAL", "text": "Memberi salam, menanyakan identitas, dan membentuk kedekatan interpersonal"},
+    {"no": 2, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI", "text": "Menanyakan keluhan pasien (keluhan utama, riwayat kehamilan, riwayat persalinan,nifas)"},
+    {"no": 3, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI", "text": "Eksplorasi pendapat, persepsi, dan hendaya dalam melakukan laktasi"},
+    {"no": 4, "section": "MENGUMPULKAN INFORMASI: EKSPLORASI", "text": "Menanyakan sejauh mana pengetahuan pasien (pentingnya menyusui, cara laktasi/latching yang benar, alternatif cara menyusui apabila ibu bekerja, cara menilai kondisi payudara)."},
+    {"no": 5, "section": "ACTION: EDUKASI LAKTASI", "text": "Memberikan informasi sesuai dengan penilaian berdasarkan poin poin pertanyaan sebelumnya."},
+    {"no": 6, "section": "ACTION: EDUKASI LAKTASI", "text": "Menunjukan cara menyusui menggunakan manekin boneka menyusui"},
+    {"no": 7, "section": "ACTION: EDUKASI LAKTASI", "text": "Mencapai kesepakatan dan follow up (tindakan menyusui)"},
+    {"no": 8, "section": "PERILAKU PROFESIONAL", "text": "Menunjukkan profesionalisme sebagai seorang profesional kesehatan :", "points": ["Melakukan setiap tindakan dengan berhati-hati dan teliti sehingga tidak membahayakan pasien dan diri sendiri", "Memperhatikan kenyamanan pasien", "Melakukan tindakan sesuai prioritas", "Menunjukkan rasa hormat kepada pasien", "Mengetahui keterbatasan dengan merujuk atau melakukan konsultasi bila diperlukan"]}
+  ],
+  "notes": [],
+  "issues": [
+    "Pada item 8, butir pertama terpotong menjadi dua bullet (\"... sehingga tidak membahayakan\" dan \"pasien dan diri sendiri\"); digabung menjadi satu butir karena jelas satu kalimat.",
+    "Kaki halaman tercetak \"OSCE FASE I TAHUN 2025_STATION 8\", padahal berkas ini dicatat sebagai versi angkatan 2024.",
+    "Judul \"GLOBAL RATING*\" bertanda \"*\", tetapi PDF tidak memuat catatan kaki/glosarium yang menjelaskannya."
+  ]
+}

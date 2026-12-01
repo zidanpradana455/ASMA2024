@@ -1,0 +1,127 @@
+// Model data JSosCe: kurikulum → OSCE → stase → skill.
+// Konten (pretest, materi, simulasi, rubrik) disimpan per skill agar skill yang sama
+// cukup ditulis sekali dan dipakai di semua kurikulum yang memakainya.
+
+export type CurriculumId = 'k2021' | 'k2026';
+export type Mode = 'pretest' | 'materi' | 'simulasi' | 'peer' | 'sumber';
+export const modes: Mode[] = ['pretest', 'materi', 'simulasi', 'peer', 'sumber'];
+export const modeLabels: Record<Mode, string> = {pretest: 'Pretest', materi: 'Materi', simulasi: 'Simulasi', peer: 'Peer', sumber: 'Sumber'};
+
+export type Skill = {
+  id: string;
+  title: string;
+  /** Judul topik di material-stations.json yang dipetakan ke skill ini. */
+  aliases?: string[];
+  /** Topik gabungan (mis. video "Pemeriksaan THT") yang hanya berisi bahan pendukung. */
+  umbrella?: boolean;
+  note?: string;
+};
+
+export type StationSkill = {
+  skill: string;
+  /** Penjelasan bila hanya sebagian skill dipakai (mis. lokomotor tanpa dressing). */
+  scope?: string;
+};
+
+export type Station = {
+  id: string;            // slug di URL, mis. "stase-02"
+  no: string;            // label tampilan, mis. "02" atau "R1"
+  title: string;
+  icon: string;          // kunci ikon di StationDirectory
+  skills: StationSkill[];
+  rest?: boolean;
+  /** Bagian baru tanpa padanan di kurikulum lama. */
+  newParts?: string[];
+  /** Nomor stase sumber materi di arsip OSCE Fase I (Kurikulum 2021). */
+  sourceStation?: number;
+};
+
+/** Skala penilaian rubrik. */
+export type ScoringFormat = {
+  id: 'checklist' | 'kts' | 'mini-osce';
+  min: number;
+  max: number;
+  labels?: Record<number, string>;
+  globalRating?: {label: string; options: {value: string; label: string}[]};
+  description: string;
+  /** true bila skala belum dipastikan dari checklist resmi. */
+  pending?: boolean;
+};
+
+export type Osce = {
+  id: string;            // slug, mis. "osce-fase-1"
+  title: string;
+  semester?: string;
+  minutesPerStation: number;
+  warnAtSecondsLeft: number;
+  readingSeconds?: number;
+  format: ScoringFormat;
+  stations: Station[];
+  summary: string;
+  /** Kode stase sumber di arsip materi per angkatan, bila ada. */
+  archivePhase?: string;
+};
+
+export type Curriculum = {
+  id: CurriculumId;
+  year: string;
+  slug: string;          // segmen URL, mis. "2021"
+  cohorts: string;
+  status: string;
+  note: string;
+  osces: Osce[];
+};
+
+/* ── Konten per skill ── */
+export type ContentStatus = 'draft' | 'reviewed';
+
+export type QuizQuestion = {id: string; question: string; options: string[]; answer: number; explanation: string};
+
+export type MateriTopic = {
+  id: string;
+  title: string;
+  body: string;
+  keyPoints?: string[];
+  steps?: string[];
+  redFlag?: boolean;
+};
+
+export type SimAspect = 'komunikasi' | 'urutan' | 'teknik' | 'interpretasi';
+export const simAspects: SimAspect[] = ['komunikasi', 'urutan', 'teknik', 'interpretasi'];
+export type SimChoice = {id: string; text: string; feedback: string; scores: Partial<Record<SimAspect, number>>; next: string | null; best?: boolean};
+export type SimStep = {id: string; title: string; narration: string; patient?: string; choices: SimChoice[]};
+export type Simulation = {id: string; title: string; intro: string; start: string; steps: SimStep[]};
+
+export type RubricItem = {
+  id: string;
+  name: string;
+  step?: string;
+  weight?: number;
+  critical?: boolean;
+  /** Deskriptor tiap skor, mis. {0: '...', 1: '...', 2: '...', 3: '...'} */
+  descriptors?: Record<number, string>;
+};
+
+export type RubricCase = {id: string; title: string; prompt: string; patient?: Record<string, string | string[]>};
+
+export type Rubric = {
+  id: string;
+  title: string;
+  scenario?: string;
+  tasks?: string[];
+  items: RubricItem[];
+  cases?: RubricCase[];
+  /** Asal item: checklist resmi, atau tambahan (mis. komunikasi dari slide sosialisasi). */
+  source: string;
+  official: boolean;
+};
+
+export type SkillContent = {
+  status: ContentStatus;
+  reviewedBy?: string;
+  pretest?: QuizQuestion[];
+  materi?: {topics: MateriTopic[]; alat?: string[]};
+  simulasi?: Simulation[];
+  rubrics?: Rubric[];
+  references?: {title: string; author?: string; year?: number; url?: string}[];
+};

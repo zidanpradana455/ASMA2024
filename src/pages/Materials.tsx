@@ -49,8 +49,8 @@ export function MaterialsHome() {
   const search = (q: string) => {const next = new URLSearchParams(params); q ? next.set('q', q) : next.delete('q'); setParams(next, {replace: true})};
   return <>
     <header className="library-heading"><div className="container">
-      <h1>Sumber Belajar</h1>
-      <p className="serif">Checklist, PPT, dan video OSCE dalam satu tempat.</p>
+      <h1>Arsip per angkatan</h1>
+      <p className="serif">Tautan asli per angkatan Kedokteran 2020–2024. Untuk belajar, pakai sumber per kurikulum.</p>
       <p className="library-intro">Temukan buku Skills Lab, checklist, bahan tentir, dan video untuk persiapan OSCE.</p>
       <SearchField value={query} onChange={search} label="Cari topik di semua angkatan…"/>
     </div></header>
@@ -103,7 +103,7 @@ export function MaterialDetail() {
     if (value && value !== 'all') next.set(key, value); else next.delete(key);
     setParams(next, {replace});
   };
-  if (!page) return <div className="container library-empty"><h1>Materi tidak ditemukan</h1><p>Angkatan atau fase ini tidak ada di arsip.</p><Link className="button button-primary" to="/materi">Kembali ke Sumber Belajar</Link></div>;
+  if (!page) return <div className="container library-empty"><h1>Materi tidak ditemukan</h1><p>Angkatan atau fase ini tidak ada di arsip.</p><Link className="button button-primary" to="/materi">Kembali ke arsip</Link></div>;
   const directory = stationDirectory(page);
   const stations = filterStations(directory.stations, query, type);
   const general = directory.general.filter(resource => (type === 'all' || resource.type === type) && matchesResource(resource, query));

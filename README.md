@@ -21,21 +21,48 @@ npm run preview
 
 `npm run build` menjalankan pemeriksaan TypeScript, build Vite, lalu `scripts/prerender.ts` yang membuat entry HTML per rute agar tautan langsung tetap bisa dibuka di hosting statis.
 
+## Rute
+
+```text
+/                                            beranda + scene sirkuit
+/kurikulum/2021 | /kurikulum/2026            daftar OSCE per kurikulum
+/kurikulum/:tahun/sumber                     checklist, PPT, video digabung per topik (2021–2024, tanpa duplikat)
+/kurikulum/:tahun/:osce                      grid stase + modul tersedia + progres
+/kurikulum/:tahun/:osce/:stase               ringkasan stase
+/kurikulum/:tahun/:osce/:stase/:modul        pretest | materi | simulasi | peer | sumber
+/materi, /materi/:angkatan/:fase             arsip tautan asli per angkatan
+```
+
+Di mode dev, tambahkan `?demo=1` pada halaman modul untuk mencoba komponen dengan konten contoh (`src/content/demo.ts`, tidak ikut build produksi).
+
 ## Struktur
 
 ```text
-public/brand/          logo JSC (dipakai sebagai mask berwarna) dan favicon
-src/styles.css         sistem desain v2: token biru tua–kuningan, tema gelap/terang
-src/scene/circuit.ts   scene three.js sirkuit OSCE (dimuat lazy di beranda)
-src/pages/Home.tsx     beranda: HUD, kamera per seksi, pilihan kurikulum, demo rubrik
-src/data/curricula.ts  ringkasan kurikulum dan daftar stase untuk sirkuit
-src/components/        Brand (logo, toggle tema), StationDirectory
-src/pages/Materials    Sumber Belajar (tautan checklist, PPT, video per stase)
-src/data/              materials.json, material-stations.json
-src/lib/               theme, materials, stations
-docs/                  bahan konten (mis. daftar alat per stase)
-tests/                 tes data dan pencarian materi
+public/brand/              logo JSC (mask berwarna) dan favicon
+src/styles.css             sistem desain v2: token biru tua–kuningan, tema gelap/terang
+src/scene/circuit.ts       scene three.js sirkuit OSCE (dimuat lazy di beranda)
+src/data/osce/             model data: types, skills (registri skill + alias topik arsip), curricula
+src/data/curricula.ts      ringkasan untuk beranda, diturunkan dari model
+src/content/skills/        konten per skill (pretest, materi, simulasi, rubrik) — satu file per skill
+src/content/manifest.ts    modul yang tersedia per skill (dicek tes)
+src/lib/osce.ts            pencarian, URL, penggabungan sumber per skill
+src/lib/scoring.ts         skor pretest, simulasi, rubrik, bel timer, ringkasan peer
+src/lib/progress.ts        progres di localStorage (per skill) + riwayat peer (per stase)
+src/components/osce/       PretestRunner, MateriView, SimulasiRunner, PeerRubric, StationTimer
+src/pages/Latihan.tsx      halaman kurikulum, OSCE, stase, sumber
+src/pages/Home.tsx         beranda
+src/pages/Materials.tsx    arsip per angkatan
+docs/                      bahan konten (mis. daftar alat per stase)
+tests/                     tes data, rute, skor, dan kecocokan konten
 ```
+
+## Menambah konten
+
+1. Buat `src/content/skills/<skill-id>.ts` yang `export default` objek `SkillContent` (lihat `src/data/osce/types.ts`). Konten olahan AI memakai `status: 'draft'`.
+2. Daftarkan jumlah modulnya di `src/content/manifest.ts`.
+3. Jalankan `npm test`: tes memastikan manifest cocok, kunci jawaban valid, dan alur simulasi tidak putus.
+
+Skill yang sama dipakai di semua kurikulum yang merujuknya, jadi konten cukup ditulis sekali. Stase baru cukup ditambahkan di `src/data/osce/curricula.ts`.
 
 ## Tema
 

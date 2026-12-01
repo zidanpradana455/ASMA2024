@@ -239,7 +239,7 @@ export default function Home() {
         <p className="hero-sub">Pretest, materi, simulasi kasus, dan rubrik peer simulation. Disusun per kurikulum, bukan per angkatan.</p>
         <div className="hero-cta">
           <a className="btn btn-primary" href="#kurikulum">Pilih kurikulum <ArrowRight size={16}/></a>
-          <Link className="btn btn-ghost" to="/materi">Sumber belajar <ArrowUpRight size={16}/></Link>
+          <Link className="btn btn-ghost" to="/kurikulum/2021/sumber">Sumber belajar <ArrowUpRight size={16}/></Link>
         </div>
       </div>
       <div className="hero-foot">
@@ -276,11 +276,17 @@ export default function Home() {
             </div>
             <ol className="k-list" onPointerLeave={() => scene.current?.setHighlight(null)}>
               {cur.stations.map((s, i) => <li key={s.no} className={s.rest ? 'rest' : ''}
-                onPointerEnter={() => scene.current?.setHighlight(i)} onFocus={() => scene.current?.setHighlight(i)} onBlur={() => scene.current?.setHighlight(null)} tabIndex={0}>
-                <span className="k-no">{s.no}</span><span>{s.title}</span><span className="k-tag">{s.rest ? 'istirahat' : 'segera'}</span>
+                onPointerEnter={() => scene.current?.setHighlight(i)} onPointerLeave={() => scene.current?.setHighlight(null)}>
+                {s.rest ? <span className="k-row"><span className="k-no">{s.no}</span><span>{s.title}</span><span className="k-tag">istirahat</span></span>
+                  : <Link className="k-row" to={`/kurikulum/${cur.slug}/${cur.circuitId}/${s.id}`} onFocus={() => scene.current?.setHighlight(i)} onBlur={() => scene.current?.setHighlight(null)}>
+                    <span className="k-no">{s.no}</span><span>{s.title}</span><span className="k-tag">buka <ArrowRight size={11}/></span></Link>}
               </li>)}
             </ol>
             <p className="note">{cur.note}</p>
+            <div className="hero-cta k-cta">
+              <Link className="btn btn-primary" to={`/kurikulum/${cur.slug}`}>Buka Kurikulum {cur.year} <ArrowRight size={16}/></Link>
+              <Link className="btn btn-ghost" to={`/kurikulum/${cur.slug}/sumber`}>Sumber belajar <ArrowUpRight size={16}/></Link>
+            </div>
           </div>
         </div>
       </div>
@@ -331,7 +337,7 @@ export default function Home() {
         <h2 id="o-title" className="outro-title">Masuk ke<br/><em>stase pertama.</em></h2>
         <div className="hero-cta">
           <a className="btn btn-primary" href="#kurikulum">Pilih kurikulum <ArrowRight size={16}/></a>
-          <Link className="btn btn-ghost" to="/materi">Buka sumber belajar <ArrowUpRight size={16}/></Link>
+          <Link className="btn btn-ghost" to={`/kurikulum/${cur.slug}`}>Buka Kurikulum {cur.year} <ArrowUpRight size={16}/></Link>
         </div>
         <p className="mono-label outro-fig">Fig. 04 — denah sirkuit · {cur.circuitName}</p>
       </div>

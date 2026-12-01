@@ -5,17 +5,18 @@ import {Brand, ThemeToggle, siteName, siteTagline} from './components/Brand';
 import {useTheme} from './lib/theme';
 import Home from './pages/Home';
 import {MaterialsHome, MaterialDetail} from './pages/Materials';
+import Latihan, {latihanTitle} from './pages/Latihan';
 import {materialRouteTitle} from './lib/materials';
 
 const links: {to: string; label: string; no: string}[] = [
   {to: '/#kurikulum', label: 'Kurikulum', no: '01'},
   {to: '/#alur', label: 'Alur', no: '02'},
   {to: '/#penilaian', label: 'Penilaian', no: '03'},
-  {to: '/materi', label: 'Sumber', no: '04'},
+  {to: '/kurikulum/2021/sumber', label: 'Sumber', no: '04'},
 ];
 
 function isActive(to: string, pathname: string, hash: string) {
-  return to.startsWith('/#') ? pathname === '/' && hash === to.slice(1) : pathname.startsWith(to);
+  return to.startsWith('/#') ? pathname === '/' && hash === to.slice(1) : to.endsWith('/sumber') ? pathname.endsWith('/sumber') || pathname.startsWith('/materi') : pathname.startsWith(to);
 }
 
 function Navbar() {
@@ -101,7 +102,7 @@ function NotFound() {
 function RouteEffects() {
   const {pathname, hash} = useLocation();
   useEffect(() => {
-    const base = pathname === '/' ? 'Latihan OSCE per Kurikulum' : pathname.startsWith('/materi') ? materialRouteTitle(pathname) : 'Halaman tidak ditemukan';
+    const base = pathname === '/' ? 'Latihan OSCE per Kurikulum' : pathname.startsWith('/materi') ? materialRouteTitle(pathname) : latihanTitle(pathname) || 'Halaman tidak ditemukan';
     document.title = `${base} — ${siteName}`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', pathname === '/'
       ? 'JSosCe dari JStudyC: pretest, materi, simulasi OSCE, dan rubrik peer simulation per kurikulum.'
@@ -132,6 +133,7 @@ export default function App() {
     <main id="main" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Home/>}/>
+        <Route path="/kurikulum/*" element={<Latihan/>}/>
         <Route path="/materi" element={<MaterialsHome/>}/>
         <Route path="/materi/:cohort/:phase" element={<MaterialDetail/>}/>
         <Route path="*" element={<NotFound/>}/>

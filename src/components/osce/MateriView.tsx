@@ -3,7 +3,7 @@ import type {SkillContent} from '../../data/osce/types';
 import {setMateriDone, toggleMateriStep, useProgress} from '../../lib/progress';
 import type {SkillResource} from '../../lib/osce';
 
-export function MateriView({skill, materi, checklist}: {skill: string; materi: NonNullable<SkillContent['materi']>; checklist?: SkillResource}) {
+export function MateriView({skill, materi, checklist, references}: {skill: string; materi: NonNullable<SkillContent['materi']>; checklist?: SkillResource; references?: SkillContent['references']}) {
   const p = useProgress().skills[skill]?.materi;
   const checked = new Set(p?.checked || []);
   const allSteps = materi.topics.flatMap(t => (t.steps || []).map((_, i) => `${t.id}:${i}`));
@@ -25,6 +25,9 @@ export function MateriView({skill, materi, checklist}: {skill: string; materi: N
       })}</ol>}
     </section>)}
     {materi.alat && materi.alat.length > 0 && <section className="materi-topic alat"><h3>Alat & bahan</h3><ul className="alat-list">{materi.alat.map(a => <li key={a}>{a}</li>)}</ul></section>}
+    {references && references.length > 0 && <section className="materi-refs"><h3 className="mono-label">Sumber penulisan</h3><ul>{references.map(r => <li key={r.title}>
+      {r.url ? <a className="text-link" href={r.url} target="_blank" rel="noopener noreferrer">{r.title}<ArrowUpRight size={14}/><span className="sr-only"> (buka di tab baru)</span></a> : r.title}{r.author ? ` — ${r.author}` : ''}{r.year ? ` (${r.year})` : ''}
+    </li>)}</ul></section>}
     <div className="materi-foot">
       <button className={`btn ${p?.done ? 'btn-ghost' : 'btn-primary'}`} onClick={() => setMateriDone(skill, !p?.done)}>
         <Check size={15}/>{p?.done ? 'Tandai belum selesai' : 'Tandai materi selesai'}

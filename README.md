@@ -66,6 +66,8 @@ Mini OSCE Semester 4 dibuat ulang dengan `node scripts/import-mini-osce.mjs "<fo
 
 Rubrik peer OSCE Fase I dibuat dengan `node scripts/import-osce-fase-1.mjs` dari `content-src/osce-fase-1/` (salinan 31 checklist resmi angkatan 2024; aturan salin di README folder itu). Stase OSCE KKD 1 yang materinya sama memakai rubrik ini sebagai "checklist pinjaman" sampai checklist 2026 terbit. Kejanggalan checklist dicatat di `docs/checklist-osce-fase-1-catatan.md`.
 
+Pretest, materi, dan simulasi ditulis per skill di `content-src/konten/<skill>.json` (aturan isi di README folder itu) lalu digabung dengan `node scripts/import-konten.mjs`. Konten berstatus draft sampai ditinjau dosen/asisten; catatan peninjauan dan hal yang perlu diputuskan ada di `docs/tinjauan-konten/`.
+
 Skill yang sama dipakai di semua kurikulum yang merujuknya, jadi konten cukup ditulis sekali. Stase baru cukup ditambahkan di `src/data/osce/curricula.ts`.
 
 ## Tema

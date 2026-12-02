@@ -1,6 +1,9 @@
 {
   "abdomen": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "abo-blood-grouping": {
@@ -101,6 +104,9 @@
   },
   "jantung": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "konseling-laktasi": {
@@ -121,6 +127,9 @@
   },
   "paru": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "penjahitan-kulit": {

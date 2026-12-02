@@ -158,7 +158,7 @@ function StationPage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode?
       {(mode === 'pretest' || mode === 'materi' || mode === 'simulasi') && (loading ? <p className="note">Memuat…</p> : <>
         {content && <DraftBanner status={content.status}/>}
         {mode === 'pretest' && (content?.pretest?.length ? <PretestRunner skill={contentKey!} questions={content.pretest}/> : <EmptyModule title="Pretest sedang disusun">Soal pretest untuk {getSkill(current.skill).title.toLowerCase()} akan muncul di sini.</EmptyModule>)}
-        {mode === 'materi' && (content?.materi ? <MateriView skill={contentKey!} materi={content.materi} checklist={latestChecklist(current.skill)}/> : <EmptyModule title="Materi sedang disusun">
+        {mode === 'materi' && (content?.materi ? <MateriView skill={contentKey!} materi={content.materi} checklist={latestChecklist(current.skill)} references={content.references}/> : <EmptyModule title="Materi sedang disusun">
           Sambil menunggu, buka bahan aslinya:
           <ResourceRows resources={skillResources(current.skill).filter(r => r.url).slice(0, 6)} compact/>
         </EmptyModule>)}

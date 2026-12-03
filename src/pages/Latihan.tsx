@@ -89,7 +89,8 @@ function OscePage({c, o}: {c: Curriculum; o: Osce}) {
           <div className="st-top"><span className="st-no">{s.no}</span>{Icon && <Icon size={22} strokeWidth={1.5} aria-hidden="true"/>}</div>
           <h2>{s.title}</h2>
           <p className="st-skills">{s.skills.filter(x => !getSkill(x.skill).umbrella).map(x => getSkill(x.skill).title).join(' · ')}</p>
-          <div className="st-mods" aria-label="Modul tersedia">{modes.map(m => <span key={m} className={av[m] ? 'on' : ''} title={`${modeLabels[m]}: ${av[m] ? 'tersedia' : 'segera'}`}>{modeLabels[m][0]}</span>)}</div>
+          {!av.pretest && !av.materi && !av.simulasi && <span className="st-soon">{av.peer ? 'Latihan coming soon' : 'Coming soon'}</span>}
+          <div className="st-mods" aria-label="Modul tersedia">{modes.map(m => <span key={m} className={av[m] ? 'on' : ''} title={`${modeLabels[m]}: ${av[m] ? 'tersedia' : 'coming soon'}`}>{modeLabels[m][0]}</span>)}</div>
           <div className="st-prog" aria-label={`Progres ${pct}%`}><i style={{width: `${pct}%`}}/></div>
         </Link></li>;
       })}</ol>
@@ -142,32 +143,32 @@ function StationPage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode?
       <nav className="mode-tabs" aria-label="Modul latihan">
         <Link to={stationPath(c, o, s) + qs} aria-current={!mode ? 'page' : undefined}>Ringkasan</Link>
         {modes.map(m => <Link key={m} to={stationPath(c, o, s, m) + qs} aria-current={mode === m ? 'page' : undefined} className={av[m] ? '' : 'soon'}>
-          {modeLabels[m]}{!av[m] && <em>segera</em>}
+          {modeLabels[m]}{!av[m] && <em>coming soon</em>}
         </Link>)}
       </nav>
     </header>
 
     <section className="wrap lt-body station-body">
       {mode && mode !== 'peer' && mode !== 'sumber' && learnable.length > 1 && <div className="chips" role="tablist" aria-label="Pilih topik">
-        {learnable.map(x => <button key={x.skill} role="tab" aria-selected={x.skill === current.skill} onClick={() => pickSkill(x.skill)}>{getSkill(x.skill).title}</button>)}
+        {learnable.map(x => <button key={x.skill} role="tab" aria-selected={x.skill === current.skill} onClick={() => pickSkill(x.skill)}>{getSkill(x.skill).title}{!demo && !manifest[x.skill]?.[mode === 'pretest' ? 'pretest' : mode === 'materi' ? 'materi' : 'simulasi'] && <em>coming soon</em>}</button>)}
       </div>}
       {current?.scope && mode && mode !== 'sumber' && <p className="note scope">{current.scope}</p>}
 
       {!mode && <StationOverview c={c} o={o} s={s} av={av} progress={progress.skills} qs={qs}/>}
 
       {(mode === 'pretest' || mode === 'materi' || mode === 'simulasi') && (loading ? <p className="note">Memuat…</p> : <>
-        {content && <DraftBanner status={content.status}/>}
-        {mode === 'pretest' && (content?.pretest?.length ? <PretestRunner skill={contentKey!} questions={content.pretest}/> : <EmptyModule title="Pretest sedang disusun">Soal pretest untuk {getSkill(current.skill).title.toLowerCase()} akan muncul di sini.</EmptyModule>)}
-        {mode === 'materi' && (content?.materi ? <MateriView skill={contentKey!} materi={content.materi} checklist={latestChecklist(current.skill)} references={content.references}/> : <EmptyModule title="Materi sedang disusun">
-          Sambil menunggu, buka bahan aslinya:
-          <ResourceRows resources={skillResources(current.skill).filter(r => r.url).slice(0, 6)} compact/>
+        {content?.[mode] && <DraftBanner status={content.status}/>}
+        {mode === 'pretest' && (content?.pretest?.length ? <PretestRunner skill={contentKey!} questions={content.pretest}/> : <EmptyModule title="Coming soon">Pretest untuk topik ini sedang disusun.</EmptyModule>)}
+        {mode === 'materi' && (content?.materi ? <MateriView skill={contentKey!} materi={content.materi} checklist={latestChecklist(current.skill)} references={content.references}/> : <EmptyModule title="Coming soon">
+          Materi untuk topik ini sedang disusun.{skillResources(current.skill).some(r => r.url) && <> Sambil menunggu, buka bahan aslinya:
+          <ResourceRows resources={skillResources(current.skill).filter(r => r.url).slice(0, 6)} compact/></>}
         </EmptyModule>)}
-        {mode === 'simulasi' && (content?.simulasi?.length ? <SimulasiRunner skill={contentKey!} sims={content.simulasi}/> : <EmptyModule title="Simulasi kasus sedang disusun"/>)}
+        {mode === 'simulasi' && (content?.simulasi?.length ? <SimulasiRunner skill={contentKey!} sims={content.simulasi}/> : <EmptyModule title="Coming soon">Simulasi kasus untuk topik ini sedang disusun.</EmptyModule>)}
       </>)}
 
       {mode === 'peer' && (!all ? <p className="note">Memuat…</p> : rubricOptions.length
         ? <PeerRubric key={s.id} osce={o} stationTitle={`${o.title} · Stase ${s.no} ${s.title}`} stationPath={stationPath(c, o, s)} options={rubricOptions} borrowedFrom={osceLabel}/>
-        : <EmptyModule title="Rubrik peer belum tersedia">
+        : <EmptyModule title="Coming soon">
           {c.id === 'k2026' && !s.sourceStation ? 'Checklist resmi stase ini belum ada, jadi peer simulation belum bisa dilakukan.' : 'Rubrik interaktif disusun dari checklist resmi. Untuk sementara, pakai checklist PDF-nya:'}
           {s.skills.map(x => latestChecklist(x.skill)).filter((r): r is SkillResource => !!r).length > 0 && <ResourceRows resources={s.skills.map(x => latestChecklist(x.skill)).filter((r): r is SkillResource => !!r)} compact/>}
         </EmptyModule>)}
@@ -199,7 +200,7 @@ function StationOverview({c, o, s, av, progress, qs}: {c: Curriculum; o: Osce; s
       <Link to={stationPath(c, o, s, x.m) + qs} className={av[x.m] ? '' : 'soon'}>
         <span className="step-no">L/{String(i + 1).padStart(2, '0')}</span>
         <div><h3>{modeLabels[x.m]}</h3><p>{x.text}</p></div>
-        <span className="ov-state">{av[x.m] ? 'Tersedia' : 'Segera'}</span>
+        <span className="ov-state">{av[x.m] ? 'Tersedia' : 'Coming soon'}</span>
       </Link>
     </li>)}</ol>
     <aside className="ov-side">

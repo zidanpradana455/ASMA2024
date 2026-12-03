@@ -6,3 +6,4 @@ dist/
 .openai/
 .impeccable/review/
 __pycache__/
+content-src/konten-draf/

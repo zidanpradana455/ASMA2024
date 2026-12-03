@@ -1,7 +1,7 @@
-# Tinjauan konten pilot Stase 2 (Paru, Jantung, Abdomen)
+# Tinjauan konten latihan
 
-Konten pretest, materi, dan simulasi di `content-src/konten/` untuk tiga skill Stase 2 OSCE Fase I (dipakai juga
-oleh OSCE KKD 1 stase 1–2). Semua masih berstatus **draft**: ditulis AI, lalu ditinjau AI terpisah terhadap checklist
+Konten pretest, materi, dan simulasi di `content-src/konten/` untuk sepuluh skill OSCE Fase I (sebagian dipakai juga
+oleh OSCE KKD 1). Skill lain tampil sebagai "Coming soon" di situs. Semua masih berstatus **draft**: ditulis AI, lalu ditinjau AI terpisah terhadap checklist
 resmi dan sumber yang bisa dibaca. Belum ditinjau dosen/asisten.
 
 | Skill | Perubahan oleh peninjau | Catatan |
@@ -9,6 +9,13 @@ resmi dan sumber yang bisa dibaca. Belum ditinjau dosen/asisten.
 | Paru | 3 salah klinis · 1 tidak selaras checklist · 5 redaksi | [paru.md](paru.md) |
 | Jantung | 4 salah klinis · 9 tidak selaras checklist · 4 redaksi | [jantung.md](jantung.md) |
 | Abdomen | 3 salah klinis · 6 tidak selaras checklist · 10 redaksi | [abdomen.md](abdomen.md) |
+| Antropometri | 0 salah klinis · 0 tidak selaras checklist · 6 redaksi | [antropometri.md](antropometri.md) |
+| Tanda vital | 0 salah klinis · 3 tidak selaras checklist · 5 redaksi | [tanda-vital.md](tanda-vital.md) |
+| Tiroid | 2 salah klinis · 1 tidak selaras checklist · 6 redaksi | [tiroid.md](tiroid.md) |
+| Anemia & limfe | 0 salah klinis · 2 tidak selaras checklist · 6 redaksi | [anemia-limfe.md](anemia-limfe.md) |
+| EKG | 1 salah klinis · 0 tidak selaras checklist · 5 redaksi | [ekg.md](ekg.md) |
+| BLS | 2 salah klinis · 2 tidak selaras checklist · 3 redaksi | [bls.md](bls.md) |
+| Lokomotor & pembalutan | 5 salah klinis · 1 tidak selaras checklist · 3 redaksi | [lokomotor-pembalutan.md](lokomotor-pembalutan.md) |
 
 ## Keterbatasan sumber
 
@@ -32,6 +39,8 @@ Paru: titik perkusi apeks (di atas atau pada klavikula); arti dan nilai "pengemb
 Jantung: format JVP yang diharapkan penguji (≤ 3 cm di atas angulus sterni vs total cmH₂O); arti "batas bawah" pada
 item 8 (konten: batas kiri-bawah/apeks); letak batas kanan dan atas; derajat murmur untuk thrill (slide ≥ 3, skala
 Levine ≥ 4); istilah *heaving* vs *lifting*.
+
+Skill lain: lihat bagian akhir tiap catatan skill di tabel.
 
 Abdomen: Castell vs Traube untuk perkusi limpa; susunan 13 titik perkusi (item 11, tidak dijabarkan di sumber);
 cara menilai lobus kiri hati.

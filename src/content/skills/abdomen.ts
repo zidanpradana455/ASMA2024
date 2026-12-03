@@ -170,7 +170,7 @@ const content: SkillContent = {
         ],
         "keyPoints": [
           "Nilai acuan dewasa saat istirahat yang umum dipakai: nadi 60–100 kali/menit, napas 12–20 kali/menit (batasnya sedikit berbeda antarsumber).",
-          "Suhu tubuh normal kira-kira 36,5–37,5 °C; batasnya sedikit berbeda antarsumber dan menurut lokasi pengukuran.",
+          "Suhu tubuh normal 36,1–37,2 °C menurut panduan keterampilan klinis nasional; batasnya sedikit berbeda antarsumber dan menurut lokasi pengukuran.",
           "Tekanan darah dilaporkan sebagai sistolik/diastolik dalam mmHg."
         ]
       },

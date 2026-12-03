@@ -20,6 +20,9 @@
   },
   "anemia-limfe": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "antenatal-care": {
@@ -28,6 +31,9 @@
   },
   "antropometri": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "antropometri-pediatri": {
@@ -44,6 +50,9 @@
   },
   "bls": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "dermatologi": {
@@ -52,6 +61,9 @@
   },
   "ekg": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "fisik-anak": {
@@ -115,6 +127,9 @@
   },
   "lokomotor-pembalutan": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "motorik-refleks": {
@@ -148,6 +163,12 @@
     "status": "draft",
     "rubrics": 1
   },
+  "tanda-vital": {
+    "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2
+  },
   "telinga": {
     "status": "draft",
     "rubrics": 1
@@ -158,6 +179,9 @@
   },
   "tiroid": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "vaksinasi-anak": {

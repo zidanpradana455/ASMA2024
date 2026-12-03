@@ -1,6 +1,6 @@
 # Tinjauan konten latihan
 
-Konten pretest, materi, dan simulasi di `content-src/konten/` untuk sepuluh skill OSCE Fase I (sebagian dipakai juga
+Konten pretest, materi, dan simulasi di `content-src/konten/` untuk 18 skill OSCE Fase I (sebagian dipakai juga
 oleh OSCE KKD 1). Skill lain tampil sebagai "Coming soon" di situs. Ditulis AI, lalu dicek AI terpisah terhadap checklist
 resmi dan sumber yang bisa dibaca. Konten ini murni untuk latihan, jadi tidak perlu ditinjau dosen/asisten.
 
@@ -16,6 +16,9 @@ resmi dan sumber yang bisa dibaca. Konten ini murni untuk latihan, jadi tidak pe
 | EKG | 1 salah klinis · 0 tidak selaras checklist · 5 redaksi | [ekg.md](ekg.md) |
 | BLS | 2 salah klinis · 2 tidak selaras checklist · 3 redaksi | [bls.md](bls.md) |
 | Lokomotor & pembalutan | 5 salah klinis · 1 tidak selaras checklist · 3 redaksi | [lokomotor-pembalutan.md](lokomotor-pembalutan.md) |
+| Telinga | 1 redaksi | Simulasi serumen: kesimpulan dibuat tidak terlalu pasti |
+| Hidung, tenggorok, tanda meningeal, visus & gerak bola mata | Tidak ada | Cocok dengan checklist 2024 |
+| Visus & Amsler grid, visus & buta warna, visus & lapang pandang | Redaksi | Notasi persepsi cahaya disamakan (1/∞) |
 
 ## Keterbatasan sumber
 

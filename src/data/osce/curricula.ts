@@ -10,7 +10,7 @@ const st = (n: number, title: string, icon: string, skills: (string | {skill: st
 
 const checklistFormat: ScoringFormat = {
   id: 'checklist', min: 0, max: 3,
-  labels: {0: 'Tidak dilakukan', 1: 'Dilakukan dengan buruk (tidak lengkap dan teknik tidak tepat)', 2: 'Dilakukan dengan baik dan lengkap', 3: 'Sempurna (lengkap, sistematis, dan teknik tepat)'},
+  labels: {0: 'Tidak dilakukan', 1: 'Dilakukan, tapi banyak yang kurang atau salah', 2: 'Dilakukan, tapi belum sempurna', 3: 'Sempurna: lengkap, urut, dan tekniknya benar'},
   globalRating: {label: 'Global rating', options: [
     {value: 'fail', label: 'Fail'}, {value: 'borderline', label: 'Borderline'},
     {value: 'pass', label: 'Pass'}, {value: 'excellent', label: 'Excellent'},

@@ -6,12 +6,11 @@ import {addPeerRecord, removePeerRecord, useProgress} from '../../lib/progress';
 import {StationTimer, useStationTimer} from './StationTimer';
 import {CompetencyNote} from './CompetencyNote';
 
-export type RubricOption = {skillTitle: string; rubric: Rubric};
+export type RubricOption = {skill: string; skillTitle: string; rubric: Rubric};
 
-export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFrom}: {osce: Osce; stationTitle: string; stationPath: string; options: RubricOption[]; borrowedFrom?: (osceId: string) => string | undefined}) {
+export function PeerRubric({osce, stationTitle, stationPath, options, skill, onPickSkill, borrowedFrom}: {osce: Osce; stationTitle: string; stationPath: string; options: RubricOption[]; skill?: string | null; onPickSkill: (skill: string) => void; borrowedFrom?: (osceId: string) => string | undefined}) {
   const f = osce.format;
-  const [ri, setRi] = useState(0);
-  const opt = options[Math.min(ri, options.length - 1)];
+  const opt = options.find(o => o.skill === skill) || options[0];
   const rubric = opt.rubric;
   const [caseId, setCaseId] = useState(rubric.cases?.[0]?.id || '');
   const [examiner, setExaminer] = useState('');
@@ -31,8 +30,7 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
   const kase = rubric.cases?.find(c => c.id === caseId);
   const globalLabel = f.globalRating?.options.find(o => o.value === global)?.label;
   const borrowed = rubric.osce && rubric.osce !== osce.id ? borrowedFrom?.(rubric.osce) || rubric.osce : undefined;
-  // checklist pinjaman dinilai dengan skala OSCE yang sedang dilatih; checklist sendiri memakai keterangan tercetaknya
-  const labels = borrowed ? f.labels : rubric.labels || f.labels ? {...f.labels, ...rubric.labels} : undefined;
+  const labels = f.labels;
 
   const summary = () => peerSummaryText({
     station: stationTitle, rubric: rubric.title, caseTitle: kase?.title, examiner, candidate,
@@ -42,6 +40,10 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
   });
   const content = JSON.stringify([scores, feedback, global, notes, caseId, examiner, candidate]);
   const isSaved = saved?.content === content;
+  const pick = (id: string) => {
+    if (id === opt.skill || (score.answered && !isSaved && !window.confirm('Skor checklist ini belum disimpan dan akan hilang. Tetap pindah checklist?'))) return;
+    onPickSkill(id);
+  };
   const copy = async () => {
     try { await navigator.clipboard.writeText(summary()); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   };
@@ -54,16 +56,19 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
   const reset = () => { setScores({}); setFeedback({}); setGlobal(undefined); setNotes(''); setSaved(null); timer.reset(); };
 
   return <div className="peer">
+    {options.length > 1 && <>
+      <p className="mono-label peer-pick">Pilih checklist · {options.length} tersedia</p>
+      <div className="chips peer-rubrics" role="tablist" aria-label="Pilih checklist">
+        {options.map(o => <button key={o.rubric.id} role="tab" aria-selected={o === opt} onClick={() => pick(o.skill)}>{o.skillTitle}</button>)}
+      </div>
+    </>}
     {!rubric.official ? <p className="draft-banner warn"><span>Bukan checklist resmi</span>{rubric.source}.</p>
       : borrowed ? <p className="draft-banner warn"><span>Checklist pinjaman</span>Checklist resmi {osce.title} belum terbit; sementara memakai checklist {borrowed}. {rubric.source}.</p>
       : <p className="draft-banner ok"><span>{osce.checklistYear ? `Checklist ${osce.checklistYear}` : 'Rubrik resmi'}</span>{rubric.source}.</p>}
     {f.pending && <p className="draft-banner"><span>Skala sementara</span>{f.description}</p>}
-    {labels && rubric.items.some(i => !i.descriptors) &&<dl className="peer-legend" aria-label="Keterangan skor">{Object.entries(labels).map(([k, t]) => <div key={k} style={{display: 'contents'}}><dt>{k}</dt><dd>{t}</dd></div>)}</dl>}
+    {labels && <dl className="peer-legend" aria-label="Keterangan skor">{Object.entries(labels).reverse().map(([k, t]) => <div key={k} style={{display: 'contents'}}><dt>{k}</dt><dd>{t}</dd></div>)}</dl>}
 
     <div className="peer-setup">
-      {options.length > 1 && <label className="field"><span className="mono-label">Rubrik</span>
-        <select value={ri} onChange={e => setRi(Number(e.target.value))}>{options.map((o, i) => <option key={o.rubric.id} value={i}>{o.rubric.title}</option>)}</select>
-      </label>}
       {rubric.cases && rubric.cases.length > 0 && <label className="field"><span className="mono-label">Skenario</span>
         <select value={caseId} onChange={e => setCaseId(e.target.value)}>{rubric.cases.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</select>
       </label>}
@@ -102,13 +107,14 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
               title={descriptorFor(it, s) || labels?.[s]}>{s}</button>)}
           </div>
           {v !== undefined && (descriptorFor(it, v) || labels?.[v]) && <p className="pi-desc">{descriptorFor(it, v) || labels?.[v]}</p>}
-          {it.descriptors && <details className="pi-more"><summary>Deskriptor skor <ChevronDown size={13}/></summary>
-            <dl className="pi-scale">{itemLevels(it, f).filter(sv => it.descriptors?.[sv]).map(sv => {
-              const group = it.mergedLevels?.find(g => g.includes(sv));
-              return <div key={sv} className={v !== undefined && (v === sv || group?.includes(v)) ? 'on' : ''}><dt>{group ? `${Math.min(...group)}–${Math.max(...group)}` : sv}</dt><dd>{it.descriptors![sv]}</dd></div>;
+          <details className="pi-more"><summary>Glosarium <ChevronDown size={13}/></summary>
+            {it.guide && <p className="pi-guide">{it.guide}</p>}
+            <dl className="pi-scale">{itemLevels(it, f).reverse().map(sv => {
+              const group = it.mergedLevels?.find(g => g.includes(sv)), text = descriptorFor(it, sv) || labels?.[sv];
+              if (!text || (group && sv !== Math.min(...group))) return null;
+              return <div key={sv} className={v !== undefined && (v === sv || group?.includes(v)) ? 'on' : ''}><dt>{group ? `${Math.min(...group)}–${Math.max(...group)}` : sv}</dt><dd>{text}</dd></div>;
             })}</dl>
-          </details>}
-          {it.guide && <details className="pi-more"><summary>Glosarium <ChevronDown size={13}/></summary><p className="pi-guide">{it.guide}</p></details>}
+          </details>
           {kase?.itemNotes?.[it.id] && <details className="pi-more"><summary>Catatan kompetensi <ChevronDown size={13}/></summary><CompetencyNote text={kase.itemNotes[it.id]}/></details>}
           <textarea className="pi-feedback" rows={1} value={feedback[it.id] || ''} onChange={e => setFeedback(x => ({...x, [it.id]: e.target.value}))} placeholder="Feedback untuk poin ini" aria-label={`Feedback poin ${n + 1}: ${it.name}`}/>
           {feedback[it.id]?.trim() && <p className="pi-feedback-print">Feedback: {feedback[it.id].trim()}</p>}

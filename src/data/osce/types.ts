@@ -142,7 +142,7 @@ export type Rubric = {
   casesNote?: string;
   /** OSCE yang memiliki rubrik ini (id Osce). Dipakai OSCE lain → ditandai sebagai pinjaman. */
   osce?: string;
-  /** Keterangan skor tercetak di rubrik, bila berbeda dari format OSCE. */
+  /** Keterangan skor tercetak di rubrik asli. Situs menampilkan versi ringkas dari ScoringFormat.labels. */
   labels?: Record<number, string>;
   /** Catatan kaki rubrik (mis. syarat fail). */
   notes?: string[];

@@ -67,7 +67,7 @@ for (const f of readdirSync(SRC).filter(f => f.endsWith('.json')).sort()) {
   const file = `src/content/skills/${skill}.ts`;
   let content = {status: 'draft'};
   if (existsSync(file)) {
-    const m = readFileSync(file, 'utf8').match(/const content: SkillContent = ([\s\S]*?);\n\nexport default/);
+    const m = readFileSync(file, 'utf8').replaceAll('\r\n', '\n').match(/const content: SkillContent = ([\s\S]*?);\n\nexport default/);
     if (!m) throw new Error(`${file}: format tidak dikenali, tidak ditimpa`);
     content = JSON.parse(m[1]);
   }

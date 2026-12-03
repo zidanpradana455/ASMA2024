@@ -292,6 +292,7 @@ a.k-row:hover .k-tag{color:var(--gold)}
 /* cetak rubrik */
 @media print{
  .navbar,.footer,.mode-tabs,.crumbs,.st-pager,.ps-actions,.st-timer-ctl,.peer-history,.skip-link,.chips,.peer-guide summary{display:none!important}
+ .chips.peer-rubrics{display:block!important}.peer-rubrics button:not([aria-selected=true]),.peer-pick{display:none}
  body,body::before,body::after{background:#fff!important;color:#000!important}
  body::before,body::after{display:none}
  .lt-head{padding-top:0}
@@ -327,6 +328,7 @@ a.k-row:hover .k-tag{color:var(--gold)}
 .pi-desc,.pi-scale dd{white-space:pre-line}
 .pi-points{list-style:disc;padding-left:18px;margin-top:4px;font-size:13.5px;color:var(--text-3);line-height:1.55}
 .pi-guide{margin-top:6px;padding:12px 14px;border:1px solid var(--hair);background:color-mix(in srgb,var(--bg-2) 60%,transparent);font-size:13.5px;line-height:1.65;color:var(--text-2);max-width:70ch}
+.peer-pick{margin-bottom:8px}
 .peer-legend{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 20px;font-size:13.5px;color:var(--text-2);line-height:1.5}
 .peer-legend dt{font-family:var(--font-mono);color:var(--gold)}
 .peer-brief .note+.note{margin-top:4px}

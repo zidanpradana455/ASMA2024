@@ -134,7 +134,7 @@ function StationPage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode?
   const qs = params.toString() ? `?${params.toString()}` : '';
   const Icon = stationIcons[s.icon];
 
-  const rubricOptions: RubricOption[] = (all || []).flatMap(({skill, content}) => (content?.rubrics || []).map(rubric => ({skillTitle: skill === '__demo' ? 'Contoh' : getSkill(skill).title, rubric})));
+  const rubricOptions: RubricOption[] = (all || []).flatMap(({skill, content}) => (content?.rubrics || []).map(rubric => ({skill, skillTitle: skill === '__demo' ? 'Contoh' : getSkill(skill).title, rubric})));
 
   return <div className="lt-page">
     <header className="lt-head station-head wrap">
@@ -173,7 +173,7 @@ function StationPage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode?
       </>)}
 
       {mode === 'peer' && (!all ? <p className="note">Memuat…</p> : rubricOptions.length
-        ? <PeerRubric key={s.id} osce={o} stationTitle={`${o.title} · Stase ${s.no} ${s.title}`} stationPath={stationPath(c, o, s)} options={rubricOptions} borrowedFrom={osceLabel}/>
+        ? <PeerRubric key={s.id} osce={o} stationTitle={`${o.title} · Stase ${s.no} ${s.title}`} stationPath={stationPath(c, o, s)} options={rubricOptions} skill={skillParam} onPickSkill={pickSkill} borrowedFrom={osceLabel}/>
         : <EmptyModule title="Coming soon">
           {c.id === 'k2026' && !s.sourceStation ? 'Checklist resmi stase ini belum ada, jadi peer simulation belum bisa dilakukan.' : 'Rubrik interaktif disusun dari checklist resmi. Untuk sementara, pakai checklist PDF-nya:'}
           {s.skills.map(x => latestChecklist(x.skill)).filter((r): r is SkillResource => !!r).length > 0 && <ResourceRows resources={s.skills.map(x => latestChecklist(x.skill)).filter((r): r is SkillResource => !!r)} compact/>}

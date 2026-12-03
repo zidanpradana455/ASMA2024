@@ -94,6 +94,7 @@ test('manifest konten cocok dengan file di src/content/skills', async () => {
     assert.equal(content.materi?.topics.length ?? 0, m.materi ?? 0, `${id}: jumlah topik materi`);
     assert.equal(content.simulasi?.length ?? 0, m.simulasi ?? 0, `${id}: jumlah simulasi`);
     assert.equal(content.rubrics?.length ?? 0, m.rubrics ?? 0, `${id}: jumlah rubrik`);
+    assert.ok((content.rubrics?.length ?? 0) <= 1, `${id}: pemilih checklist peer memilih per skill, jadi satu skill satu rubrik`);
     for (const q of content.pretest || []) assert.ok(q.answer >= 0 && q.answer < q.options.length, `${id}/${q.id}: kunci jawaban valid`);
     for (const s of content.simulasi || []) assert.deepEqual(simulationProblems(s), [], `${id}/${s.id}`);
   }

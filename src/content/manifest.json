@@ -76,6 +76,9 @@
   },
   "hidung": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "ipm-abdomen-anak": {
@@ -161,6 +164,9 @@
   },
   "tanda-meningeal": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "tanda-vital": {
@@ -171,10 +177,16 @@
   },
   "telinga": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "tenggorok": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "tiroid": {
@@ -194,18 +206,30 @@
   },
   "visus-amsler": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "visus-buta-warna": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "visus-gerak-bola-mata": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "visus-lapang-pandang": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   }
 }

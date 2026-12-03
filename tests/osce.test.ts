@@ -38,6 +38,7 @@ test('semua topik arsip OSCE Fase I 2021–2024 terpetakan ke skill stase yang s
     for (const st of e.stations) for (const t of st.topics) {
       const skill = skillForTopic(t.title);
       assert.ok(skill, `${e.cohort} stase ${st.number}: topik "${t.title}" belum dipetakan`);
+      if (['saraf-kranial', 'mmse'].includes(skill)) continue; // sudah dihapus dari OSCE, hanya tersisa di arsip
       const station = fase1.stations.find(s => s.sourceStation === st.number)!;
       assert.ok(station.skills.some(x => x.skill === skill), `${skill} seharusnya ada di stase ${st.number}`);
     }

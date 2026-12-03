@@ -37,7 +37,7 @@ export const skills: Skill[] = [
   {id: 'konseling-laktasi', title: 'Konseling laktasi', aliases: ['Konseling Laktasi']},
   {id: 'vaksinasi-dewasa', title: 'Vaksinasi dewasa', aliases: ['Vaksinasi Dewasa']},
   {id: 'vaksinasi-anak', title: 'Vaksinasi anak', aliases: ['Vaksinasi Anak']},
-  {id: 'teknik-injeksi', title: 'Teknik injeksi', aliases: ['Teknik Injeksi']},
+  {id: 'teknik-injeksi', title: 'Teknik injeksi', umbrella: true, aliases: ['Teknik Injeksi']},
   {id: 'ekg', title: 'Perekaman & interpretasi EKG', aliases: ['Pemeriksaan EKG']},
   // Stase 10–14
   {id: 'baby-delivery', title: 'Pertolongan persalinan (baby delivery)', aliases: ['Baby Delivery']},

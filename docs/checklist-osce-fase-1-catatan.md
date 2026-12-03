@@ -9,7 +9,7 @@ Teks di situs mengikuti PDF apa adanya; daftar ini untuk diteruskan ke penyusun 
 - **Abdomen (stase 2):** penyebut tercetak 56, padahal 19 item × 3 = 57. Situs memakai 57.
 - **Tanda meningeal (stase 5):** penyebut tercetak 35, padahal 12 item × 3 = 36. Situs memakai 36.
 - **Penjahitan kulit (stase 12):** item 12 (asepsis) bertanda FAILED; pelanggaran asepsis membuat peserta gagal. Ditandai sebagai critical item.
-- **Saraf kranial (stase 5):** ada dua versi di Drive. Versi arsip angkatan 2024 (10 item, penyebut 30) dipakai; versi lain (11 item, penyebut 32) punya item tambahan "Eksplorasi tanda dan gejala penyerta lainnya…".
+- **Saraf kranial (stase 5):** sudah dihapus dari OSCE (dikonfirmasi 3 Desember 2026), jadi tidak tampil di situs. Catatan lama: ada dua versi di Drive. Versi arsip angkatan 2024 (10 item, penyebut 30) dipakai; versi lain (11 item, penyebut 32) punya item tambahan "Eksplorasi tanda dan gejala penyerta lainnya…".
 - **Global rating:** semua checklist mencetak "GLOBAL RATING*" tanpa catatan kaki untuk tanda bintang. Catatan yang ada di beberapa checklist: peserta dapat dinyatakan fail bila melakukan kesalahan yang dianggap fatal.
 
 ## Asal file

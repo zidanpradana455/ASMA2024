@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {curricula} from '../src/data/osce/curricula';
 import {skillById} from '../src/data/osce/skills';
+import {peerScenarios} from '../src/data/osce/peer-scenarios';
 import {manifest} from '../src/content/manifest';
 import {descriptorFor, itemLevels, rubricScore} from '../src/lib/scoring';
 import type {Rubric, SkillContent} from '../src/data/osce/types';
@@ -14,8 +15,8 @@ const load = async (skill: string) => (await import(`../src/content/skills/${ski
 const fase1Rubrics = async (skill: string) => ((await load(skill)).rubrics || []).filter(r => r.osce === 'osce-fase-1');
 const sources = readdirSync(SRC).filter(f => f.endsWith('.json')).map(f => ({skill: f.replace(/\.json$/, ''), c: JSON.parse(readFileSync(`${SRC}/${f}`, 'utf8'))}));
 const clean = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim();
-// Skill tanpa checklist sendiri: topik gabungan, MMSE, tanda vital & teknik injeksi (bagian dari checklist lain)
-const NO_CHECKLIST = new Set(['tht', 'mata', 'neurologi', 'mmse', 'tanda-vital', 'teknik-injeksi']);
+// Skill tanpa checklist sendiri: topik gabungan, tanda vital & teknik injeksi (bagian dari checklist lain)
+const NO_CHECKLIST = new Set(['tht', 'mata', 'neurologi', 'tanda-vital', 'teknik-injeksi']);
 
 test('OSCE Fase I: skala checklist resmi 0–3 dengan global rating, tidak lagi sementara', () => {
   assert.equal(fase1.format.min, 0); assert.equal(fase1.format.max, 3);
@@ -32,7 +33,9 @@ test('setiap skill OSCE Fase I punya rubrik dari checklist resmi angkatan 2024',
     assert.ok(rs.length, `${s.id}/${skill} punya rubrik OSCE Fase I`);
     rubrics += rs.length; items += rs.reduce((n, r) => n + r.items.length, 0);
   }
-  assert.deepEqual({rubrics, items, sources: sources.length}, {rubrics: 31, items: 497, sources: 31});
+  // 31 checklist disalin; saraf kranial (10 item) sudah tidak diujikan
+  assert.deepEqual({rubrics, items, sources: sources.length}, {rubrics: 30, items: 487, sources: 31});
+  assert.ok(!fase1.stations.some(s => s.skills.some(x => ['saraf-kranial', 'mmse'].includes(x.skill))), 'saraf kranial dan MMSE tidak tampil di OSCE');
   for (const {skill} of sources) assert.ok(skillById.has(skill), `${skill}.json sesuai id skill`);
 });
 
@@ -83,4 +86,15 @@ test('KKD 1 memakai checklist Fase I untuk skill yang sama (tanpa menulis ulang)
     if (rs.length) borrowed.push(skill);
   }
   assert.deepEqual([...new Set(borrowed)].sort(), ['abdomen', 'antropometri', 'bls', 'ekg', 'jantung', 'lokomotor-pembalutan', 'paru']);
+});
+
+test('setiap checklist Fase I punya skenario peer, termasuk semua skenario dari simulasinya', async () => {
+  const skills = fase1.stations.flatMap(s => s.skills.map(x => x.skill)).filter(x => !NO_CHECKLIST.has(x));
+  assert.deepEqual(Object.keys(peerScenarios).sort(), [...skills].sort());
+  for (const skill of skills) {
+    const cases = peerScenarios[skill], ids = cases.map(c => c.id);
+    assert.equal(new Set(ids).size, ids.length, `${skill}: id skenario unik`);
+    for (const c of cases) assert.ok(c.title && c.prompt && c.findings?.length, `${skill}/${c.id}: lengkap`);
+    for (const sim of (await load(skill)).simulasi || []) assert.ok(ids.includes(sim.id), `${skill}: skenario simulasi ${sim.id} dipakai di peer`);
+  }
 });

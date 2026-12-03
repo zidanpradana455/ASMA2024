@@ -39,15 +39,16 @@ export const curricula: Curriculum[] = [
     note: 'Materi angkatan 2021–2025 sama, jadi semuanya dikumpulkan dalam satu kurikulum.',
     osces: [
       {
-        id: 'osce-fase-1', title: 'OSCE Fase I', semester: 'Akhir semester 3', archivePhase: 'fase-1',
+        id: 'osce-fase-1', title: 'OSCE Fase I', semester: 'Akhir semester 3', archivePhase: 'fase-1', checklistYear: '2024',
         minutesPerStation: 10, warnAtSecondsLeft: 180, format: checklistFormat,
         summary: '14 stase keterampilan klinis dari tiga semester pertama.',
         stations: [
-          st(1, 'Antropometri & pemeriksaan umum', 'anthropometry', ['antropometri', 'tanda-vital', 'tiroid', 'anemia-limfe'], {sourceStation: 1}),
+          st(1, 'Antropometri & pemeriksaan umum', 'anthropometry', ['antropometri', 'tiroid', 'anemia-limfe', {skill: 'tanda-vital', scope: 'Materi pendukung: tanda vital tidak punya checklist sendiri di stase ini.'}], {sourceStation: 1}),
           st(2, 'Paru, jantung & abdomen', 'thorax', ['paru', 'jantung', 'abdomen'], {sourceStation: 2}),
           st(3, 'Telinga, hidung & tenggorok', 'ent', ['telinga', 'hidung', 'tenggorok', 'tht'], {sourceStation: 3}),
           st(4, 'Pemeriksaan mata', 'eyes', ['visus-amsler', 'visus-buta-warna', 'visus-gerak-bola-mata', 'visus-lapang-pandang', 'mata'], {sourceStation: 4}),
-          st(5, 'Pemeriksaan neurologi', 'neurology', ['saraf-kranial', 'tanda-meningeal', 'gcs-batang-otak', 'mmse', 'motorik-refleks', 'neurologi'], {sourceStation: 5}),
+          // Saraf kranial dan MMSE sudah dihapus dari OSCE; checklist lama saraf kranial tetap disimpan di content-src/osce-fase-1.
+          st(5, 'Pemeriksaan neurologi', 'neurology', ['tanda-meningeal', 'gcs-batang-otak', 'motorik-refleks', 'neurologi'], {sourceStation: 5}),
           st(6, 'Pemeriksaan dermatologi', 'dermatology', ['dermatologi'], {sourceStation: 6}),
           st(7, 'Pemeriksaan anak', 'pediatrics', ['fisik-anak', 'antropometri-pediatri'], {sourceStation: 7}),
           st(8, 'Laktasi & vaksinasi', 'immunization', ['konseling-laktasi', 'vaksinasi-dewasa', 'vaksinasi-anak', 'teknik-injeksi'], {sourceStation: 8}),

@@ -10,11 +10,6 @@ export function EmptyModule({title, children}: {title: string; children?: ReactN
   </div>;
 }
 
-export function DraftBanner({status}: {status: 'draft' | 'reviewed'}) {
-  if (status === 'reviewed') return null;
-  return <p className="draft-banner"><span>Draft</span>Konten ini belum direview asisten. Selalu cocokkan dengan checklist resmi.</p>;
-}
-
 export function ResourceRows({resources, compact}: {resources: SkillResource[]; compact?: boolean}) {
   if (!resources.length) return <p className="note">Belum ada tautan bahan belajar untuk topik ini.</p>;
   return <ul className={`res-rows ${compact ? 'compact' : ''}`}>

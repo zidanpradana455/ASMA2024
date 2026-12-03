@@ -19,12 +19,14 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
   const [scores, setScores] = useState<Record<string, number | undefined>>({});
   const [global, setGlobal] = useState<string | undefined>();
   const [notes, setNotes] = useState('');
-  const [saved, setSaved] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Record<string, string>>({});
+  // id catatan yang tersimpan + isinya saat disimpan; bila isinya berubah, tombol Simpan aktif lagi
+  const [saved, setSaved] = useState<{id: string; content: string} | null>(null);
   const [copied, setCopied] = useState(false);
   const timer = useStationTimer(osce.minutesPerStation * 60, osce.warnAtSecondsLeft);
   const history = useProgress().peer.filter(p => p.stationPath === stationPath);
 
-  useEffect(() => { setScores({}); setGlobal(undefined); setCaseId(rubric.cases?.[0]?.id || ''); setSaved(null); }, [rubric]);
+  useEffect(() => { setScores({}); setFeedback({}); setGlobal(undefined); setCaseId(rubric.cases?.[0]?.id || ''); setSaved(null); }, [rubric]);
   const score = useMemo(() => rubricScore(rubric, f, scores), [rubric, f, scores]);
   const kase = rubric.cases?.find(c => c.id === caseId);
   const globalLabel = f.globalRating?.options.find(o => o.value === global)?.label;
@@ -36,21 +38,25 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
     station: stationTitle, rubric: rubric.title, caseTitle: kase?.title, examiner, candidate,
     date: new Date().toLocaleString('id-ID', {dateStyle: 'medium', timeStyle: 'short'}),
     score, global: globalLabel, elapsed: mmss(timer.elapsed), notes, max: f.max,
-    items: rubric.items.map(it => ({name: it.name, score: scores[it.id]})),
+    items: rubric.items.map(it => ({name: it.name, score: scores[it.id], feedback: feedback[it.id]})),
   });
+  const content = JSON.stringify([scores, feedback, global, notes, caseId, examiner, candidate]);
+  const isSaved = saved?.content === content;
   const copy = async () => {
     try { await navigator.clipboard.writeText(summary()); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   };
   const save = () => {
-    const rec = addPeerRecord({stationPath, stationTitle, rubric: rubric.title, caseTitle: kase?.title, examiner, candidate, got: score.got, max: score.max, pct: score.pct, global: globalLabel, criticalFails: score.criticalFails, elapsed: mmss(timer.elapsed), notes});
-    setSaved(rec.id);
+    if (saved) removePeerRecord(saved.id);
+    const rec = addPeerRecord({stationPath, stationTitle, rubric: rubric.title, caseTitle: kase?.title, examiner, candidate, got: score.got, max: score.max, pct: score.pct, global: globalLabel, criticalFails: score.criticalFails, elapsed: mmss(timer.elapsed), notes,
+      feedback: rubric.items.filter(it => feedback[it.id]?.trim()).map(it => ({name: it.name, text: feedback[it.id].trim()}))});
+    setSaved({id: rec.id, content});
   };
-  const reset = () => { setScores({}); setGlobal(undefined); setNotes(''); setSaved(null); timer.reset(); };
+  const reset = () => { setScores({}); setFeedback({}); setGlobal(undefined); setNotes(''); setSaved(null); timer.reset(); };
 
   return <div className="peer">
     {!rubric.official ? <p className="draft-banner warn"><span>Bukan checklist resmi</span>{rubric.source}.</p>
       : borrowed ? <p className="draft-banner warn"><span>Checklist pinjaman</span>Checklist resmi {osce.title} belum terbit; sementara memakai checklist {borrowed}. {rubric.source}.</p>
-      : <p className="draft-banner ok"><span>Rubrik resmi</span>{rubric.source}.</p>}
+      : <p className="draft-banner ok"><span>{osce.checklistYear ? `Checklist ${osce.checklistYear}` : 'Rubrik resmi'}</span>{rubric.source}.</p>}
     {f.pending && <p className="draft-banner"><span>Skala sementara</span>{f.description}</p>}
     {labels && rubric.items.some(i => !i.descriptors) &&<dl className="peer-legend" aria-label="Keterangan skor">{Object.entries(labels).map(([k, t]) => <div key={k} style={{display: 'contents'}}><dt>{k}</dt><dd>{t}</dd></div>)}</dl>}
 
@@ -58,7 +64,7 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
       {options.length > 1 && <label className="field"><span className="mono-label">Rubrik</span>
         <select value={ri} onChange={e => setRi(Number(e.target.value))}>{options.map((o, i) => <option key={o.rubric.id} value={i}>{o.rubric.title}</option>)}</select>
       </label>}
-      {rubric.cases && rubric.cases.length > 0 && <label className="field"><span className="mono-label">Kasus</span>
+      {rubric.cases && rubric.cases.length > 0 && <label className="field"><span className="mono-label">Skenario</span>
         <select value={caseId} onChange={e => setCaseId(e.target.value)}>{rubric.cases.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</select>
       </label>}
       <label className="field"><span className="mono-label">Penguji</span><input value={examiner} onChange={e => setExaminer(e.target.value)} placeholder="Nama penguji" autoComplete="off"/></label>
@@ -68,11 +74,13 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
     <div className="peer-sticky"><StationTimer timer={timer} warnAt={osce.warnAtSecondsLeft}/></div>
 
     {(rubric.scenario || rubric.tasks?.length || kase || rubric.notes?.length) && <section className="peer-brief">
+      {(rubric.scenario || kase) && <h3 className="mono-label">Skenario</h3>}
       {rubric.scenario && <p>{rubric.scenario}</p>}
-      {kase && <p className="peer-case"><b>{kase.title}.</b> {kase.prompt}</p>}
+      {kase && <div className="peer-case"><b>{kase.title}</b><p>{kase.prompt}</p></div>}
       {rubric.notes?.map(n => <p key={n} className="note">{n}</p>)}
       {rubric.tasks && rubric.tasks.length > 0 && <ol className="peer-tasks">{rubric.tasks.map(t => <li key={t}>{t}</li>)}</ol>}
       {kase?.diagnosis && <details className="peer-guide"><summary>Untuk penguji: diagnosis target <ChevronDown size={14}/></summary><p className="peer-dx">{kase.diagnosis}</p></details>}
+      {kase?.findings && <details className="peer-guide"><summary>Untuk penguji: hasil pemeriksaan <ChevronDown size={14}/></summary><ul className="peer-findings">{kase.findings.map(x => <li key={x}>{x}</li>)}</ul></details>}
       {kase?.patient && <details className="peer-guide"><summary>Panduan pasien simulasi <ChevronDown size={14}/></summary>
         <dl>{Object.entries(kase.patient).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? <ul>{v.map(x => <li key={x}>{x}</li>)}</ul> : v}</dd></div>)}</dl>
       </details>}
@@ -102,6 +110,8 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
           </details>}
           {it.guide && <details className="pi-more"><summary>Glosarium <ChevronDown size={13}/></summary><p className="pi-guide">{it.guide}</p></details>}
           {kase?.itemNotes?.[it.id] && <details className="pi-more"><summary>Catatan kompetensi <ChevronDown size={13}/></summary><CompetencyNote text={kase.itemNotes[it.id]}/></details>}
+          <textarea className="pi-feedback" rows={1} value={feedback[it.id] || ''} onChange={e => setFeedback(x => ({...x, [it.id]: e.target.value}))} placeholder="Feedback untuk poin ini" aria-label={`Feedback poin ${n + 1}: ${it.name}`}/>
+          {feedback[it.id]?.trim() && <p className="pi-feedback-print">Feedback: {feedback[it.id].trim()}</p>}
         </li>;
       })}
     </ol>
@@ -126,7 +136,7 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
       </div>
       {score.criticalFails.length > 0 && <p className="ps-critical"><AlertTriangle size={15}/>Critical item belum terpenuhi: {score.criticalFails.join(', ')}</p>}
       <div className="ps-actions">
-        <button className="btn btn-primary" onClick={save} disabled={!score.answered || !!saved}>{saved ? <><Check size={15}/>Tersimpan</> : <><Save size={15}/>Simpan</>}</button>
+        <button className="btn btn-primary" onClick={save} disabled={!score.answered || isSaved}>{isSaved ? <><Check size={15}/>Tersimpan</> : <><Save size={15}/>Simpan</>}</button>
         <button className="btn btn-ghost" onClick={copy} disabled={!score.answered}>{copied ? <><Check size={15}/>Tersalin</> : <><Copy size={15}/>Salin ringkasan</>}</button>
         <button className="btn btn-ghost" onClick={() => window.print()}><Printer size={15}/>Cetak</button>
         <button className="text-btn" onClick={reset}><RotateCcw size={14}/>Mulai ulang</button>
@@ -142,6 +152,10 @@ export function PeerRubric({osce, stationTitle, stationPath, options, borrowedFr
         <span className="ph-rub">{h.rubric}</span>
         <b>{h.pct}%</b>{h.global && <span className="ph-g">{h.global}</span>}
         <button className="icon-button" onClick={() => removePeerRecord(h.id)} aria-label="Hapus catatan ini"><Trash2 size={15}/></button>
+        {(!!h.feedback?.length || h.notes.trim()) && <details className="ph-feedback"><summary>Lihat feedback <ChevronDown size={13}/></summary>
+          {!!h.feedback?.length && <ul>{h.feedback.map((x, i) => <li key={i}><b>{x.name}</b><p>{x.text}</p></li>)}</ul>}
+          {h.notes.trim() && <p>Catatan: {h.notes}</p>}
+        </details>}
       </li>)}</ul>
     </section>}
   </div>;

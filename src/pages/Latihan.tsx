@@ -13,7 +13,7 @@ import type {SkillContent} from '../data/osce/types';
 import {skillCompletion, useProgress} from '../lib/progress';
 import {matchesResource, resourceTypes} from '../lib/materials';
 import {stationIcons} from '../components/StationDirectory';
-import {DraftBanner, EmptyModule, ResourceRows} from '../components/osce/Common';
+import {EmptyModule, ResourceRows} from '../components/osce/Common';
 import {PretestRunner} from '../components/osce/PretestRunner';
 import {MateriView} from '../components/osce/MateriView';
 import {SimulasiRunner} from '../components/osce/SimulasiRunner';
@@ -75,6 +75,7 @@ function OscePage({c, o}: {c: Curriculum; o: Osce}) {
         <div><dt>Stase</dt><dd>{numberedCount(o)}{o.stations.length > numberedCount(o) ? ` + ${o.stations.length - numberedCount(o)} istirahat` : ''}</dd></div>
         <div><dt>Waktu</dt><dd>{o.minutesPerStation} menit{o.readingSeconds ? ` + ${o.readingSeconds} dtk baca` : ''}</dd></div>
         <div><dt>Penilaian</dt><dd>{o.format.id === 'kts' ? '0–3 K/T/S + global 1–5' : o.format.id === 'mini-osce' ? '0–3 + global kategori' : 'Skala checklist'}</dd></div>
+        {o.checklistYear && <div><dt>Checklist</dt><dd>Tahun {o.checklistYear}</dd></div>}
       </dl>
       {c.osces.length > 1 && <div className="lt-switch" role="tablist" aria-label="OSCE">{c.osces.map(x => <Link key={x.id} role="tab" aria-selected={x.id === o.id} to={oscePath(c, x)}>{x.title}</Link>)}</div>}
     </header>
@@ -105,7 +106,13 @@ function useStationContents(skills: string[]) {
   const key = skills.join('|');
   useEffect(() => {
     let live = true;
-    Promise.all(skills.map(async skill => ({skill, content: await loadSkillContent(skill)}))).then(list => { if (live) setState({key, list}); });
+    if (!skills.length) return;
+    // checklist Fase I tidak memuat kasus, jadi skenario latihannya ditambahkan di sini
+    Promise.all(skills.map(async skill => {
+      const [content, {peerScenarios}] = await Promise.all([loadSkillContent(skill), import('../data/osce/peer-scenarios')]);
+      const cases = peerScenarios[skill];
+      return {skill, content: content && cases ? {...content, rubrics: content.rubrics?.map(r => r.cases?.length ? r : {...r, cases})} : content};
+    })).then(list => { if (live) setState({key, list}); });
     return () => { live = false; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   return state.key === key ? state.list : null;
@@ -157,7 +164,6 @@ function StationPage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode?
       {!mode && <StationOverview c={c} o={o} s={s} av={av} progress={progress.skills} qs={qs}/>}
 
       {(mode === 'pretest' || mode === 'materi' || mode === 'simulasi') && (loading ? <p className="note">Memuat…</p> : <>
-        {content?.[mode] && <DraftBanner status={content.status}/>}
         {mode === 'pretest' && (content?.pretest?.length ? <PretestRunner skill={contentKey!} questions={content.pretest}/> : <EmptyModule title="Coming soon">Pretest untuk topik ini sedang disusun.</EmptyModule>)}
         {mode === 'materi' && (content?.materi ? <MateriView skill={contentKey!} materi={content.materi} checklist={latestChecklist(current.skill)} references={content.references}/> : <EmptyModule title="Coming soon">
           Materi untuk topik ini sedang disusun.{skillResources(current.skill).some(r => r.url) && <> Sambil menunggu, buka bahan aslinya:

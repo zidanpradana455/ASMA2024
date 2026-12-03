@@ -60,6 +60,8 @@ export type Osce = {
   summary: string;
   /** Kode stase sumber di arsip materi per angkatan, bila ada. */
   archivePhase?: string;
+  /** Tahun checklist yang dipakai, ditampilkan di halaman OSCE dan peer. */
+  checklistYear?: string;
 };
 
 export type Curriculum = {
@@ -118,6 +120,8 @@ export type RubricCase = {
   prompt: string;
   /** Diagnosis target; hanya ditampilkan untuk penguji. */
   diagnosis?: string;
+  /** Hasil pemeriksaan yang dibacakan penguji; hanya ditampilkan untuk penguji. */
+  findings?: string[];
   /** Panduan pasien simulasi, per bagian. */
   patient?: Record<string, string | string[]>;
   /** Catatan kompetensi untuk penguji, per id item rubrik. */

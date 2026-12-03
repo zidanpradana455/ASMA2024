@@ -64,11 +64,13 @@ test('bel timer: mulai, sisa 3 menit, habis', () => {
 test('ringkasan peer memuat skor, global rating, dan critical item', () => {
   const r = demo.rubrics![0];
   const score = rubricScore(r, kts, {hh: 0, intro: 3, consent: 2});
-  const text = peerSummaryText({station: 'Stase 01', rubric: r.title, examiner: 'A', candidate: 'B', date: '1 Des 2026', score, global: '4', elapsed: '08:12', notes: 'Bagus', items: r.items.map(i => ({name: i.name, score: ({hh: 0, intro: 3, consent: 2} as Record<string, number>)[i.id]})), max: 3});
+  const text = peerSummaryText({station: 'Stase 01', rubric: r.title, examiner: 'A', candidate: 'B', date: '1 Des 2026', score, global: '4', elapsed: '08:12', notes: 'Bagus', items: r.items.map(i => ({name: i.name, score: ({hh: 0, intro: 3, consent: 2} as Record<string, number>)[i.id], feedback: i.id === 'hh' ? 'Cuci tangan dulu' : ' '})), max: 3});
   assert.match(text, /Skor: 7\/12 \(58%\)/);
   assert.match(text, /Global rating: 4/);
   assert.match(text, /Critical item belum terpenuhi: Cuci tangan/);
   assert.match(text, /Catatan: Bagus/);
+  assert.match(text, /0\/3\n {3}Feedback: Cuci tangan dulu/);
+  assert.equal(text.match(/Feedback:/g)!.length, 1, 'feedback kosong tidak ditulis');
 });
 
 test('progres: data rusak atau versi lain diabaikan', () => {

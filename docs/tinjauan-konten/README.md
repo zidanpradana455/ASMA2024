@@ -1,8 +1,8 @@
 # Tinjauan konten latihan
 
 Konten pretest, materi, dan simulasi di `content-src/konten/` untuk sepuluh skill OSCE Fase I (sebagian dipakai juga
-oleh OSCE KKD 1). Skill lain tampil sebagai "Coming soon" di situs. Semua masih berstatus **draft**: ditulis AI, lalu ditinjau AI terpisah terhadap checklist
-resmi dan sumber yang bisa dibaca. Belum ditinjau dosen/asisten.
+oleh OSCE KKD 1). Skill lain tampil sebagai "Coming soon" di situs. Ditulis AI, lalu dicek AI terpisah terhadap checklist
+resmi dan sumber yang bisa dibaca. Konten ini murni untuk latihan, jadi tidak perlu ditinjau dosen/asisten.
 
 | Skill | Perubahan oleh peninjau | Catatan |
 |---|---|---|
@@ -25,7 +25,10 @@ resmi dan sumber yang bisa dibaca. Belum ditinjau dosen/asisten.
   panduan tidak terbaca utuh, jadi temuan klinis dicek terhadap pengetahuan buku ajar standar.
 - Bila slide 2024 bisa dibagikan (atau diunduh ke folder Drive pribadi), konten sebaiknya dicocokkan ulang.
 
-## Perlu diputuskan dosen/asisten
+## Poin yang berbeda antar sumber
+
+Konten memakai pilihan yang tertulis di bawah atau di catatan tiap skill. Bagian "perlu keputusan dosen/asisten" di
+catatan itu hanya informasi, tidak menahan konten untuk tampil.
 
 Lintas skill:
 - **Nilai normal tanda vital.** Konten memakai acuan umum (nadi 60–100, napas 12–20 x/menit) dan menyebut bahwa

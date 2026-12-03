@@ -23,7 +23,7 @@ lalu dipakai di semua kurikulum yang memakai skill itu (mis. Paru dipakai OSCE F
 }
 ```
 
-`status` tetap `"draft"` sampai ditinjau dosen/asisten; situs menampilkan label draf. `sources` = bahan yang
+`status` diisi `"draft"` (tidak ditampilkan di situs; konten tidak perlu ditinjau dosen). `sources` = bahan yang
 benar-benar dibaca saat menulis (tidak boleh mencantumkan rujukan yang tidak dibaca).
 
 ## Aturan isi

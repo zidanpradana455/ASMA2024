@@ -13,6 +13,8 @@ export type SkillProgress = {
 export type PeerRecord = {
   id: string; at: string; stationPath: string; stationTitle: string; rubric: string; caseTitle?: string;
   examiner: string; candidate: string; got: number; max: number; pct: number; global?: string; criticalFails: string[]; elapsed: string; notes: string;
+  /** Feedback penguji per item (hanya yang diisi). */
+  feedback?: {name: string; text: string}[];
 };
 export type Progress = {v: 1; skills: Record<string, SkillProgress>; peer: PeerRecord[]};
 

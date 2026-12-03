@@ -85,3 +85,14 @@ export function skillCompletion(p: SkillProgress | undefined, available: {pretes
   const total = [available.pretest, available.materi, available.simulasi].filter(Boolean).length;
   return total ? Math.round((parts.filter(Boolean).length / total) * 100) : 0;
 }
+
+/* Latihan yang terakhir dibuka, untuk tombol "Lanjutkan" di dashboard. */
+const LAST = 'jsosce_terakhir';
+export type LastVisit = {path: string; label: string};
+export function saveLastVisit(v: LastVisit) { try { localStorage.setItem(LAST, JSON.stringify(v)); } catch { /* penyimpanan tidak tersedia */ } }
+export function readLastVisit(): LastVisit | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(LAST) || 'null');
+    return typeof v?.path === 'string' && v.path.startsWith('/kurikulum/') && typeof v.label === 'string' ? v : null;
+  } catch { return null; }
+}

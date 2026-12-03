@@ -24,11 +24,11 @@ npm run preview
 ## Rute
 
 ```text
-/                                            beranda + scene sirkuit
-/kurikulum/2021 | /kurikulum/2026            daftar OSCE per kurikulum
+/                                            beranda + taman rumah kaca (three.js)
+/kurikulum/2021 | /kurikulum/2026            dialihkan ke dashboard OSCE pertamanya
 /kurikulum/:tahun/sumber                     checklist, PPT, video digabung per topik (2021–2024, tanpa duplikat)
-/kurikulum/:tahun/:osce                      grid stase + modul tersedia + progres
-/kurikulum/:tahun/:osce/:stase               ringkasan stase
+/kurikulum/:tahun/:osce                      dashboard: daftar stase + topik
+/kurikulum/:tahun/:osce/:stase               dashboard dengan stase itu terbuka
 /kurikulum/:tahun/:osce/:stase/:modul        pretest | materi | simulasi | peer | sumber
 /materi, /materi/:angkatan/:fase             arsip tautan asli per angkatan
 ```
@@ -38,18 +38,19 @@ Di mode dev, tambahkan `?demo=1` pada halaman modul untuk mencoba komponen denga
 ## Struktur
 
 ```text
-public/brand/              logo JSC (mask berwarna) dan favicon
-src/styles.css             sistem desain v2: token biru tua–kuningan, tema gelap/terang
-src/scene/circuit.ts       scene three.js sirkuit OSCE (dimuat lazy di beranda)
+public/brand/              favicon
+src/assets/                logo dan foto bunga
+src/styles.css             sistem desain: putih, kaca, dan natural
+src/scene/taman.ts         scene three.js rumah kaca (dimuat lazy di beranda)
+src/components/Bunga.tsx   foto bunga yang muncul saat hover
 src/data/osce/             model data: types, skills (registri skill + alias topik arsip), curricula
-src/data/curricula.ts      ringkasan untuk beranda, diturunkan dari model
 src/content/skills/        konten per skill (pretest, materi, simulasi, rubrik) — satu file per skill
 src/content/manifest.ts    modul yang tersedia per skill (dicek tes)
 src/lib/osce.ts            pencarian, URL, penggabungan sumber per skill
 src/lib/scoring.ts         skor pretest, simulasi, rubrik, bel timer, ringkasan peer
 src/lib/progress.ts        progres di localStorage (per skill) + riwayat peer (per stase)
 src/components/osce/       PretestRunner, MateriView, SimulasiRunner, PeerRubric, StationTimer
-src/pages/Latihan.tsx      halaman kurikulum, OSCE, stase, sumber
+src/pages/Latihan.tsx      dashboard, halaman latihan, sumber
 src/pages/Home.tsx         beranda
 src/pages/Materials.tsx    arsip per angkatan
 docs/                      bahan konten (mis. daftar alat per stase)
@@ -72,4 +73,4 @@ Skill yang sama dipakai di semua kurikulum yang merujuknya, jadi konten cukup di
 
 ## Tema
 
-Mode gelap default; pilihan pengguna disimpan di `localStorage` (`jsosce_theme`). Warna diatur lewat token di `src/styles.css`, lihat `DESIGN.md`.
+Hanya tema terang. Warna diatur lewat token di `src/styles.css`, lihat `DESIGN.md`.

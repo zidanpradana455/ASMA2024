@@ -2,9 +2,15 @@
    Tiap stase adalah rumah kaca kecil berisi tanaman (foto asli).
    Disentuh kursor: atap terbuka dan bunganya melompat keluar. */
 import * as THREE from 'three';
+import anggrek from '../assets/bunga/taman-anggrek.webp';
+import eukaliptus from '../assets/bunga/taman-eukaliptus.webp';
+import hortensia from '../assets/bunga/taman-hortensia.webp';
 import kosmos from '../assets/bunga/taman-kosmos.webp';
 import kosmos2 from '../assets/bunga/taman-kosmos2.webp';
 import lavender from '../assets/bunga/taman-lavender.webp';
+import matahari from '../assets/bunga/taman-matahari.webp';
+import monstera from '../assets/bunga/taman-monstera.webp';
+import pakis from '../assets/bunga/taman-pakis.webp';
 import palem from '../assets/bunga/taman-palem.webp';
 import poppy from '../assets/bunga/taman-poppy.webp';
 import tulip from '../assets/bunga/taman-tulip.webp';
@@ -13,6 +19,20 @@ export type TamanHover = {index: number; x: number; y: number} | null;
 type Options = {plants: ImageBitmap[]; reducedMotion: boolean; onHover?: (h: TamanHover) => void; onPick?: (index: number) => void};
 
 const MAX = 14, W = 0.98, D = 0.98, H = 0.62, RIDGE = 0.96, SLAB = 0.07;
+// Tinggi tiap jenis tanaman di dalam rumah kaca
+const jenis = {
+  tulip: [tulip, 1.62], kosmos: [kosmos, 1.22], poppy: [poppy, 1.62], lavender: [lavender, 1.22], kosmos2: [kosmos2, 1.62], palem: [palem, 1.62],
+  hortensia: [hortensia, 1.42], eukaliptus: [eukaliptus, 1.62], anggrek: [anggrek, 1.3], matahari: [matahari, 1.4], monstera: [monstera, 1.12], pakis: [pakis, 1.25],
+} as const;
+type Jenis = keyof typeof jenis;
+const namaJenis = Object.keys(jenis) as Jenis[];
+/** Isi tiap rumah kaca: [utama, pendamping, semak]. Yang bersebelahan dibuat berbeda. */
+const isiRumah: [Jenis, Jenis, Jenis][] = [
+  ['tulip', 'poppy', 'pakis'], ['matahari', 'lavender', 'monstera'], ['anggrek', 'eukaliptus', 'pakis'], ['kosmos', 'hortensia', 'lavender'],
+  ['palem', 'anggrek', 'monstera'], ['poppy', 'kosmos2', 'pakis'], ['hortensia', 'eukaliptus', 'lavender'], ['matahari', 'kosmos', 'pakis'],
+  ['eukaliptus', 'tulip', 'monstera'], ['kosmos2', 'lavender', 'pakis'], ['anggrek', 'palem', 'kosmos'], ['tulip', 'hortensia', 'monstera'],
+  ['poppy', 'matahari', 'lavender'], ['hortensia', 'palem', 'kosmos'],
+];
 const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -79,8 +99,8 @@ type House = {
 };
 
 /** Memuat foto tanaman untuk adegan. */
-export const loadPlants = () => Promise.all([tulip, kosmos, poppy, lavender, kosmos2, palem].map(async url =>
-  createImageBitmap(await (await fetch(url)).blob(), {imageOrientation: 'flipY', premultiplyAlpha: 'premultiply'})));
+export const loadPlants = () => Promise.all(namaJenis.map(async n =>
+  createImageBitmap(await (await fetch(jenis[n][0])).blob(), {imageOrientation: 'flipY', premultiplyAlpha: 'premultiply'})));
 
 export class TamanScene {
   private renderer: THREE.WebGLRenderer;
@@ -144,12 +164,12 @@ export class TamanScene {
       });
       g.add(shade, slab, moss, back, bars, front, hit);
       this.scene.add(g);
-      const plants = [0, 1].map(k => {
-        const tex = this.textures[(i + k * 2) % this.textures.length], img = tex.image as {width: number; height: number}, m = new THREE.Mesh(plane, plantMat());
+      const sisi = i % 2 ? 1 : -1;
+      const plants = isiRumah[i].map((n, k) => {
+        const tex = this.textures[namaJenis.indexOf(n)], img = tex.image as {width: number; height: number}, m = new THREE.Mesh(plane, plantMat());
         m.material.uniforms.map.value = tex; m.material.uniforms.uAspect.value = img.width / img.height;
         this.scene.add(m);
-        const wide = img.width / img.height > 0.85;
-        return {m, s: (wide ? 1.22 : 1.62) * (k ? 0.74 : 1), x: k ? (i % 2 ? 0.26 : -0.26) : (i % 2 ? -0.08 : 0.08), delay: k * 0.09, b: 0, v: 0};
+        return {m, s: jenis[n][1] * [1, 0.74, 0.56][k], x: sisi * [-0.06, 0.27, -0.3][k], delay: k * 0.09, b: 0, v: 0};
       });
       this.houses.push({g, back, front, bars, slab, moss, shade, roofs, hit, plants, ang: 0, angT: 0, show: 0, showT: 0, open: 0, openV: 0, glow: 0, until: 0, from: 0, mats: [mb, mf, bar, sl, rg, shadeM, moss.material as THREE.ShaderMaterial]});
     }
@@ -245,7 +265,7 @@ export class TamanScene {
         p.m.visible = vis; p.m.scale.set(g * as, g, 1); p.m.rotation.y = az;
         p.m.position.set(h.g.position.x + Math.cos(az) * p.x * s, 0.06 * s, h.g.position.z - Math.sin(az) * p.x * s);
         const u = p.m.material.uniforms; u.uShow.value = h.show; u.uWall.value = H * s; u.uSoft.value = clamp(1 - p.b, 0, 1); u.uSway.value = still ? 0 : Math.sin(this.t * 1.3 + i * 1.7 + k) * 0.035;
-        p.m.renderOrder = order + 4 - k;
+        p.m.renderOrder = order + [4, 3, 4.5][k];
       });
     });
     if (hit >= 0 && this.o.onHover) {

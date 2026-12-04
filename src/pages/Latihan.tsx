@@ -36,8 +36,14 @@ function resultText(m: StepMode, p?: SkillProgress) {
 }
 
 /* ── Dashboard: /kurikulum/:tahun/:osce dan /kurikulum/:tahun/:osce/:stase ── */
-const bungaBaris: [NamaBunga, number, number, number][] = [['kuntumKosmos2', -40, -8, 62], ['kuntumPoppy', -42, 0, 66], ['lavender', -42, -10, 68], ['kuntumKosmos', -40, 0, 66], ['palem', -34, -12, 52]];
-const bungaTombol: [NamaBunga, number, number][] = [['tulip', 78, -30], ['kosmos', 158, -48], ['lavender', 124, -6], ['poppy', 92, -40]];
+const bungaBaris: [NamaBunga, number, number, number][] = [['kuntumKosmos2', -40, -8, 62], ['kuntumPoppy', -42, 0, 66], ['lavender', -42, -10, 68], ['kuntumKosmos', -40, 0, 66], ['palem', -34, -12, 52],
+  ['kuntumHortensia', -40, -4, 62], ['monstera', -42, -4, 64], ['kuntumAster', -40, -2, 62], ['anggrek', -36, -14, 54], ['eukaliptus', -32, -18, 50], ['matahari', -38, -14, 58]];
+// Satu set bunga untuk tiap topik, bergantian: [nama, lebar, bawah]
+const bungaTombol: [NamaBunga, number, number][][] = [
+  [['tulip', 78, -30], ['kosmos', 158, -48], ['lavender', 124, -6], ['poppy', 92, -40]],
+  [['eukaliptus', 70, -20], ['hortensia', 92, -24], ['monstera', 124, -14], ['matahari', 112, -20]],
+  [['anggrek', 78, -10], ['pakis', 108, -16], ['matahari', 112, -20], ['monstera', 124, -14]],
+];
 
 function Dashboard({c, o, s}: {c: Curriculum; o: Osce; s?: Station}) {
   const progress = useProgress().skills;
@@ -65,13 +71,13 @@ function Dashboard({c, o, s}: {c: Curriculum; o: Osce; s?: Station}) {
         <Link className="kembali" to={oscePath(c, o)}><ArrowLeft size={20} aria-hidden="true"/>Semua stase</Link>
         <p className="soft">Stase {Number(cur.no)}, {o.minutesPerStation} menit{o.checklistYear ? `, checklist tahun ${o.checklistYear}` : ''}</p>
         <h2 id="stase">{cur.title}</h2>
-        {topicsOf(cur).map(({skill, scope}) => <div className="topik" key={skill}>
+        {topicsOf(cur).map(({skill, scope}, t) => <div className="topik" key={skill}>
           <h3>{getSkill(skill).title}</h3>
           {scope && <p className="soft">{scope}</p>}
           {!manifest[skill] ? <p className="soft">Menyusul, menunggu checklist resmi.</p>
             : <ul>{stepModes.map(({m, text}, n) => {
               if (!available(skill, m)) return <li key={m} className="belum"><strong>{modeLabels[m]}</strong>Menyusul</li>;
-              const hasil = resultText(m, progress[skill]), [nama, width, bottom] = bungaTombol[n];
+              const hasil = resultText(m, progress[skill]), [nama, width, bottom] = bungaTombol[(stations.indexOf(cur) + t) % bungaTombol.length][n];
               return <li key={m} className="mekar">
                 <div className="tombol-bunga" aria-hidden="true"><Bunga nama={nama} style={{right: -4, bottom, width}}/></div>
                 <Link className={hasil ? 'sudah' : ''} to={`${stationPath(c, o, cur, m)}?skill=${skill}`}><strong>{modeLabels[m]}</strong>{hasil || text}</Link>

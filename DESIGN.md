@@ -12,12 +12,13 @@ Putih, kaca, dan natural. Yang utama: mudah dibaca dan alurnya jelas.
 
 ## Bunga
 
-- Foto tanaman asli, bukan gambar vektor, di `src/assets/bunga/`.
+- Foto tanaman asli, bukan gambar vektor, di `src/assets/bunga/`. Sumbernya foto gratis Unsplash yang latarnya dihapus. Berkas `taman-*` dipakai di taman, sisanya untuk efek hover.
 - Muncul seperti pop up saat kursor atau fokus keyboard ada di elemen `.mekar`, dengan variasi berbeda per elemen. Sebagian dibuat buram di depan supaya terasa bokeh.
 - Tidak dipakai sebagai latar halaman dan tidak muncul di layar sentuh.
 
 ## Taman di beranda (`src/scene/taman.ts`)
 
+- 12 jenis tanaman, tiga per rumah kaca. Susunannya diatur di `isiRumah`.
 - Lingkaran rumah kaca, satu per stase. Jumlah rumah mengikuti OSCE yang disorot.
 - Arahkan kursor untuk melihat nama stase, klik untuk membuka stasenya, seret untuk memutar.
 - Tanpa WebGL, gambar diam `taman.webp` tetap tampil. `prefers-reduced-motion` dihormati.

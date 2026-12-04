@@ -19,11 +19,12 @@ const langkah = [
 
 // Rangkaian bunga yang muncul dari balik tiap kartu: [belakang, depan]
 const rangkaian: [ReactNode, ReactNode][] = [
-  [<><Bunga nama="palem" jeda={90} style={{left: -14, bottom: -104, width: '62%'}}/><Bunga nama="poppy" style={{right: '4%', bottom: -178, width: '62%'}}/></>,
+  [<><Bunga nama="pakis" jeda={130} style={{left: '32%', bottom: -6, width: '50%'}}/><Bunga nama="palem" jeda={90} style={{left: -14, bottom: -104, width: '62%'}}/><Bunga nama="poppy" style={{right: '4%', bottom: -178, width: '62%'}}/></>,
     <Bunga nama="kuntumPoppy" jeda={160} depan style={{left: -40, top: -44, width: 104}}/>],
-  [<><Bunga nama="kosmos" style={{right: 0, bottom: -64, width: '100%'}}/><Bunga nama="kuntumKosmos" jeda={120} style={{left: '-2%', bottom: 150, width: '26%'}}/></>,
-    <Bunga nama="kuntumKosmos" jeda={160} depan style={{left: -40, top: -44, width: 104}}/>],
-  [<><Bunga nama="tulip" jeda={90} style={{left: '2%', bottom: -64, width: '54%'}}/><Bunga nama="lavender" style={{right: '-2%', bottom: 14, width: '78%'}}/></>, null],
+  [<><Bunga nama="hortensia" jeda={60} style={{left: '4%', bottom: -20, width: '52%'}}/><Bunga nama="kosmos" style={{right: 0, bottom: -64, width: '100%'}}/><Bunga nama="kuntumKosmos" jeda={120} style={{left: '-2%', bottom: 150, width: '26%'}}/></>,
+    <Bunga nama="kuntumAster" jeda={160} depan style={{left: -40, top: -44, width: 104}}/>],
+  [<><Bunga nama="matahari" jeda={60} style={{right: '-2%', bottom: 10, width: '68%'}}/><Bunga nama="tulip" jeda={90} style={{left: '2%', bottom: -64, width: '54%'}}/><Bunga nama="monstera" jeda={150} style={{left: '30%', bottom: 30, width: '42%'}}/></>,
+    <Bunga nama="kuntumHortensia" jeda={160} depan style={{left: -40, top: -44, width: 104}}/>],
 ];
 
 /** Lingkaran rumah kaca: satu rumah per stase, bisa diklik untuk membuka stasenya. */

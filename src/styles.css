@@ -62,6 +62,9 @@ h1,h2{line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 .site-header nav{display:flex;gap:4px}
 .site-header nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;font-size:17px;font-weight:600}
 .site-header nav a:hover,.site-header nav a[aria-current]{background:var(--tint);color:var(--green)}
+.site-header nav .ke-jstudyc{gap:5px;border:1.5px solid var(--green);color:var(--green)}
+.site-footer .btn{display:none}
+@media (max-width:560px){.site-header nav .ke-jstudyc{display:none}.site-footer .btn{display:inline-flex;order:-1;flex-basis:100%;margin-bottom:8px}}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:22px 26px;font-size:16px;color:var(--soft)}
 .not-found{padding-block:60px 90px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .not-found h1{font-size:clamp(34px,5vw,56px)}

@@ -1,11 +1,15 @@
 import {useEffect} from 'react';
 import {Link, Route, Routes, useLocation} from 'react-router-dom';
+import {ArrowUpRight} from 'lucide-react';
 import {Brand, siteName} from './components/Brand';
 import Home from './pages/Home';
 import {MaterialsHome, MaterialDetail} from './pages/Materials';
 import Latihan, {latihanTitle} from './pages/Latihan';
 import {materialRouteTitle} from './lib/materials';
 import {curricula, oscePath, resolvePath, sourcesPath} from './lib/osce';
+
+// Di HP menu atas tidak muat tiga tombol, jadi tombol JStudyC pindah ke bawah halaman.
+const jstudyc = 'https://jstudyc.vercel.app';
 
 function Header() {
   const {pathname} = useLocation();
@@ -18,6 +22,7 @@ function Header() {
       <nav aria-label="Menu utama">
         <Link to={oscePath(c, (r && 'o' in r && r.o) || c.osces[0])} aria-current={r && !sumber ? 'page' : undefined}>Latihan</Link>
         <Link to={sourcesPath(c)} aria-current={sumber ? 'page' : undefined}>Sumber</Link>
+        <a className="ke-jstudyc" href={jstudyc}>JStudyC<ArrowUpRight size={18} aria-hidden="true"/></a>
       </nav>
     </div>
   </header>;
@@ -26,6 +31,7 @@ function Header() {
 function Footer() {
   return <footer className="site-footer wrap">
     <span>JSosCe, bagian dari JStudyC</span>
+    <a className="btn btn-sm" href={jstudyc}>Buka JStudyC<ArrowUpRight size={18} aria-hidden="true"/></a>
     <span>Saat ujian, ikuti checklist resmi.</span>
   </footer>;
 }

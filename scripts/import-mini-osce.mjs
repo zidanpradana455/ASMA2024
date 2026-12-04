@@ -1,5 +1,6 @@
 // Memindahkan Mini OSCE Semester 4 dari JStudyC ke konten skill JSosCe.
 // Pakai: node scripts/import-mini-osce.mjs "<folder repo JStudyC>"
+// OSCE sudah dihapus dari JStudyC; pakai commit 449dee6 kalau perlu mengimpor ulang.
 // Item, bobot, dan deskriptor diambil dari rubrik resmi di content-src/mini-osce-2026/<id>.json
 // (salinan PDF FINAL Mini OSCE 2026). Dari JStudyC (data/osce-*.js, dibaca di sandbox vm) hanya diambil
 // skenario, tugas, kasus, panduan pasien, dan catatan kompetensi.

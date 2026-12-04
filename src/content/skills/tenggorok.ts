@@ -336,17 +336,6 @@ const content: SkillContent = {
           "patient": "“Iya Dok, sekarang sudah jauh lebih enak.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Membacakan resume anamnesis dan meminta konfirmasi, lalu menjelaskan bahwa akan diperiksa bibir, mulut, dan tenggorokan dengan lampu kepala serta spatula penekan lidah yang mungkin membuat ingin muntah sebentar, kemudian meminta izin.",
-              "feedback": "Tepat. Resume sistematis (item 4) dan penjelasan tujuan (item 5) disampaikan, termasuk rasa tidak nyaman yang mungkin timbul, lalu meminta izin.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s3",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Tanpa resume, langsung berkata “Buka mulutnya, ya” sambil mengambil spatula.",
               "feedback": "Kurang tepat. Resume anamnesis dan penjelasan tujuan pemeriksaan terlewat, padahal keduanya item yang dinilai.",
@@ -365,6 +354,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Membacakan resume anamnesis dan meminta konfirmasi, lalu menjelaskan bahwa akan diperiksa bibir, mulut, dan tenggorokan dengan lampu kepala serta spatula penekan lidah yang mungkin membuat ingin muntah sebentar, kemudian meminta izin.",
+              "feedback": "Tepat. Resume sistematis (item 4) dan penjelasan tujuan (item 5) disampaikan, termasuk rasa tidak nyaman yang mungkin timbul, lalu meminta izin.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -412,6 +412,17 @@ const content: SkillContent = {
           "narration": "Pasien siap diperiksa. Bibirnya merah muda dan lembap.",
           "choices": [
             {
+              "id": "b",
+              "text": "Meminta pasien membuka mulut lalu langsung menekan lidah untuk melihat tonsil.",
+              "feedback": "Kurang tepat. Bibir, mukosa bukal, gigi, gusi, lidah, dan palatum harus diperiksa lebih dulu sesuai urutan checklist.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s5"
+            },
+            {
               "id": "a",
               "text": "Memeriksa bibir dan sekitarnya lalu menyebutkan “bibir merah muda, lembap, simetris, tidak ada lesi”, meminta pasien membuka mulut, kemudian menyibakkan pipi kanan dan kiri bergantian dengan spatula sambil mendeskripsikan mukosa bukal.",
               "feedback": "Tepat. Urutan item 9–11 diikuti dan setiap bagian dideskripsikan; kanan dan kiri diperiksa.",
@@ -422,17 +433,6 @@ const content: SkillContent = {
               },
               "next": "s5",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meminta pasien membuka mulut lalu langsung menekan lidah untuk melihat tonsil.",
-              "feedback": "Kurang tepat. Bibir, mukosa bukal, gigi, gusi, lidah, dan palatum harus diperiksa lebih dulu sesuai urutan checklist.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s5"
             },
             {
               "id": "c",
@@ -453,6 +453,16 @@ const content: SkillContent = {
           "narration": "Gigi lengkap tanpa lubang yang tampak, gusi merah muda, lidah merah muda lembap, langit-langit utuh, uvula di tengah.",
           "choices": [
             {
+              "id": "b",
+              "text": "Mengatakan “Mulut normal” tanpa merinci bagian yang dilihat.",
+              "feedback": "Kurang tepat. Penguji perlu mendengar deskripsi gigi, gusi, lidah, palatum durum, dan palatum mole; kesimpulan umum tanpa rincian dianggap tidak lengkap.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s6"
+            },
+            {
               "id": "a",
               "text": "Mendeskripsikan: “Gigi geligi lengkap, tidak tampak karies; gusi merah muda, tidak bengkak; lidah merah muda, lembap; palatum durum utuh; palatum mole simetris dengan uvula di tengah.”",
               "feedback": "Tepat. Item 12–13 dideskripsikan satu per satu dengan istilah deskriptif.",
@@ -462,16 +472,6 @@ const content: SkillContent = {
               },
               "next": "s6",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengatakan “Mulut normal” tanpa merinci bagian yang dilihat.",
-              "feedback": "Kurang tepat. Penguji perlu mendengar deskripsi gigi, gusi, lidah, palatum durum, dan palatum mole; kesimpulan umum tanpa rincian dianggap tidak lengkap.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s6"
             },
             {
               "id": "c",
@@ -491,17 +491,6 @@ const content: SkillContent = {
           "narration": "Saatnya menilai tonsil dan dinding faring posterior.",
           "choices": [
             {
-              "id": "a",
-              "text": "Meminta pasien membuka mulut dengan lidah tetap di dalam, menekan dua pertiga anterior lidah dengan lembut, lalu mendeskripsikan: “Tonsil T1 kanan dan kiri, merah muda, permukaan rata, kripta tidak melebar, tidak ada detritus; dinding faring posterior merah muda dan licin.”",
-              "feedback": "Tepat. Teknik spatula benar dan deskripsi tonsil (ukuran, warna, kripta, detritus) serta dinding faring lengkap.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s7",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meminta pasien menjulurkan lidah sejauh mungkin lalu menekan pangkal lidah dengan spatula.",
               "feedback": "Kurang tepat. Lidah yang dijulurkan dan tekanan pada pangkal lidah memicu refleks muntah dan membuat pasien tidak nyaman. Tekan dua pertiga anterior dengan lidah tetap di dalam mulut.",
@@ -520,6 +509,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien membuka mulut dengan lidah tetap di dalam, menekan dua pertiga anterior lidah dengan lembut, lalu mendeskripsikan: “Tonsil T1 kanan dan kiri, merah muda, permukaan rata, kripta tidak melebar, tidak ada detritus; dinding faring posterior merah muda dan licin.”",
+              "feedback": "Tepat. Teknik spatula benar dan deskripsi tonsil (ukuran, warna, kripta, detritus) serta dinding faring lengkap.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s7",
+              "best": true
             }
           ]
         },
@@ -571,17 +571,6 @@ const content: SkillContent = {
           "patient": "“Jadi tenggorokan saya bagaimana, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Bibir, mulut, gigi, lidah, langit-langit, amandel, dan dinding tenggorokan Mas dalam batas normal. Rasa gatal yang tersisa biasanya membaik sendiri. Minum air yang cukup, jaga kebersihan gigi dan mulut, dan istirahat cukup. Kalau muncul demam tinggi, sulit menelan, atau sesak, segera periksa lagi. Ada yang ingin ditanyakan?”",
-              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam, edukasi sederhana dan tanda bahaya diberikan, dan pasien diberi kesempatan bertanya (item 18–19).",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Tonsil T1, faring tidak hiperemis, refleks muntah positif.” lalu mempersilakan pasien pulang.",
               "feedback": "Kurang tepat. Istilah medis tanpa penjelasan sulit dipahami pasien, dan edukasi tidak diberikan.",
@@ -600,6 +589,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Bibir, mulut, gigi, lidah, langit-langit, amandel, dan dinding tenggorokan Mas dalam batas normal. Rasa gatal yang tersisa biasanya membaik sendiri. Minum air yang cukup, jaga kebersihan gigi dan mulut, dan istirahat cukup. Kalau muncul demam tinggi, sulit menelan, atau sesak, segera periksa lagi. Ada yang ingin ditanyakan?”",
+              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam, edukasi sederhana dan tanda bahaya diberikan, dan pasien diberi kesempatan bertanya (item 18–19).",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -618,6 +618,16 @@ const content: SkillContent = {
           "patient": "“Dok, tenggorokan saya sakit sekali kalau menelan, sudah tiga hari.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Hanya bertanya “Sudah minum obat apa?” lalu segera menyiapkan spatula.",
+              "feedback": "Kurang tepat. Eksplorasi keluhan dan faktor risiko adalah item checklist; menanyakan obat saja tidak cukup.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Memberi salam dan menanyakan identitas, lalu menggali dengan pertanyaan terbuka: demam, batuk-pilek, bisa makan-minum atau tidak, kesulitan membuka mulut atau bernapas, seberapa sering keluhan serupa kambuh, kebiasaan makan-minum dan kebersihan mulut, serta apakah ada orang serumah yang sakit serupa.",
               "feedback": "Tepat. Keluhan dieksplorasi, termasuk tanda bahaya (sulit bernapas, sulit membuka mulut, tidak bisa minum), dan faktor risiko sesuai checklist digali.",
@@ -627,16 +637,6 @@ const content: SkillContent = {
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Hanya bertanya “Sudah minum obat apa?” lalu segera menyiapkan spatula.",
-              "feedback": "Kurang tepat. Eksplorasi keluhan dan faktor risiko adalah item checklist; menanyakan obat saja tidak cukup.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -656,18 +656,6 @@ const content: SkillContent = {
           "narration": "Pasien demam sejak 2 hari, masih bisa minum walau sakit, tidak sesak, mulut bisa dibuka. Keluhan serupa pernah beberapa kali dalam setahun terakhir; adiknya baru sembuh dari radang tenggorokan.",
           "patient": "“Nanti diperiksanya sakit, nggak, Dok?”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Membacakan resume, menjelaskan bahwa lidah akan ditekan sebentar dan mungkin terasa ingin muntah tetapi pemeriksaan dilakukan pelan-pelan, meminta izin, lalu memasang dan memfokuskan lampu kepala, mencuci tangan, memakai sarung tangan, dan duduk berhadapan secara oblique dengan lutut bersentuhan.",
-              "feedback": "Tepat. Pertanyaan pasien dijawab jujur, resume dan penjelasan tujuan diberikan, dan persiapan item 6–8 dilakukan dengan benar.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s3",
-              "best": true
-            },
             {
               "id": "b",
               "text": "“Tidak sakit sama sekali,” lalu langsung memeriksa sambil berdiri dengan senter tangan.",
@@ -689,6 +677,18 @@ const content: SkillContent = {
                 "teknik": 1
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Membacakan resume, menjelaskan bahwa lidah akan ditekan sebentar dan mungkin terasa ingin muntah tetapi pemeriksaan dilakukan pelan-pelan, meminta izin, lalu memasang dan memfokuskan lampu kepala, mencuci tangan, memakai sarung tangan, dan duduk berhadapan secara oblique dengan lutut bersentuhan.",
+              "feedback": "Tepat. Pertanyaan pasien dijawab jujur, resume dan penjelasan tujuan diberikan, dan persiapan item 6–8 dilakukan dengan benar.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -739,17 +739,6 @@ const content: SkillContent = {
           "narration": "Lidah merah muda dengan sedikit selaput putih tipis. Palatum durum utuh. Palatum mole tampak agak merah di sekitar pilar tonsil; uvula di tengah.",
           "choices": [
             {
-              "id": "a",
-              "text": "Mendeskripsikan: “Lidah merah muda, lembap, sedikit berselaput putih tipis; palatum durum utuh; palatum mole simetris, tampak kemerahan di sekitar pilar tonsil, uvula di tengah.”",
-              "feedback": "Tepat. Deskripsi lengkap dan apa adanya, termasuk kemerahan yang terlihat, tanpa langsung menyimpulkan diagnosis.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menyebut “Lidah kotor, pasti karena infeksi jamur.”",
               "feedback": "Kurang tepat. Selaput tipis pada lidah tidak cukup untuk menyimpulkan penyebab. Deskripsikan temuan, bukan menebak diagnosis.",
@@ -768,6 +757,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Mendeskripsikan: “Lidah merah muda, lembap, sedikit berselaput putih tipis; palatum durum utuh; palatum mole simetris, tampak kemerahan di sekitar pilar tonsil, uvula di tengah.”",
+              "feedback": "Tepat. Deskripsi lengkap dan apa adanya, termasuk kemerahan yang terlihat, tanpa langsung menyimpulkan diagnosis.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -778,6 +778,16 @@ const content: SkillContent = {
           "patient": "“Maaf Dok, saya gampang mual.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menekan pangkal lidah lebih kuat dan lebih lama agar tonsil terlihat jelas dalam satu kali coba.",
+              "feedback": "Kurang tepat. Menekan pangkal lidah justru memicu refleks muntah dan menyakiti pasien. Tekan bagian anterior dengan lembut dan singkat; ulangi bila perlu.",
+              "scores": {
+                "komunikasi": 0,
+                "teknik": 0
+              },
+              "next": "s6"
+            },
+            {
               "id": "a",
               "text": "Menenangkan pasien, memintanya bernapas pelan lewat mulut dengan lidah tetap di dalam, lalu menekan dua pertiga anterior lidah dengan lembut dan singkat sambil mengamati tonsil dan dinding faring posterior.",
               "feedback": "Tepat. Teknik yang benar (bagian anterior lidah, lidah di dalam mulut, napas lewat mulut) mengurangi refleks muntah dan menjaga kenyamanan pasien.",
@@ -787,16 +797,6 @@ const content: SkillContent = {
               },
               "next": "s6",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menekan pangkal lidah lebih kuat dan lebih lama agar tonsil terlihat jelas dalam satu kali coba.",
-              "feedback": "Kurang tepat. Menekan pangkal lidah justru memicu refleks muntah dan menyakiti pasien. Tekan bagian anterior dengan lembut dan singkat; ulangi bila perlu.",
-              "scores": {
-                "komunikasi": 0,
-                "teknik": 0
-              },
-              "next": "s6"
             },
             {
               "id": "c",
@@ -854,18 +854,6 @@ const content: SkillContent = {
           "narration": "Masih ada dua item pemeriksaan sebelum spatula diangkat. Spatula yang dipakai berbahan stainless steel.",
           "choices": [
             {
-              "id": "a",
-              "text": "Meminta pasien mengucapkan “aaaa” dan menyebutkan palatum mole terangkat simetris dengan uvula di tengah, memberi tahu pasien lalu menyentuh dinding faring posterior sebentar (refleks muntah ada), meletakkan spatula di nierbeken, melepas sarung tangan, dan mencuci tangan.",
-              "feedback": "Tepat. Item 15–17 lengkap, sentuhan singkat menghargai pasien yang mudah mual, dan spatula stainless steel ditaruh di nierbeken.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s8",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Melewatkan refleks muntah karena pasien mudah mual tanpa menjelaskan, lalu membuang spatula stainless steel ke tempat sampah infeksius.",
               "feedback": "Kurang tepat. Refleks muntah tetap dinilai dengan sentuhan singkat setelah memberi tahu pasien. Spatula stainless steel tidak dibuang, melainkan ditaruh di nierbeken.",
@@ -886,6 +874,18 @@ const content: SkillContent = {
                 "teknik": 1
               },
               "next": "s8"
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien mengucapkan “aaaa” dan menyebutkan palatum mole terangkat simetris dengan uvula di tengah, memberi tahu pasien lalu menyentuh dinding faring posterior sebentar (refleks muntah ada), meletakkan spatula di nierbeken, melepas sarung tangan, dan mencuci tangan.",
+              "feedback": "Tepat. Item 15–17 lengkap, sentuhan singkat menghargai pasien yang mudah mual, dan spatula stainless steel ditaruh di nierbeken.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s8",
+              "best": true
             }
           ]
         },

@@ -1,9 +1,18 @@
 {
   "status": "draft",
   "sources": [
-    {"title": "Checklist OSCE Fase I – Pemeriksaan Paru (2024), item tanda vital 3–6 beserta glosarium", "url": "https://drive.google.com/file/d/1znwJaZ9TqCKcgnj6UWcsbDMi6t4K5LmU/view"},
-    {"title": "Checklist OSCE Fase I – Pemeriksaan Abdomen (2024), item tanda vital 3–6", "url": "https://drive.google.com/file/d/1usB6e0kNGLSrKmktnHOXcVBsNCwN_YeU/view"},
-    {"title": "Panduan Praktik Klinis (Keterampilan Klinis) – Bab IV Tanda Vital: pemeriksaan tekanan darah, denyut nadi, pernapasan, dan suhu", "url": "https://drive.google.com/file/d/1-pWgMJBLwlPGAHN3EXynpB9drUA3wUWP/view"}
+    {
+      "title": "Checklist OSCE Fase I – Pemeriksaan Paru (2024), item tanda vital 3–6 beserta glosarium",
+      "url": "https://drive.google.com/file/d/1znwJaZ9TqCKcgnj6UWcsbDMi6t4K5LmU/view"
+    },
+    {
+      "title": "Checklist OSCE Fase I – Pemeriksaan Abdomen (2024), item tanda vital 3–6",
+      "url": "https://drive.google.com/file/d/1usB6e0kNGLSrKmktnHOXcVBsNCwN_YeU/view"
+    },
+    {
+      "title": "Panduan Praktik Klinis (Keterampilan Klinis) – Bab IV Tanda Vital: pemeriksaan tekanan darah, denyut nadi, pernapasan, dan suhu",
+      "url": "https://drive.google.com/file/d/1-pWgMJBLwlPGAHN3EXynpB9drUA3wUWP/view"
+    }
   ],
   "pretest": [
     {
@@ -330,9 +339,37 @@
           "narration": "Anda masuk ke ruang periksa. Pasien duduk di kursi di samping meja periksa.",
           "patient": "“Selamat pagi, Dok.”",
           "choices": [
-            {"id": "a", "text": "Mencuci tangan, mengucapkan salam, memperkenalkan diri, lalu menanyakan dan mengonfirmasi nama serta usia pasien.", "feedback": "Tepat. Cuci tangan dan GREET (salam, perkenalan, konfirmasi identitas) membuka pemeriksaan dan dinilai di checklist.", "scores": {"komunikasi": 2, "urutan": 2}, "next": "s2", "best": true},
-            {"id": "b", "text": "Langsung memasang manset di lengan pasien karena waktu ujian terbatas.", "feedback": "Kurang tepat. Tanpa salam, perkenalan, konfirmasi identitas, dan cuci tangan, item komunikasi dan profesionalisme hilang. Mulailah dengan cuci tangan dan GREET.", "scores": {"komunikasi": 0, "urutan": 0}, "next": "s2"},
-            {"id": "c", "text": "Mengucapkan salam dan memperkenalkan diri, tetapi tidak mencuci tangan dan tidak menanyakan identitas.", "feedback": "Belum lengkap. Salam sudah baik, tetapi identitas perlu dikonfirmasi dan cuci tangan sebelum pemeriksaan termasuk item profesionalisme.", "scores": {"komunikasi": 1, "urutan": 1}, "next": "s2"}
+            {
+              "id": "a",
+              "text": "Mencuci tangan, mengucapkan salam, memperkenalkan diri, lalu menanyakan dan mengonfirmasi nama serta usia pasien.",
+              "feedback": "Tepat. Cuci tangan dan GREET (salam, perkenalan, konfirmasi identitas) membuka pemeriksaan dan dinilai di checklist.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Langsung memasang manset di lengan pasien karena waktu ujian terbatas.",
+              "feedback": "Kurang tepat. Tanpa salam, perkenalan, konfirmasi identitas, dan cuci tangan, item komunikasi dan profesionalisme hilang. Mulailah dengan cuci tangan dan GREET.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
+              "id": "c",
+              "text": "Mengucapkan salam dan memperkenalkan diri, tetapi tidak mencuci tangan dan tidak menanyakan identitas.",
+              "feedback": "Belum lengkap. Salam sudah baik, tetapi identitas perlu dikonfirmasi dan cuci tangan sebelum pemeriksaan termasuk item profesionalisme.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1
+              },
+              "next": "s2"
+            }
           ]
         },
         {
@@ -341,9 +378,40 @@
           "narration": "Identitas pasien sudah dikonfirmasi. Pasien mengatakan ia baru saja tiba setelah berjalan dari tempat parkir.",
           "patient": "“Saya mau diperiksa apa saja, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Saya akan memeriksa tekanan darah, suhu badan, denyut nadi, dan napas Ibu. Lengan baju kanan perlu digulung sedikit. Apakah Ibu bersedia?” Lalu mempersilakan pasien duduk bersandar dan beristirahat sekitar 5 menit sebelum mulai.", "feedback": "Tepat. Penjelasan memakai bahasa awam, izin diminta, dan pasien diberi waktu istirahat agar tekanan darah tidak tinggi palsu setelah berjalan.", "scores": {"komunikasi": 2, "urutan": 2, "teknik": 2}, "next": "s3", "best": true},
-            {"id": "b", "text": "“Pemeriksaan tanda vital standar, Bu.” lalu langsung mengukur tekanan darah.", "feedback": "Kurang tepat. Pasien perlu tahu apa yang akan dilakukan dan izin harus diminta. Pasien yang baru berjalan juga perlu beristirahat sekitar 5 menit sebelum tekanan darah diukur.", "scores": {"komunikasi": 0, "urutan": 1, "teknik": 0}, "next": "s3"},
-            {"id": "c", "text": "Menjelaskan pemeriksaan dengan bahasa awam dan meminta izin, lalu langsung mengukur tekanan darah tanpa menunggu.", "feedback": "Hampir tepat. Komunikasinya baik, tetapi setelah berjalan pasien sebaiknya beristirahat sekitar 5 menit dalam posisi duduk agar hasil tidak tinggi palsu.", "scores": {"komunikasi": 2, "urutan": 1, "teknik": 1}, "next": "s3"}
+            {
+              "id": "b",
+              "text": "“Pemeriksaan tanda vital standar, Bu.” lalu langsung mengukur tekanan darah.",
+              "feedback": "Kurang tepat. Pasien perlu tahu apa yang akan dilakukan dan izin harus diminta. Pasien yang baru berjalan juga perlu beristirahat sekitar 5 menit sebelum tekanan darah diukur.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "“Saya akan memeriksa tekanan darah, suhu badan, denyut nadi, dan napas Ibu. Lengan baju kanan perlu digulung sedikit. Apakah Ibu bersedia?” Lalu mempersilakan pasien duduk bersandar dan beristirahat sekitar 5 menit sebelum mulai.",
+              "feedback": "Tepat. Penjelasan memakai bahasa awam, izin diminta, dan pasien diberi waktu istirahat agar tekanan darah tidak tinggi palsu setelah berjalan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s3",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Menjelaskan pemeriksaan dengan bahasa awam dan meminta izin, lalu langsung mengukur tekanan darah tanpa menunggu.",
+              "feedback": "Hampir tepat. Komunikasinya baik, tetapi setelah berjalan pasien sebaiknya beristirahat sekitar 5 menit dalam posisi duduk agar hasil tidak tinggi palsu.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 1,
+                "teknik": 1
+              },
+              "next": "s3"
+            }
           ]
         },
         {
@@ -352,9 +420,37 @@
           "narration": "Pasien sudah beristirahat. Lengan bajunya cukup ketat.",
           "patient": "“Lengan bajunya digulung ke atas saja ya, Dok?”",
           "choices": [
-            {"id": "a", "text": "Membebaskan lengan atas dari pakaian tanpa gulungan yang menjepit, meraba a. brachialis di fossa cubiti, meletakkan lengan setinggi jantung dengan siku sedikit fleksi, lalu memasang manset ukuran sesuai dengan tepi bawah sekitar 2,5 cm di atas fossa cubiti dan tanda arteri di atas a. brachialis.", "feedback": "Tepat. Lengan bebas, arteri dipastikan, posisi lengan setinggi jantung, dan manset dipasang di tempat yang benar.", "scores": {"urutan": 2, "teknik": 2}, "next": "s4", "best": true},
-            {"id": "b", "text": "Menggulung lengan baju yang ketat sampai menjepit lengan atas, lalu memasang manset di bawahnya tanpa meraba a. brachialis.", "feedback": "Kurang tepat. Gulungan baju yang ketat bekerja seperti tourniquet dan dapat mengganggu hasil. A. brachialis perlu diraba dulu agar tanda arteri pada manset tepat di atasnya.", "scores": {"urutan": 1, "teknik": 0}, "next": "s4"},
-            {"id": "c", "text": "Memasang manset di atas lengan baju agar pasien tidak perlu menggulung bajunya.", "feedback": "Kurang tepat. Manset dipasang langsung di kulit lengan atas yang bebas dari pakaian; kain di bawah manset membuat hasil tidak akurat.", "scores": {"urutan": 1, "teknik": 0}, "next": "s4"}
+            {
+              "id": "b",
+              "text": "Menggulung lengan baju yang ketat sampai menjepit lengan atas, lalu memasang manset di bawahnya tanpa meraba a. brachialis.",
+              "feedback": "Kurang tepat. Gulungan baju yang ketat bekerja seperti tourniquet dan dapat mengganggu hasil. A. brachialis perlu diraba dulu agar tanda arteri pada manset tepat di atasnya.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Membebaskan lengan atas dari pakaian tanpa gulungan yang menjepit, meraba a. brachialis di fossa cubiti, meletakkan lengan setinggi jantung dengan siku sedikit fleksi, lalu memasang manset ukuran sesuai dengan tepi bawah sekitar 2,5 cm di atas fossa cubiti dan tanda arteri di atas a. brachialis.",
+              "feedback": "Tepat. Lengan bebas, arteri dipastikan, posisi lengan setinggi jantung, dan manset dipasang di tempat yang benar.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s4",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Memasang manset di atas lengan baju agar pasien tidak perlu menggulung bajunya.",
+              "feedback": "Kurang tepat. Manset dipasang langsung di kulit lengan atas yang bebas dari pakaian; kain di bawah manset membuat hasil tidak akurat.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s4"
+            }
           ]
         },
         {
@@ -363,9 +459,40 @@
           "narration": "Kunci pipa raksa sudah dibuka dan katup balon pompa ditutup. Sambil meraba a. radialis, Anda memompa pelan-pelan; denyut menghilang pada 110 mmHg.",
           "patient": "“Lengan saya terasa kencang, Dok.”",
           "choices": [
-            {"id": "a", "text": "“Itu wajar, Bu, sebentar lagi dilepas.” Mengempiskan manset sampai nol, menunggu 15–30 detik, menempelkan sisi corong stetoskop di atas a. brachialis, memompa sampai 140 mmHg, lalu menurunkan sekitar 2–3 mmHg per detik. Bunyi pertama terdengar pada 116 dan menghilang pada 76 mmHg.", "feedback": "Tepat. Target pompa sistolik palpatoir + 30 mmHg (110 + 30 = 140), penurunan 2–3 mmHg per detik, sistolik pada bunyi pertama dan diastolik saat bunyi menghilang: 116/76 mmHg, normal menurut JNC VII.", "scores": {"komunikasi": 2, "teknik": 2, "interpretasi": 2}, "next": "s5", "best": true},
-            {"id": "b", "text": "Langsung memompa lagi sampai 200 mmHg tanpa mengempiskan manset, lalu menurunkan cepat sekitar 10 mmHg per detik.", "feedback": "Kurang tepat. Manset dikempiskan sampai nol dulu, target pompa cukup sistolik palpatoir + 30 mmHg, dan penurunan yang terlalu cepat membuat sistolik dan diastolik terbaca keliru.", "scores": {"komunikasi": 0, "teknik": 0, "interpretasi": 0}, "next": "s5"},
-            {"id": "c", "text": "Menyelipkan corong stetoskop di bawah tepi manset, memompa sampai 140 mmHg, dan menurunkan 2–3 mmHg per detik.", "feedback": "Belum tepat. Target pompa dan kecepatan sudah benar, tetapi stetoskop ditempelkan di atas a. brachialis di fossa cubiti, tidak diselipkan di bawah manset karena menimbulkan bunyi gesekan.", "scores": {"komunikasi": 1, "teknik": 1, "interpretasi": 1}, "next": "s5"}
+            {
+              "id": "b",
+              "text": "Langsung memompa lagi sampai 200 mmHg tanpa mengempiskan manset, lalu menurunkan cepat sekitar 10 mmHg per detik.",
+              "feedback": "Kurang tepat. Manset dikempiskan sampai nol dulu, target pompa cukup sistolik palpatoir + 30 mmHg, dan penurunan yang terlalu cepat membuat sistolik dan diastolik terbaca keliru.",
+              "scores": {
+                "komunikasi": 0,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s5"
+            },
+            {
+              "id": "c",
+              "text": "Menyelipkan corong stetoskop di bawah tepi manset, memompa sampai 140 mmHg, dan menurunkan 2–3 mmHg per detik.",
+              "feedback": "Belum tepat. Target pompa dan kecepatan sudah benar, tetapi stetoskop ditempelkan di atas a. brachialis di fossa cubiti, tidak diselipkan di bawah manset karena menimbulkan bunyi gesekan.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 1,
+                "interpretasi": 1
+              },
+              "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "“Itu wajar, Bu, sebentar lagi dilepas.” Mengempiskan manset sampai nol, menunggu 15–30 detik, menempelkan sisi corong stetoskop di atas a. brachialis, memompa sampai 140 mmHg, lalu menurunkan sekitar 2–3 mmHg per detik. Bunyi pertama terdengar pada 116 dan menghilang pada 76 mmHg.",
+              "feedback": "Tepat. Target pompa sistolik palpatoir + 30 mmHg (110 + 30 = 140), penurunan 2–3 mmHg per detik, sistolik pada bunyi pertama dan diastolik saat bunyi menghilang: 116/76 mmHg, normal menurut JNC VII.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
+            }
           ]
         },
         {
@@ -374,9 +501,37 @@
           "narration": "Pengukuran ulang setelah 2 menit memberi hasil yang sama, 116/76 mmHg. Manset dilepas dan alat dirapikan. Berikutnya Anda mengukur suhu dengan termometer digital.",
           "patient": "“Ketiak saya agak berkeringat, Dok, tadi jalan cepat.”",
           "choices": [
-            {"id": "a", "text": "Membersihkan termometer dengan kapas alkohol, meminta pasien mengeringkan ketiak dengan tisu, meletakkan ujung termometer di puncak ketiak, dan meminta pasien merapatkan lengan sampai termometer berbunyi.", "feedback": "Tepat. Termometer bersih, ketiak kering, ujung di puncak ketiak, lengan dirapatkan, dan waktu tunggu sesuai alat.", "scores": {"komunikasi": 2, "teknik": 2}, "next": "s6", "best": true},
-            {"id": "b", "text": "Langsung menyelipkan termometer di ketiak yang basah karena termometer digital tetap akurat.", "feedback": "Kurang tepat. Ketiak yang basah dapat membuat hasil keliru (cenderung lebih rendah). Keringkan dulu, dan bersihkan termometer sebelum dipakai.", "scores": {"komunikasi": 1, "teknik": 0}, "next": "s6"},
-            {"id": "c", "text": "Mengeringkan ketiak dan memasang termometer, lalu mencabutnya setelah 10 detik walaupun belum berbunyi.", "feedback": "Belum tepat. Persiapannya baik, tetapi termometer harus dibiarkan sampai waktunya cukup (digital sampai berbunyi) agar hasilnya benar.", "scores": {"komunikasi": 1, "teknik": 1}, "next": "s6"}
+            {
+              "id": "a",
+              "text": "Membersihkan termometer dengan kapas alkohol, meminta pasien mengeringkan ketiak dengan tisu, meletakkan ujung termometer di puncak ketiak, dan meminta pasien merapatkan lengan sampai termometer berbunyi.",
+              "feedback": "Tepat. Termometer bersih, ketiak kering, ujung di puncak ketiak, lengan dirapatkan, dan waktu tunggu sesuai alat.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2
+              },
+              "next": "s6",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Langsung menyelipkan termometer di ketiak yang basah karena termometer digital tetap akurat.",
+              "feedback": "Kurang tepat. Ketiak yang basah dapat membuat hasil keliru (cenderung lebih rendah). Keringkan dulu, dan bersihkan termometer sebelum dipakai.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0
+              },
+              "next": "s6"
+            },
+            {
+              "id": "c",
+              "text": "Mengeringkan ketiak dan memasang termometer, lalu mencabutnya setelah 10 detik walaupun belum berbunyi.",
+              "feedback": "Belum tepat. Persiapannya baik, tetapi termometer harus dibiarkan sampai waktunya cukup (digital sampai berbunyi) agar hasilnya benar.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 1
+              },
+              "next": "s6"
+            }
           ]
         },
         {
@@ -385,9 +540,40 @@
           "narration": "Sambil menunggu termometer, Anda memeriksa nadi.",
           "patient": "“Tangan saya dijulurkan begini, Dok?”",
           "choices": [
-            {"id": "a", "text": "Meminta pasien menjulurkan kedua pergelangan tangan, meraba kedua a. radialis dengan jari telunjuk dan jari tengah, membandingkan kekuatan dan keteraturannya, lalu menghitung 30 detik. Teraba 38 denyut, reguler, kuat, sama kanan–kiri.", "feedback": "Tepat. Nadi reguler dihitung 30 detik × 2 = 76 x/menit, kuat dan sama kanan–kiri: normal.", "scores": {"urutan": 2, "teknik": 2, "interpretasi": 2}, "next": "s7", "best": true},
-            {"id": "b", "text": "Meraba a. radialis kanan dengan ibu jari dan menghitung 15 detik lalu dikali 4.", "feedback": "Kurang tepat. Ibu jari pemeriksa punya denyut sendiri, kedua sisi perlu dibandingkan, dan checklist meminta hitungan 30 detik × 2 untuk nadi reguler.", "scores": {"urutan": 1, "teknik": 0, "interpretasi": 0}, "next": "s7"},
-            {"id": "c", "text": "Meraba a. radialis kanan dengan jari telunjuk dan jari tengah lalu menghitung 30 detik, tanpa meraba sisi kiri.", "feedback": "Belum lengkap. Teknik dan cara menghitung benar, tetapi kedua pergelangan tangan perlu diraba untuk membandingkan kanan–kiri.", "scores": {"urutan": 1, "teknik": 1, "interpretasi": 1}, "next": "s7"}
+            {
+              "id": "b",
+              "text": "Meraba a. radialis kanan dengan ibu jari dan menghitung 15 detik lalu dikali 4.",
+              "feedback": "Kurang tepat. Ibu jari pemeriksa punya denyut sendiri, kedua sisi perlu dibandingkan, dan checklist meminta hitungan 30 detik × 2 untuk nadi reguler.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s7"
+            },
+            {
+              "id": "c",
+              "text": "Meraba a. radialis kanan dengan jari telunjuk dan jari tengah lalu menghitung 30 detik, tanpa meraba sisi kiri.",
+              "feedback": "Belum lengkap. Teknik dan cara menghitung benar, tetapi kedua pergelangan tangan perlu diraba untuk membandingkan kanan–kiri.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 1,
+                "interpretasi": 1
+              },
+              "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien menjulurkan kedua pergelangan tangan, meraba kedua a. radialis dengan jari telunjuk dan jari tengah, membandingkan kekuatan dan keteraturannya, lalu menghitung 30 detik. Teraba 38 denyut, reguler, kuat, sama kanan–kiri.",
+              "feedback": "Tepat. Nadi reguler dihitung 30 detik × 2 = 76 x/menit, kuat dan sama kanan–kiri: normal.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s7",
+              "best": true
+            }
           ]
         },
         {
@@ -396,9 +582,40 @@
           "narration": "Nadi selesai dihitung. Termometer belum berbunyi.",
           "patient": "“Sudah selesai nadinya, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Sebentar lagi, Bu.” Tetap memegang pergelangan tangan sambil mengamati naik-turun dada dan perut selama 30 detik: 9 kali napas, teratur. Setelah termometer berbunyi, membaca 36,7 °C.", "feedback": "Tepat. Napas dihitung tanpa disadari pasien: 9 × 2 = 18 x/menit, teratur. Suhu 36,7 °C dalam batas normal.", "scores": {"komunikasi": 2, "teknik": 2, "interpretasi": 2}, "next": "s8", "best": true},
-            {"id": "b", "text": "“Sudah, Bu. Sekarang saya hitung napasnya, tolong bernapas biasa ya.” lalu menghitung 30 detik.", "feedback": "Kurang tepat. Pasien yang tahu napasnya dihitung cenderung mengubah pola napasnya. Alihkan perhatian dengan tetap memegang pergelangan tangan.", "scores": {"komunikasi": 1, "teknik": 0, "interpretasi": 1}, "next": "s8"},
-            {"id": "c", "text": "Melewatkan hitungan napas karena pasien tampak bernapas normal, lalu membaca termometer.", "feedback": "Kurang tepat. Laju respirasi adalah item tersendiri di checklist dan harus dihitung, bukan diperkirakan.", "scores": {"komunikasi": 1, "teknik": 0, "interpretasi": 0}, "next": "s8"}
+            {
+              "id": "b",
+              "text": "“Sudah, Bu. Sekarang saya hitung napasnya, tolong bernapas biasa ya.” lalu menghitung 30 detik.",
+              "feedback": "Kurang tepat. Pasien yang tahu napasnya dihitung cenderung mengubah pola napasnya. Alihkan perhatian dengan tetap memegang pergelangan tangan.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s8"
+            },
+            {
+              "id": "a",
+              "text": "“Sebentar lagi, Bu.” Tetap memegang pergelangan tangan sambil mengamati naik-turun dada dan perut selama 30 detik: 9 kali napas, teratur. Setelah termometer berbunyi, membaca 36,7 °C.",
+              "feedback": "Tepat. Napas dihitung tanpa disadari pasien: 9 × 2 = 18 x/menit, teratur. Suhu 36,7 °C dalam batas normal.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s8",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Melewatkan hitungan napas karena pasien tampak bernapas normal, lalu membaca termometer.",
+              "feedback": "Kurang tepat. Laju respirasi adalah item tersendiri di checklist dan harus dihitung, bukan diperkirakan.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            }
           ]
         },
         {
@@ -407,9 +624,40 @@
           "narration": "Semua tanda vital sudah diperiksa: TD 116/76 mmHg, suhu 36,7 °C, nadi 76 x/menit reguler, napas 18 x/menit.",
           "patient": "“Bagaimana hasilnya, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Tekanan darah Ibu 116/76, termasuk normal. Suhu 36,7 derajat, tidak demam. Nadi 76 kali per menit dan teratur, napas 18 kali per menit, semuanya normal. Pertahankan dengan cek kesehatan berkala, tidak merokok, olahraga rutin, makan seimbang, istirahat cukup, dan kelola stres. Ada yang ingin ditanyakan?” Lalu merapikan alat dan mencuci tangan.", "feedback": "Tepat. Hasil disampaikan dengan angka dan artinya dalam bahasa pasien, edukasi sesuai poin checklist, dan ditutup dengan cuci tangan.", "scores": {"komunikasi": 2, "interpretasi": 2, "urutan": 2}, "next": null, "best": true},
-            {"id": "b", "text": "“TD 116/76, normotensi, afebris, nadi dan RR dalam batas normal.”", "feedback": "Kurang tepat. Istilah medis tanpa penjelasan sulit dipahami pasien. Edukasi dan cuci tangan juga terlewat.", "scores": {"komunikasi": 0, "interpretasi": 1, "urutan": 0}, "next": null},
-            {"id": "c", "text": "“Hasilnya baik semua, Bu.” lalu mencuci tangan dan mempersilakan pasien keluar.", "feedback": "Belum lengkap. Pasien perlu mendengar hasil tiap pemeriksaan beserta artinya, dan edukasi sederhana termasuk item yang dinilai.", "scores": {"komunikasi": 1, "interpretasi": 0, "urutan": 1}, "next": null}
+            {
+              "id": "a",
+              "text": "“Tekanan darah Ibu 116/76, termasuk normal. Suhu 36,7 derajat, tidak demam. Nadi 76 kali per menit dan teratur, napas 18 kali per menit, semuanya normal. Pertahankan dengan cek kesehatan berkala, tidak merokok, olahraga rutin, makan seimbang, istirahat cukup, dan kelola stres. Ada yang ingin ditanyakan?” Lalu merapikan alat dan mencuci tangan.",
+              "feedback": "Tepat. Hasil disampaikan dengan angka dan artinya dalam bahasa pasien, edukasi sesuai poin checklist, dan ditutup dengan cuci tangan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": null,
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "“TD 116/76, normotensi, afebris, nadi dan RR dalam batas normal.”",
+              "feedback": "Kurang tepat. Istilah medis tanpa penjelasan sulit dipahami pasien. Edukasi dan cuci tangan juga terlewat.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1,
+                "urutan": 0
+              },
+              "next": null
+            },
+            {
+              "id": "c",
+              "text": "“Hasilnya baik semua, Bu.” lalu mencuci tangan dan mempersilakan pasien keluar.",
+              "feedback": "Belum lengkap. Pasien perlu mendengar hasil tiap pemeriksaan beserta artinya, dan edukasi sederhana termasuk item yang dinilai.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 0,
+                "urutan": 1
+              },
+              "next": null
+            }
           ]
         }
       ]
@@ -426,9 +674,40 @@
           "narration": "Anda sudah mencuci tangan, memberi salam, memperkenalkan diri, dan mengonfirmasi identitas. Pasien tampak terengah-engah.",
           "patient": "“Maaf, Dok, saya tadi naik tangga buru-buru karena takut terlambat.”",
           "choices": [
-            {"id": "a", "text": "“Tidak apa-apa, Pak. Saya akan memeriksa tekanan darah, suhu, nadi, dan napas Bapak. Apakah Bapak bersedia? Silakan duduk bersandar dan istirahat sekitar 5 menit dulu supaya hasilnya akurat.”", "feedback": "Tepat. Pemeriksaan dijelaskan, izin diminta, dan pasien diberi waktu istirahat karena aktivitas fisik barusan dapat menaikkan tekanan darah dan nadi.", "scores": {"komunikasi": 2, "urutan": 2, "teknik": 2}, "next": "s2", "best": true},
-            {"id": "b", "text": "Meminta izin lalu langsung mengukur tekanan darah selagi pasien masih terengah-engah.", "feedback": "Kurang tepat. Setelah naik tangga, tekanan darah dan nadi bisa naik sementara. Beri waktu istirahat sekitar 5 menit dalam posisi duduk.", "scores": {"komunikasi": 1, "urutan": 1, "teknik": 0}, "next": "s2"},
-            {"id": "c", "text": "Meminta pasien berbaring dan langsung mengukur suhu terlebih dulu tanpa menjelaskan apa pun.", "feedback": "Kurang tepat. Pemeriksaan perlu dijelaskan dan izin diminta, urutan di checklist dimulai dari tekanan darah, dan pasien perlu beristirahat dulu.", "scores": {"komunikasi": 0, "urutan": 0, "teknik": 1}, "next": "s2"}
+            {
+              "id": "a",
+              "text": "“Tidak apa-apa, Pak. Saya akan memeriksa tekanan darah, suhu, nadi, dan napas Bapak. Apakah Bapak bersedia? Silakan duduk bersandar dan istirahat sekitar 5 menit dulu supaya hasilnya akurat.”",
+              "feedback": "Tepat. Pemeriksaan dijelaskan, izin diminta, dan pasien diberi waktu istirahat karena aktivitas fisik barusan dapat menaikkan tekanan darah dan nadi.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s2",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Meminta izin lalu langsung mengukur tekanan darah selagi pasien masih terengah-engah.",
+              "feedback": "Kurang tepat. Setelah naik tangga, tekanan darah dan nadi bisa naik sementara. Beri waktu istirahat sekitar 5 menit dalam posisi duduk.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s2"
+            },
+            {
+              "id": "c",
+              "text": "Meminta pasien berbaring dan langsung mengukur suhu terlebih dulu tanpa menjelaskan apa pun.",
+              "feedback": "Kurang tepat. Pemeriksaan perlu dijelaskan dan izin diminta, urutan di checklist dimulai dari tekanan darah, dan pasien perlu beristirahat dulu.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0,
+                "teknik": 1
+              },
+              "next": "s2"
+            }
           ]
         },
         {
@@ -437,9 +716,37 @@
           "narration": "Lengan atas pasien besar. Manset dewasa standar yang tersedia hanya bisa ditutup bila ditarik sangat kencang; di meja juga ada manset ukuran besar.",
           "patient": "“Biasanya manset di apotek juga sempit di lengan saya, Dok.”",
           "choices": [
-            {"id": "a", "text": "Memakai manset ukuran besar yang pas dengan lengan pasien, memasangnya dengan tepi bawah sekitar 2,5 cm di atas fossa cubiti dan tanda arteri di atas a. brachialis, dengan lengan setinggi jantung.", "feedback": "Tepat. Manset yang terlalu kecil membuat hasil lebih tinggi dari sebenarnya. Ukuran manset harus disesuaikan dengan lengan pasien.", "scores": {"teknik": 2, "interpretasi": 2}, "next": "s3", "best": true},
-            {"id": "b", "text": "Tetap memakai manset standar yang ditarik kencang karena itu manset yang biasa dipakai.", "feedback": "Kurang tepat. Manset terlalu kecil memberi hasil tinggi palsu, sehingga pasien bisa keliru dianggap bertekanan darah tinggi.", "scores": {"teknik": 0, "interpretasi": 0}, "next": "s3"},
-            {"id": "c", "text": "Memasang manset standar di lengan bawah karena lebih kecil.", "feedback": "Kurang tepat. Pengukuran baku di OSCE adalah di lengan atas dengan stetoskop di atas a. brachialis. Pilih manset yang sesuai ukuran lengan atas.", "scores": {"teknik": 0, "interpretasi": 1}, "next": "s3"}
+            {
+              "id": "b",
+              "text": "Tetap memakai manset standar yang ditarik kencang karena itu manset yang biasa dipakai.",
+              "feedback": "Kurang tepat. Manset terlalu kecil memberi hasil tinggi palsu, sehingga pasien bisa keliru dianggap bertekanan darah tinggi.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s3"
+            },
+            {
+              "id": "c",
+              "text": "Memasang manset standar di lengan bawah karena lebih kecil.",
+              "feedback": "Kurang tepat. Pengukuran baku di OSCE adalah di lengan atas dengan stetoskop di atas a. brachialis. Pilih manset yang sesuai ukuran lengan atas.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Memakai manset ukuran besar yang pas dengan lengan pasien, memasangnya dengan tepi bawah sekitar 2,5 cm di atas fossa cubiti dan tanda arteri di atas a. brachialis, dengan lengan setinggi jantung.",
+              "feedback": "Tepat. Manset yang terlalu kecil membuat hasil lebih tinggi dari sebenarnya. Ukuran manset harus disesuaikan dengan lengan pasien.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s3",
+              "best": true
+            }
           ]
         },
         {
@@ -448,9 +755,40 @@
           "narration": "Sistolik palpatoir: denyut a. radialis menghilang pada 140 mmHg. Anda mengempiskan manset sampai nol dan menunggu sebentar.",
           "patient": "“Tensinya tinggi ya, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Sebentar ya, Pak, saya ukur dulu dengan stetoskop.” Menempelkan sisi corong stetoskop di atas a. brachialis, memompa sampai 170 mmHg, menurunkan sekitar 2–3 mmHg per detik: bunyi pertama terdengar pada 148 dan menghilang pada 94 mmHg.", "feedback": "Tepat. Target pompa 140 + 30 = 170 mmHg dan penurunan perlahan memberi hasil 148/94 mmHg. Belum saatnya menyimpulkan sebelum pengukuran selesai.", "scores": {"komunikasi": 2, "teknik": 2, "interpretasi": 2}, "next": "s4", "best": true},
-            {"id": "b", "text": "“Wah, tinggi, Pak.” lalu memompa sampai 150 mmHg dan mendengarkan.", "feedback": "Kurang tepat. Jangan menyimpulkan sebelum pengukuran selesai. Memompa hanya sampai 150 mmHg berisiko melewatkan sistolik; targetnya sistolik palpatoir + 30 mmHg (170 mmHg).", "scores": {"komunikasi": 0, "teknik": 0, "interpretasi": 1}, "next": "s4"},
-            {"id": "c", "text": "Memompa sampai 170 mmHg lalu membuka katup lebar-lebar sehingga raksa turun dengan cepat.", "feedback": "Belum tepat. Target pompa sudah benar, tetapi penurunan yang cepat membuat sistolik dan diastolik terbaca keliru. Turunkan sekitar 2–3 mmHg per detik.", "scores": {"komunikasi": 1, "teknik": 1, "interpretasi": 0}, "next": "s4"}
+            {
+              "id": "b",
+              "text": "“Wah, tinggi, Pak.” lalu memompa sampai 150 mmHg dan mendengarkan.",
+              "feedback": "Kurang tepat. Jangan menyimpulkan sebelum pengukuran selesai. Memompa hanya sampai 150 mmHg berisiko melewatkan sistolik; targetnya sistolik palpatoir + 30 mmHg (170 mmHg).",
+              "scores": {
+                "komunikasi": 0,
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "“Sebentar ya, Pak, saya ukur dulu dengan stetoskop.” Menempelkan sisi corong stetoskop di atas a. brachialis, memompa sampai 170 mmHg, menurunkan sekitar 2–3 mmHg per detik: bunyi pertama terdengar pada 148 dan menghilang pada 94 mmHg.",
+              "feedback": "Tepat. Target pompa 140 + 30 = 170 mmHg dan penurunan perlahan memberi hasil 148/94 mmHg. Belum saatnya menyimpulkan sebelum pengukuran selesai.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s4",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Memompa sampai 170 mmHg lalu membuka katup lebar-lebar sehingga raksa turun dengan cepat.",
+              "feedback": "Belum tepat. Target pompa sudah benar, tetapi penurunan yang cepat membuat sistolik dan diastolik terbaca keliru. Turunkan sekitar 2–3 mmHg per detik.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s4"
+            }
           ]
         },
         {
@@ -459,9 +797,40 @@
           "narration": "Hasil pengukuran pertama 148/94 mmHg.",
           "patient": "“Jadi saya kena darah tinggi, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Angkanya memang di atas normal, Pak. Saya ulangi sekali lagi supaya lebih pasti.” Mengempiskan manset sampai nol, menunggu sekitar 2 menit, lalu mengukur ulang di lengan yang sama dengan teknik yang sama: 144/92 mmHg. Rata-ratanya 146/93 mmHg.", "feedback": "Tepat. Panduan menganjurkan pengulangan setelah sekitar 2 menit untuk mendapatkan rata-rata, dan pasien dijawab jujur tanpa langsung memberi diagnosis.", "scores": {"komunikasi": 2, "teknik": 2, "interpretasi": 2}, "next": "s5", "best": true},
-            {"id": "b", "text": "“Iya, Bapak hipertensi.” lalu melanjutkan ke pemeriksaan suhu.", "feedback": "Kurang tepat. Satu kali pengukuran belum cukup untuk menyatakan hipertensi. Ulangi pengukuran setelah sekitar 2 menit dan ambil rata-ratanya.", "scores": {"komunikasi": 0, "teknik": 0, "interpretasi": 0}, "next": "s5"},
-            {"id": "c", "text": "Langsung memompa ulang tanpa mengempiskan manset sampai nol dan tanpa jeda.", "feedback": "Belum tepat. Mengulang pengukuran sudah benar, tetapi manset perlu dikempiskan sampai nol dan diberi jeda sekitar 2 menit agar aliran darah di lengan kembali normal.", "scores": {"komunikasi": 1, "teknik": 0, "interpretasi": 1}, "next": "s5"}
+            {
+              "id": "a",
+              "text": "“Angkanya memang di atas normal, Pak. Saya ulangi sekali lagi supaya lebih pasti.” Mengempiskan manset sampai nol, menunggu sekitar 2 menit, lalu mengukur ulang di lengan yang sama dengan teknik yang sama: 144/92 mmHg. Rata-ratanya 146/93 mmHg.",
+              "feedback": "Tepat. Panduan menganjurkan pengulangan setelah sekitar 2 menit untuk mendapatkan rata-rata, dan pasien dijawab jujur tanpa langsung memberi diagnosis.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "“Iya, Bapak hipertensi.” lalu melanjutkan ke pemeriksaan suhu.",
+              "feedback": "Kurang tepat. Satu kali pengukuran belum cukup untuk menyatakan hipertensi. Ulangi pengukuran setelah sekitar 2 menit dan ambil rata-ratanya.",
+              "scores": {
+                "komunikasi": 0,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s5"
+            },
+            {
+              "id": "c",
+              "text": "Langsung memompa ulang tanpa mengempiskan manset sampai nol dan tanpa jeda.",
+              "feedback": "Belum tepat. Mengulang pengukuran sudah benar, tetapi manset perlu dikempiskan sampai nol dan diberi jeda sekitar 2 menit agar aliran darah di lengan kembali normal.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s5"
+            }
           ]
         },
         {
@@ -469,9 +838,34 @@
           "title": "Menafsirkan tekanan darah",
           "narration": "Rata-rata dua pengukuran hari ini adalah 146/93 mmHg.",
           "choices": [
-            {"id": "a", "text": "Sistolik 146 dan diastolik 93 sama-sama berada pada rentang hipertensi stage 1 menurut JNC VII; hasil hari ini sesuai dengan kategori tersebut, tetapi perlu dipastikan dengan pengukuran ulang pada kunjungan lain.", "feedback": "Tepat. Hipertensi stage 1 adalah 140–159 atau 90–99 mmHg. Penegakan hipertensi membutuhkan rata-rata pengukuran pada dua kunjungan atau lebih.", "scores": {"interpretasi": 2}, "next": "s6", "best": true},
-            {"id": "b", "text": "Prehipertensi, karena sistoliknya masih di bawah 150 mmHg.", "feedback": "Kurang tepat. Prehipertensi adalah 120–139 atau 80–89 mmHg. Sistolik 146 dan diastolik 93 sudah masuk rentang hipertensi stage 1.", "scores": {"interpretasi": 0}, "next": "s6"},
-            {"id": "c", "text": "Hipertensi stage 2, karena pengukuran pertama 148/94 mmHg.", "feedback": "Kurang tepat. Hipertensi stage 2 adalah ≥ 160 atau ≥ 100 mmHg. Baik hasil pertama maupun rata-ratanya berada di rentang stage 1.", "scores": {"interpretasi": 0}, "next": "s6"}
+            {
+              "id": "b",
+              "text": "Prehipertensi, karena sistoliknya masih di bawah 150 mmHg.",
+              "feedback": "Kurang tepat. Prehipertensi adalah 120–139 atau 80–89 mmHg. Sistolik 146 dan diastolik 93 sudah masuk rentang hipertensi stage 1.",
+              "scores": {
+                "interpretasi": 0
+              },
+              "next": "s6"
+            },
+            {
+              "id": "c",
+              "text": "Hipertensi stage 2, karena pengukuran pertama 148/94 mmHg.",
+              "feedback": "Kurang tepat. Hipertensi stage 2 adalah ≥ 160 atau ≥ 100 mmHg. Baik hasil pertama maupun rata-ratanya berada di rentang stage 1.",
+              "scores": {
+                "interpretasi": 0
+              },
+              "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Sistolik 146 dan diastolik 93 sama-sama berada pada rentang hipertensi stage 1 menurut JNC VII; hasil hari ini sesuai dengan kategori tersebut, tetapi perlu dipastikan dengan pengukuran ulang pada kunjungan lain.",
+              "feedback": "Tepat. Hipertensi stage 1 adalah 140–159 atau 90–99 mmHg. Penegakan hipertensi membutuhkan rata-rata pengukuran pada dua kunjungan atau lebih.",
+              "scores": {
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
+            }
           ]
         },
         {
@@ -480,9 +874,40 @@
           "narration": "Termometer digital sudah terpasang di ketiak yang kering. Anda meraba kedua a. radialis: reguler, kuat, sama kanan–kiri, 42 denyut dalam 30 detik.",
           "patient": "“Masih ada lagi, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Sedikit lagi, Pak.” Tetap memegang pergelangan tangan sambil menghitung napas 30 detik: 8 kali, teratur. Termometer berbunyi: 36,6 °C.", "feedback": "Tepat. Nadi 84 x/menit reguler, napas 16 x/menit, suhu 36,6 °C: semuanya dalam batas normal. Napas dihitung tanpa disadari pasien.", "scores": {"komunikasi": 2, "teknik": 2, "interpretasi": 2}, "next": "s7", "best": true},
-            {"id": "b", "text": "“Sekarang saya hitung napas Bapak ya, jangan bicara dulu.” lalu menghitung 30 detik.", "feedback": "Kurang tepat. Pasien yang tahu napasnya dihitung cenderung mengubah napasnya. Alihkan perhatian dengan tetap memegang pergelangan tangan.", "scores": {"komunikasi": 1, "teknik": 0, "interpretasi": 1}, "next": "s7"},
-            {"id": "c", "text": "Mencabut termometer sebelum berbunyi agar waktu cukup untuk menjelaskan hasil tekanan darah.", "feedback": "Kurang tepat. Termometer harus dibiarkan sampai waktunya cukup. Laju napas juga belum dihitung.", "scores": {"komunikasi": 1, "teknik": 0, "interpretasi": 0}, "next": "s7"}
+            {
+              "id": "a",
+              "text": "“Sedikit lagi, Pak.” Tetap memegang pergelangan tangan sambil menghitung napas 30 detik: 8 kali, teratur. Termometer berbunyi: 36,6 °C.",
+              "feedback": "Tepat. Nadi 84 x/menit reguler, napas 16 x/menit, suhu 36,6 °C: semuanya dalam batas normal. Napas dihitung tanpa disadari pasien.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s7",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "“Sekarang saya hitung napas Bapak ya, jangan bicara dulu.” lalu menghitung 30 detik.",
+              "feedback": "Kurang tepat. Pasien yang tahu napasnya dihitung cenderung mengubah napasnya. Alihkan perhatian dengan tetap memegang pergelangan tangan.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s7"
+            },
+            {
+              "id": "c",
+              "text": "Mencabut termometer sebelum berbunyi agar waktu cukup untuk menjelaskan hasil tekanan darah.",
+              "feedback": "Kurang tepat. Termometer harus dibiarkan sampai waktunya cukup. Laju napas juga belum dihitung.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s7"
+            }
           ]
         },
         {
@@ -491,9 +916,37 @@
           "narration": "Hasil: TD rata-rata 146/93 mmHg, nadi 84 x/menit reguler, napas 16 x/menit, suhu 36,6 °C.",
           "patient": "“Jadi bagaimana, Dok? Saya tidak merasa pusing sama sekali.”",
           "choices": [
-            {"id": "a", "text": "“Suhu, nadi, dan napas Bapak normal. Tekanan darah Bapak hari ini rata-rata 146/93, lebih tinggi dari normal yang di bawah 120/80. Angka ini sesuai dengan tekanan darah tinggi tingkat 1, tetapi satu hari pemeriksaan belum cukup untuk memastikan. Tekanan darah tinggi sering tidak menimbulkan keluhan, jadi Bapak perlu kontrol ke dokter atau puskesmas untuk diukur ulang di hari lain. Sambil itu, kurangi garam, rutin berolahraga, tidak merokok, istirahat cukup, dan kelola stres.”", "feedback": "Tepat. Temuan disampaikan jujur dan tidak dilebih-lebihkan, dijelaskan bahwa perlu konfirmasi pada kunjungan lain, pasien diingatkan bahwa tekanan darah tinggi sering tanpa keluhan, dan edukasi gaya hidup diberikan.", "scores": {"komunikasi": 2, "interpretasi": 2}, "next": "s8", "best": true},
-            {"id": "b", "text": "“Karena Bapak tidak pusing, tekanan darahnya tidak masalah. Mungkin tadi hanya capek naik tangga.”", "feedback": "Kurang tepat. Pasien sudah beristirahat dan pengukuran diulang. Tidak adanya keluhan tidak menyingkirkan tekanan darah tinggi; hasil ini perlu ditindaklanjuti.", "scores": {"komunikasi": 1, "interpretasi": 0}, "next": "s8"},
-            {"id": "c", "text": "“Bapak menderita hipertensi stage 1 dan berisiko stroke. Mulai hari ini harus minum obat.”", "feedback": "Kurang tepat. Diagnosis hipertensi belum bisa ditegakkan dari satu kunjungan, istilah medis tanpa penjelasan membuat pasien cemas, dan keputusan obat bukan bagian dari pemeriksaan tanda vital.", "scores": {"komunikasi": 0, "interpretasi": 1}, "next": "s8"}
+            {
+              "id": "b",
+              "text": "“Karena Bapak tidak pusing, tekanan darahnya tidak masalah. Mungkin tadi hanya capek naik tangga.”",
+              "feedback": "Kurang tepat. Pasien sudah beristirahat dan pengukuran diulang. Tidak adanya keluhan tidak menyingkirkan tekanan darah tinggi; hasil ini perlu ditindaklanjuti.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
+              "id": "a",
+              "text": "“Suhu, nadi, dan napas Bapak normal. Tekanan darah Bapak hari ini rata-rata 146/93, lebih tinggi dari normal yang di bawah 120/80. Angka ini sesuai dengan tekanan darah tinggi tingkat 1, tetapi satu hari pemeriksaan belum cukup untuk memastikan. Tekanan darah tinggi sering tidak menimbulkan keluhan, jadi Bapak perlu kontrol ke dokter atau puskesmas untuk diukur ulang di hari lain. Sambil itu, kurangi garam, rutin berolahraga, tidak merokok, istirahat cukup, dan kelola stres.”",
+              "feedback": "Tepat. Temuan disampaikan jujur dan tidak dilebih-lebihkan, dijelaskan bahwa perlu konfirmasi pada kunjungan lain, pasien diingatkan bahwa tekanan darah tinggi sering tanpa keluhan, dan edukasi gaya hidup diberikan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": "s8",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "“Bapak menderita hipertensi stage 1 dan berisiko stroke. Mulai hari ini harus minum obat.”",
+              "feedback": "Kurang tepat. Diagnosis hipertensi belum bisa ditegakkan dari satu kunjungan, istilah medis tanpa penjelasan membuat pasien cemas, dan keputusan obat bukan bagian dari pemeriksaan tanda vital.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1
+              },
+              "next": "s8"
+            }
           ]
         },
         {
@@ -502,9 +955,40 @@
           "narration": "Pasien tampak sedikit khawatir.",
           "patient": "“Apa saya harus mulai minum obat darah tinggi, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Belum bisa diputuskan hari ini, Pak. Dokter yang memeriksa Bapak nanti akan mengukur ulang dan menilai apakah perlu pemeriksaan lain sebelum memutuskan pengobatan. Yang bisa Bapak mulai sekarang adalah perubahan gaya hidup tadi. Ada yang ingin ditanyakan lagi?” Lalu merapikan alat dan mencuci tangan.", "feedback": "Tepat. Pertanyaan dijawab jujur tanpa mengambil keputusan obat, pasien diarahkan untuk kontrol dan pemeriksaan lanjutan, diberi kesempatan bertanya, dan pemeriksaan ditutup dengan cuci tangan.", "scores": {"komunikasi": 2, "interpretasi": 2, "urutan": 2}, "next": null, "best": true},
-            {"id": "b", "text": "“Iya, Pak. Beli saja obat darah tinggi di apotek dan diminum setiap hari.”", "feedback": "Kurang tepat. Menyarankan obat tanpa konfirmasi diagnosis dan penilaian dokter tidak aman dan di luar cakupan pemeriksaan tanda vital. Arahkan pasien untuk kontrol.", "scores": {"komunikasi": 0, "interpretasi": 0, "urutan": 1}, "next": null},
-            {"id": "c", "text": "“Tidak perlu, Pak, tidak usah khawatir.” lalu mempersilakan pasien pulang tanpa anjuran kontrol.", "feedback": "Kurang tepat. Menenangkan pasien itu baik, tetapi hasil yang tinggi perlu ditindaklanjuti dengan pengukuran ulang di hari lain. Cuci tangan setelah pemeriksaan juga terlewat.", "scores": {"komunikasi": 1, "interpretasi": 0, "urutan": 0}, "next": null}
+            {
+              "id": "b",
+              "text": "“Iya, Pak. Beli saja obat darah tinggi di apotek dan diminum setiap hari.”",
+              "feedback": "Kurang tepat. Menyarankan obat tanpa konfirmasi diagnosis dan penilaian dokter tidak aman dan di luar cakupan pemeriksaan tanda vital. Arahkan pasien untuk kontrol.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 0,
+                "urutan": 1
+              },
+              "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Belum bisa diputuskan hari ini, Pak. Dokter yang memeriksa Bapak nanti akan mengukur ulang dan menilai apakah perlu pemeriksaan lain sebelum memutuskan pengobatan. Yang bisa Bapak mulai sekarang adalah perubahan gaya hidup tadi. Ada yang ingin ditanyakan lagi?” Lalu merapikan alat dan mencuci tangan.",
+              "feedback": "Tepat. Pertanyaan dijawab jujur tanpa mengambil keputusan obat, pasien diarahkan untuk kontrol dan pemeriksaan lanjutan, diberi kesempatan bertanya, dan pemeriksaan ditutup dengan cuci tangan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": null,
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "“Tidak perlu, Pak, tidak usah khawatir.” lalu mempersilakan pasien pulang tanpa anjuran kontrol.",
+              "feedback": "Kurang tepat. Menenangkan pasien itu baik, tetapi hasil yang tinggi perlu ditindaklanjuti dengan pengukuran ulang di hari lain. Cuci tangan setelah pemeriksaan juga terlewat.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 0,
+                "urutan": 0
+              },
+              "next": null
+            }
           ]
         }
       ]

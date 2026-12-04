@@ -341,6 +341,16 @@ const content: SkillContent = {
           "patient": "“Dok, ini nanti kesetrum tidak?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menjawab “Tidak, Pak” lalu langsung mengambil kabel tanpa memperkenalkan diri dan tanpa meminta persetujuan.",
+              "feedback": "Kurang tepat. Salam, perkenalan, konfirmasi identitas, penjelasan, dan persetujuan adalah item tersendiri yang dinilai sebelum tindakan.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Memberi salam, memperkenalkan diri, mengonfirmasi identitas, lalu menjelaskan bahwa EKG hanya merekam aktivitas listrik jantung, tidak menyetrum dan tidak nyeri, berlangsung beberapa menit, kemudian meminta persetujuan.",
               "feedback": "Tepat. Item 1 dan 2 terpenuhi, dan kekhawatiran pasien dijawab dengan bahasa awam: mesin tidak mengalirkan listrik ke tubuh.",
@@ -350,16 +360,6 @@ const content: SkillContent = {
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menjawab “Tidak, Pak” lalu langsung mengambil kabel tanpa memperkenalkan diri dan tanpa meminta persetujuan.",
-              "feedback": "Kurang tepat. Salam, perkenalan, konfirmasi identitas, penjelasan, dan persetujuan adalah item tersendiri yang dinilai sebelum tindakan.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -380,6 +380,16 @@ const content: SkillContent = {
           "patient": "“Saya perlu ganti baju, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Meminta pasien tetap duduk dan hanya menyingkap kemeja dari bawah agar cepat.",
+              "feedback": "Kurang tepat. Checklist meminta pasien membuka baju bagian depan dan berbaring di bed; posisi berbaring rileks juga mengurangi artefak gerak.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Meminta pasien melepas jam tangan dan kalung lalu menyimpannya dengan aman, membuka kemeja bagian depan, dan berbaring telentang dengan rileks; bagian tubuh lain ditutup kain.",
               "feedback": "Tepat. Item 3 dan 4 terpenuhi: logam dilepas untuk mengurangi gangguan rekaman, dada terbuka secukupnya, pasien berbaring dan privasinya dijaga.",
@@ -389,16 +399,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meminta pasien tetap duduk dan hanya menyingkap kemeja dari bawah agar cepat.",
-              "feedback": "Kurang tepat. Checklist meminta pasien membuka baju bagian depan dan berbaring di bed; posisi berbaring rileks juga mengurangi artefak gerak.",
-              "scores": {
-                "komunikasi": 1,
-                "teknik": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -418,17 +418,6 @@ const content: SkillContent = {
           "narration": "Mesin EKG berada di samping bed. Kabel dayanya belum tercolok.",
           "choices": [
             {
-              "id": "a",
-              "text": "Memeriksa mesin, menyambungkan kabel daya ke listrik dan menyalakan mesin, memastikan kabel pasien terpasang dan kesepuluh kabel elektroda utuh berlabel, mencuci tangan, lalu membersihkan elektroda dengan kapas alkohol.",
-              "feedback": "Tepat. Item 5, 6, dan 7 dikerjakan sesuai urutan checklist.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s4",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung menempel elektroda ke pasien, lalu baru mencolokkan mesin saat akan merekam.",
               "feedback": "Kurang tepat. Mesin dan kabel diperiksa lebih dulu (item 5), lalu cuci tangan dan pembersihan elektroda sebelum menyentuh pasien.",
@@ -447,6 +436,17 @@ const content: SkillContent = {
                 "teknik": 1
               },
               "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Memeriksa mesin, menyambungkan kabel daya ke listrik dan menyalakan mesin, memastikan kabel pasien terpasang dan kesepuluh kabel elektroda utuh berlabel, mencuci tangan, lalu membersihkan elektroda dengan kapas alkohol.",
+              "feedback": "Tepat. Item 5, 6, dan 7 dikerjakan sesuai urutan checklist.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s4",
+              "best": true
             }
           ]
         },
@@ -494,17 +494,6 @@ const content: SkillContent = {
           "narration": "Kulit dada sudah dibersihkan dan diberi gel. Anda meraba angulus sterni untuk mulai menghitung sela iga.",
           "choices": [
             {
-              "id": "a",
-              "text": "V1 di sela iga 4 tepi kanan sternum, V2 di sela iga 4 tepi kiri sternum, V4 di sela iga 5 linea midklavikularis kiri, V3 di tengah V2–V4, V5 di linea aksilaris anterior dan V6 di linea aksilaris media kiri sejajar horizontal dengan V4.",
-              "feedback": "Tepat. Lokasi V1–V6 benar dan dihitung dari angulus sterni (item 10).",
-              "scores": {
-                "teknik": 2,
-                "urutan": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "V1 dan V2 di sela iga 2 kiri-kanan sternum karena paling mudah diraba, lalu V3–V6 berjajar ke lateral di sela iga 4.",
               "feedback": "Kurang tepat. Sela iga 2 tepat di bawah angulus sterni; V1–V2 harus di sela iga 4, dan V4 di sela iga 5 linea midklavikularis.",
@@ -523,6 +512,17 @@ const content: SkillContent = {
                 "urutan": 2
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "V1 di sela iga 4 tepi kanan sternum, V2 di sela iga 4 tepi kiri sternum, V4 di sela iga 5 linea midklavikularis kiri, V3 di tengah V2–V4, V5 di linea aksilaris anterior dan V6 di linea aksilaris media kiri sejajar horizontal dengan V4.",
+              "feedback": "Tepat. Lokasi V1–V6 benar dan dihitung dari angulus sterni (item 10).",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -532,6 +532,17 @@ const content: SkillContent = {
           "narration": "Semua elektroda terpasang. Pasien berbaring tenang.",
           "patient": "“Saya harus bagaimana, Dok?”",
           "choices": [
+            {
+              "id": "b",
+              "text": "Menekan tombol rekam sambil mengajak pasien mengobrol agar tidak tegang, lalu menyerahkan hasil tanpa identitas.",
+              "feedback": "Kurang tepat. Berbicara menimbulkan artefak; pasien diminta diam. Identitas dan waktu wajib ditulis pada hasil (item 13), dan kertas perlu dicek sebelum merekam (item 11).",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "urutan": 0
+              },
+              "next": "s7"
+            },
             {
               "id": "a",
               "text": "Memastikan kertas terpasang benar dan pengaturan 25 mm/detik serta 10 mm/mV, meminta pasien rileks, bernapas biasa, dan tidak berbicara, merekam, memeriksa kualitas hasil, lalu menuliskan nama, umur, jenis kelamin, tanggal, dan jam pada hasil.",
@@ -543,17 +554,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menekan tombol rekam sambil mengajak pasien mengobrol agar tidak tegang, lalu menyerahkan hasil tanpa identitas.",
-              "feedback": "Kurang tepat. Berbicara menimbulkan artefak; pasien diminta diam. Identitas dan waktu wajib ditulis pada hasil (item 13), dan kertas perlu dicek sebelum merekam (item 11).",
-              "scores": {
-                "komunikasi": 1,
-                "teknik": 0,
-                "urutan": 0
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -616,17 +616,6 @@ const content: SkillContent = {
           "patient": "“Bagaimana hasilnya, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Kepada penguji: “Irama sinus, reguler, heart rate 75 x/menit.” Kepada pasien: “Irama jantung Bapak teratur dan kecepatannya normal, tidak tampak kelainan pada rekaman ini. Ada yang ingin ditanyakan?”",
-              "feedback": "Tepat. 300 / 4 kotak besar = 75 x/menit; P sebelum setiap QRS dan positif di I dan II menunjukkan irama sinus (item 16). Pasien diberi penjelasan awam dan kesempatan bertanya (item 17).",
-              "scores": {
-                "interpretasi": 2,
-                "komunikasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Kepada penguji: “Irama sinus, heart rate 60 x/menit,” karena menghitung 300 dibagi 5. Kepada pasien: “Normal.”",
               "feedback": "Kurang tepat. Jarak R-R 4 kotak besar, jadi 300 / 4 = 75 x/menit. Penjelasan kepada pasien juga terlalu singkat dan tanpa kesempatan bertanya.",
@@ -645,6 +634,17 @@ const content: SkillContent = {
                 "komunikasi": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "Kepada penguji: “Irama sinus, reguler, heart rate 75 x/menit.” Kepada pasien: “Irama jantung Bapak teratur dan kecepatannya normal, tidak tampak kelainan pada rekaman ini. Ada yang ingin ditanyakan?”",
+              "feedback": "Tepat. 300 / 4 kotak besar = 75 x/menit; P sebelum setiap QRS dan positif di I dan II menunjukkan irama sinus (item 16). Pasien diberi penjelasan awam dan kesempatan bertanya (item 17).",
+              "scores": {
+                "interpretasi": 2,
+                "komunikasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -662,17 +662,6 @@ const content: SkillContent = {
           "narration": "Pasien tampak cemas dan memakai cincin, gelang, dan kalung.",
           "patient": "“Saya agak takut, Dok. Harus buka baju juga?”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Salam, memperkenalkan diri, mengonfirmasi identitas, menjelaskan prosedur dengan bahasa awam dan meminta persetujuan, meminta pasien melepas perhiasan logam, lalu membuka baju bagian depan dan berbaring telentang dengan tubuh lain ditutup kain untuk menjaga privasi.",
-              "feedback": "Tepat. Item 1–4 terpenuhi dengan memperhatikan kecemasan dan privasi pasien perempuan.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
             {
               "id": "b",
               "text": "Meminta pasien membuka seluruh pakaian atas dan berbaring tanpa penutup agar pemasangan lebih cepat.",
@@ -692,6 +681,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Salam, memperkenalkan diri, mengonfirmasi identitas, menjelaskan prosedur dengan bahasa awam dan meminta persetujuan, meminta pasien melepas perhiasan logam, lalu membuka baju bagian depan dan berbaring telentang dengan tubuh lain ditutup kain untuk menjaga privasi.",
+              "feedback": "Tepat. Item 1–4 terpenuhi dengan memperhatikan kecemasan dan privasi pasien perempuan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -700,6 +700,16 @@ const content: SkillContent = {
           "title": "Persiapan mesin, elektroda, dan kulit",
           "narration": "Kabel pasien tergulung dan menyilang karena mesin berada di sisi kiri pasien.",
           "choices": [
+            {
+              "id": "b",
+              "text": "Mengoleskan gel langsung ke kulit tanpa membersihkannya, karena kulit pasien tampak bersih.",
+              "feedback": "Kurang tepat. Kulit dibersihkan dengan alkohol sebelum diberi gel (item 8), dan mesin serta elektroda disiapkan lebih dulu.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s3"
+            },
             {
               "id": "a",
               "text": "Memeriksa dan menyalakan mesin, mengurai kabel dan memastikan semuanya terpasang serta berlabel, mencuci tangan, membersihkan elektroda dengan alkohol, lalu membersihkan kulit pasien dengan alkohol dan mengoleskan gel di lokasi elektroda.",
@@ -710,16 +720,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengoleskan gel langsung ke kulit tanpa membersihkannya, karena kulit pasien tampak bersih.",
-              "feedback": "Kurang tepat. Kulit dibersihkan dengan alkohol sebelum diberi gel (item 8), dan mesin serta elektroda disiapkan lebih dulu.",
-              "scores": {
-                "urutan": 1,
-                "teknik": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -777,17 +777,6 @@ const content: SkillContent = {
           "narration": "Kertas sudah dicek, pengaturan 25 mm/detik dan 10 mm/mV, pasien diam saat direkam. Pada hasil: di lead I gelombang P, QRS, dan T semuanya negatif, sedangkan aVR tampak positif. Sadapan V1–V6 tampak wajar, dengan gelombang R makin tinggi dari V1 ke V5. Garis dasar stabil tanpa artefak.",
           "choices": [
             {
-              "id": "a",
-              "text": "Mengenali pola ini sebagai kemungkinan kabel lengan kanan (RA) dan lengan kiri (LA) tertukar, memeriksa label jepit di kedua pergelangan tangan, lalu menukar ke posisi yang benar sebelum merekam ulang.",
-              "feedback": "Tepat. Lead I yang terbalik dengan sadapan prekordial yang wajar khas untuk kabel RA–LA tertukar. Ini kesalahan pemasangan (item 10) yang harus diperbaiki, bukan dibaca sebagai kelainan.",
-              "scores": {
-                "interpretasi": 2,
-                "teknik": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menyimpulkan pasien mengalami kelainan letak jantung dan menyiapkan laporan untuk penguji.",
               "feedback": "Kurang tepat. Kesalahan teknis harus disingkirkan dulu. Sadapan prekordial yang wajar tidak mendukung kelainan letak jantung; pola ini jauh lebih sering karena kabel lengan tertukar.",
@@ -806,6 +795,17 @@ const content: SkillContent = {
                 "teknik": 0
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Mengenali pola ini sebagai kemungkinan kabel lengan kanan (RA) dan lengan kiri (LA) tertukar, memeriksa label jepit di kedua pergelangan tangan, lalu menukar ke posisi yang benar sebelum merekam ulang.",
+              "feedback": "Tepat. Lead I yang terbalik dengan sadapan prekordial yang wajar khas untuk kabel RA–LA tertukar. Ini kesalahan pemasangan (item 10) yang harus diperbaiki, bukan dibaca sebagai kelainan.",
+              "scores": {
+                "interpretasi": 2,
+                "teknik": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -857,6 +857,16 @@ const content: SkillContent = {
           "narration": "Rekaman ulang bersih dan lengkap.",
           "choices": [
             {
+              "id": "b",
+              "text": "Melepas elektroda dan meminta pasien langsung berpakaian walaupun gel masih menempel.",
+              "feedback": "Kurang tepat. Gel dibersihkan dulu (item 15) dan tangan dicuci setelah tindakan.",
+              "scores": {
+                "teknik": 1,
+                "urutan": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Melepas balon isap dengan menekan balonnya dan membuka jepit, membersihkan gel, mempersilakan pasien berpakaian dan memakai kembali perhiasannya, merapikan kabel agar tidak lagi menyilang, lalu mencuci tangan.",
               "feedback": "Tepat. Item 14, 15, dan cuci tangan setelah tindakan terpenuhi; merapikan kabel mencegah kesalahan yang sama pada pasien berikutnya.",
@@ -866,16 +876,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Melepas elektroda dan meminta pasien langsung berpakaian walaupun gel masih menempel.",
-              "feedback": "Kurang tepat. Gel dibersihkan dulu (item 15) dan tangan dicuci setelah tindakan.",
-              "scores": {
-                "teknik": 1,
-                "urutan": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -895,6 +895,16 @@ const content: SkillContent = {
           "narration": "Pada rekaman ulang (25 mm/detik): di lead II setiap QRS didahului P yang positif, PR konstan, QRS sempit, dan jarak R-R teratur 18 kotak kecil.",
           "choices": [
             {
+              "id": "b",
+              "text": "Kepada penguji: “Irama sinus, heart rate 167 x/menit,” karena menghitung 300 / 1,8.",
+              "feedback": "Kurang tepat. Rumus 300 dipakai dengan jumlah kotak besar (18 kotak kecil = 3,6 kotak besar → 300 / 3,6 ≈ 83). Dengan kotak kecil gunakan 1500 / 18 ≈ 83 x/menit.",
+              "scores": {
+                "interpretasi": 0,
+                "komunikasi": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Kepada penguji: “Rekaman pertama salah pasang karena kabel RA dan LA tertukar dan sudah diulang. Pada rekaman ulang: irama sinus, reguler, heart rate sekitar 83 x/menit.”",
               "feedback": "Tepat. 1500 / 18 kotak kecil ≈ 83 x/menit; P positif sebelum setiap QRS dengan PR konstan menunjukkan irama sinus (item 16). Menyebut koreksi teknis menunjukkan ketelitian.",
@@ -904,16 +914,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Kepada penguji: “Irama sinus, heart rate 167 x/menit,” karena menghitung 300 / 1,8.",
-              "feedback": "Kurang tepat. Rumus 300 dipakai dengan jumlah kotak besar (18 kotak kecil = 3,6 kotak besar → 300 / 3,6 ≈ 83). Dengan kotak kecil gunakan 1500 / 18 ≈ 83 x/menit.",
-              "scores": {
-                "interpretasi": 0,
-                "komunikasi": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -934,17 +934,6 @@ const content: SkillContent = {
           "patient": "“Jadi jantung saya bagaimana, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Tadi rekaman pertama diulang karena kabelnya tertukar, bukan karena jantung Ibu. Pada rekaman yang benar, irama jantung Ibu teratur dan kecepatannya normal, tidak tampak kelainan. Kalau suatu saat ada keluhan seperti nyeri dada atau berdebar, sebaiknya diperiksakan lagi. Ada yang ingin ditanyakan?”",
-              "feedback": "Tepat. Penjelasan awam, jujur tentang pengulangan, tidak berlebihan, dan memberi kesempatan bertanya (item 17 dan profesionalisme item 18).",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Jantung Ibu sempat terbalik di rekaman, tapi sekarang sudah normal.”",
               "feedback": "Kurang tepat. Kalimat ini membingungkan dan menakutkan; yang terbalik hanyalah kabel, bukan jantung.",
@@ -963,6 +952,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Tadi rekaman pertama diulang karena kabelnya tertukar, bukan karena jantung Ibu. Pada rekaman yang benar, irama jantung Ibu teratur dan kecepatannya normal, tidak tampak kelainan. Kalau suatu saat ada keluhan seperti nyeri dada atau berdebar, sebaiknya diperiksakan lagi. Ada yang ingin ditanyakan?”",
+              "feedback": "Tepat. Penjelasan awam, jujur tentang pengulangan, tidak berlebihan, dan memberi kesempatan bertanya (item 17 dan profesionalisme item 18).",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

@@ -16,6 +16,9 @@
   },
   "akses-intravena": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "anemia-limfe": {
@@ -27,6 +30,9 @@
   },
   "antenatal-care": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "antropometri": {
@@ -38,6 +44,9 @@
   },
   "antropometri-pediatri": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "apusan-darah": {
@@ -46,6 +55,9 @@
   },
   "baby-delivery": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "bls": {
@@ -57,6 +69,9 @@
   },
   "dermatologi": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "ekg": {
@@ -68,10 +83,16 @@
   },
   "fisik-anak": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "gcs-batang-otak": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "hidung": {
@@ -126,6 +147,9 @@
   },
   "konseling-laktasi": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "lokomotor-pembalutan": {
@@ -137,10 +161,16 @@
   },
   "motorik-refleks": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2,
     "rubrics": 1
   },
   "pap-smear": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "paru": {
@@ -152,6 +182,9 @@
   },
   "penjahitan-kulit": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "radiologi-intermediate": {
@@ -198,10 +231,16 @@
   },
   "vaksinasi-anak": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "vaksinasi-dewasa": {
     "status": "draft",
+    "pretest": 10,
+    "materi": 8,
+    "simulasi": 2,
     "rubrics": 1
   },
   "visus-amsler": {

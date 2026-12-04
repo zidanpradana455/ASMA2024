@@ -1,10 +1,22 @@
 {
   "status": "draft",
   "sources": [
-    {"title": "Ceklis OSCE Fase I Station 2 – Pemeriksaan Paru (2024), termasuk glosarium", "url": "https://drive.google.com/file/d/1znwJaZ9TqCKcgnj6UWcsbDMi6t4K5LmU/view"},
-    {"title": "Checklist OSCE Fase 1 Station 2 – IPM 2 – Pemeriksaan Paru (2021)", "url": "https://drive.google.com/file/d/19QDonr4rrAZZNarYZ_vUT8cAbcTT1MSH/view"},
-    {"title": "Panduan Praktik Klinis (Keterampilan Klinis) – bagian pemeriksaan tekanan darah, denyut nadi, pernapasan, dan suhu", "url": "https://drive.google.com/file/d/1-pWgMJBLwlPGAHN3EXynpB9drUA3wUWP/view"},
-    {"title": "Student Book I.1 – bagian teknik dasar pemeriksaan fisik (inspeksi, palpasi, perkusi)", "url": "https://drive.google.com/file/d/1nw752OyAt2Yxmv7JtqVElEri_2WOHvX4/view"}
+    {
+      "title": "Ceklis OSCE Fase I Station 2 – Pemeriksaan Paru (2024), termasuk glosarium",
+      "url": "https://drive.google.com/file/d/1znwJaZ9TqCKcgnj6UWcsbDMi6t4K5LmU/view"
+    },
+    {
+      "title": "Checklist OSCE Fase 1 Station 2 – IPM 2 – Pemeriksaan Paru (2021)",
+      "url": "https://drive.google.com/file/d/19QDonr4rrAZZNarYZ_vUT8cAbcTT1MSH/view"
+    },
+    {
+      "title": "Panduan Praktik Klinis (Keterampilan Klinis) – bagian pemeriksaan tekanan darah, denyut nadi, pernapasan, dan suhu",
+      "url": "https://drive.google.com/file/d/1-pWgMJBLwlPGAHN3EXynpB9drUA3wUWP/view"
+    },
+    {
+      "title": "Student Book I.1 – bagian teknik dasar pemeriksaan fisik (inspeksi, palpasi, perkusi)",
+      "url": "https://drive.google.com/file/d/1nw752OyAt2Yxmv7JtqVElEri_2WOHvX4/view"
+    }
   ],
   "pretest": [
     {
@@ -70,7 +82,12 @@
     {
       "id": "q6",
       "question": "Bunyi perkusi normal di atas lapang paru adalah …",
-      "options": ["Sonor", "Redup", "Pekak", "Timpani"],
+      "options": [
+        "Sonor",
+        "Redup",
+        "Pekak",
+        "Timpani"
+      ],
       "answer": 0,
       "explanation": "Jaringan paru yang berisi udara memberi bunyi sonor. Redup/pekak normal hanya di atas organ padat seperti jantung dan hati; timpani normal di atas lambung."
     },
@@ -326,9 +343,37 @@
           "narration": "Anda masuk ke ruang periksa. Pasien duduk di kursi samping tempat tidur periksa.",
           "patient": "“Selamat pagi, Dok.”",
           "choices": [
-            {"id": "a", "text": "Mencuci tangan, mengucapkan salam, memperkenalkan diri, lalu menanyakan dan mengonfirmasi nama serta usia pasien.", "feedback": "Tepat. Cuci tangan sebelum pemeriksaan dan GREET (salam, perkenalan, konfirmasi identitas) adalah item pertama yang dinilai.", "scores": {"komunikasi": 2, "urutan": 2}, "next": "s2", "best": true},
-            {"id": "b", "text": "Langsung meminta pasien membuka baju karena waktu ujian terbatas.", "feedback": "Kurang tepat. Tanpa salam, perkenalan, konfirmasi identitas, dan cuci tangan, beberapa item komunikasi dan profesionalisme hilang. Mulailah dengan cuci tangan dan GREET.", "scores": {"komunikasi": 0, "urutan": 0}, "next": "s2"},
-            {"id": "c", "text": "Mengucapkan salam dan memperkenalkan diri, tetapi tidak mencuci tangan dan tidak menanyakan identitas.", "feedback": "Belum lengkap. Salam sudah baik, tetapi identitas pasien perlu dikonfirmasi dan cuci tangan sebelum pemeriksaan termasuk item profesionalisme.", "scores": {"komunikasi": 1, "urutan": 1}, "next": "s2"}
+            {
+              "id": "b",
+              "text": "Langsung meminta pasien membuka baju karena waktu ujian terbatas.",
+              "feedback": "Kurang tepat. Tanpa salam, perkenalan, konfirmasi identitas, dan cuci tangan, beberapa item komunikasi dan profesionalisme hilang. Mulailah dengan cuci tangan dan GREET.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Mencuci tangan, mengucapkan salam, memperkenalkan diri, lalu menanyakan dan mengonfirmasi nama serta usia pasien.",
+              "feedback": "Tepat. Cuci tangan sebelum pemeriksaan dan GREET (salam, perkenalan, konfirmasi identitas) adalah item pertama yang dinilai.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Mengucapkan salam dan memperkenalkan diri, tetapi tidak mencuci tangan dan tidak menanyakan identitas.",
+              "feedback": "Belum lengkap. Salam sudah baik, tetapi identitas pasien perlu dikonfirmasi dan cuci tangan sebelum pemeriksaan termasuk item profesionalisme.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1
+              },
+              "next": "s2"
+            }
           ]
         },
         {
@@ -337,9 +382,37 @@
           "narration": "Identitas pasien sudah dikonfirmasi. Anda akan memulai pemeriksaan.",
           "patient": "“Saya mau diperiksa apa saja, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Saya akan memeriksa tensi, nadi, napas, dan suhu, lalu memeriksa paru dengan melihat, meraba, mengetuk, dan mendengarkan dada bagian depan. Bajunya perlu dibuka sebagian. Apakah Bapak bersedia?” Lalu mempersilakan pasien duduk nyaman di tempat periksa.", "feedback": "Tepat. Tujuan dan langkah dijelaskan dengan bahasa awam, izin diminta, dan pasien diposisikan dengan nyaman.", "scores": {"komunikasi": 2, "urutan": 2}, "next": "s3", "best": true},
-            {"id": "b", "text": "“Pemeriksaan standar saja, Pak.” lalu langsung mulai.", "feedback": "Kurang tepat. Pasien berhak tahu apa yang akan dilakukan, dan izin harus diminta sebelum pemeriksaan.", "scores": {"komunikasi": 0, "urutan": 1}, "next": "s3"},
-            {"id": "c", "text": "Menjelaskan dengan istilah “inspeksi, palpasi, perkusi, auskultasi” tanpa menanyakan kesediaan pasien.", "feedback": "Belum tepat. Penjelasan perlu memakai bahasa pasien dan diakhiri dengan meminta izin.", "scores": {"komunikasi": 1, "urutan": 1}, "next": "s3"}
+            {
+              "id": "b",
+              "text": "“Pemeriksaan standar saja, Pak.” lalu langsung mulai.",
+              "feedback": "Kurang tepat. Pasien berhak tahu apa yang akan dilakukan, dan izin harus diminta sebelum pemeriksaan.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s3"
+            },
+            {
+              "id": "c",
+              "text": "Menjelaskan dengan istilah “inspeksi, palpasi, perkusi, auskultasi” tanpa menanyakan kesediaan pasien.",
+              "feedback": "Belum tepat. Penjelasan perlu memakai bahasa pasien dan diakhiri dengan meminta izin.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1
+              },
+              "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "“Saya akan memeriksa tensi, nadi, napas, dan suhu, lalu memeriksa paru dengan melihat, meraba, mengetuk, dan mendengarkan dada bagian depan. Bajunya perlu dibuka sebagian. Apakah Bapak bersedia?” Lalu mempersilakan pasien duduk nyaman di tempat periksa.",
+              "feedback": "Tepat. Tujuan dan langkah dijelaskan dengan bahasa awam, izin diminta, dan pasien diposisikan dengan nyaman.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s3",
+              "best": true
+            }
           ]
         },
         {
@@ -348,9 +421,37 @@
           "narration": "Lengan kanan pasien sudah bebas dari pakaian. Tensimeter raksa dan stetoskop tersedia.",
           "patient": "“Silakan, Dok.”",
           "choices": [
-            {"id": "a", "text": "Meraba a. brachialis, memasang manset dengan tanda arteri di atasnya, meraba a. radialis sambil memompa sampai nadi hilang, mengempiskan manset, lalu memompa sampai sistolik palpatoir + 30 mmHg dan menurunkan perlahan sambil mendengarkan dengan stetoskop di atas a. brachialis.", "feedback": "Tepat. Sistolik palpatoir diukur dulu, lalu auskultasi dimulai dari +30 mmHg. Hasil: 116/76 mmHg. Jangan lupa lepas manset dan rapikan alat.", "scores": {"teknik": 2, "urutan": 2}, "next": "s4", "best": true},
-            {"id": "b", "text": "Memasang manset, langsung memompa sampai 200 mmHg, lalu mendengarkan dengan stetoskop.", "feedback": "Kurang tepat. Tanpa sistolik palpatoir, tekanan pompa ditebak — bisa terlalu tinggi (tidak nyaman) atau terlalu rendah (sistolik terlewat). Glosarium meminta palpasi dulu, lalu +30 mmHg.", "scores": {"teknik": 0, "urutan": 1}, "next": "s4"},
-            {"id": "c", "text": "Menyelipkan stetoskop di bawah manset lalu memompa dan mengempiskan dengan cepat.", "feedback": "Kurang tepat. Stetoskop diletakkan di atas a. brachialis di luar manset, dan tekanan diturunkan perlahan agar bunyi Korotkoff sistolik dan diastolik dapat dikenali.", "scores": {"teknik": 0, "urutan": 0}, "next": "s4"}
+            {
+              "id": "a",
+              "text": "Meraba a. brachialis, memasang manset dengan tanda arteri di atasnya, meraba a. radialis sambil memompa sampai nadi hilang, mengempiskan manset, lalu memompa sampai sistolik palpatoir + 30 mmHg dan menurunkan perlahan sambil mendengarkan dengan stetoskop di atas a. brachialis.",
+              "feedback": "Tepat. Sistolik palpatoir diukur dulu, lalu auskultasi dimulai dari +30 mmHg. Hasil: 116/76 mmHg. Jangan lupa lepas manset dan rapikan alat.",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s4",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Memasang manset, langsung memompa sampai 200 mmHg, lalu mendengarkan dengan stetoskop.",
+              "feedback": "Kurang tepat. Tanpa sistolik palpatoir, tekanan pompa ditebak — bisa terlalu tinggi (tidak nyaman) atau terlalu rendah (sistolik terlewat). Glosarium meminta palpasi dulu, lalu +30 mmHg.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s4"
+            },
+            {
+              "id": "c",
+              "text": "Menyelipkan stetoskop di bawah manset lalu memompa dan mengempiskan dengan cepat.",
+              "feedback": "Kurang tepat. Stetoskop diletakkan di atas a. brachialis di luar manset, dan tekanan diturunkan perlahan agar bunyi Korotkoff sistolik dan diastolik dapat dikenali.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 0
+              },
+              "next": "s4"
+            }
           ]
         },
         {
@@ -359,9 +460,37 @@
           "narration": "Termometer aksila sudah Anda pasang. Sekarang Anda menghitung nadi dan napas.",
           "patient": "“Masih lama, Dok?”",
           "choices": [
-            {"id": "a", "text": "Meraba a. radialis kedua tangan dengan jari telunjuk dan tengah, menilai keteraturan, menghitung 30 detik dikali 2; lalu tetap memegang pergelangan tangan sambil mengamati gerak dada-perut dan menghitung napas 30 detik dikali 2.", "feedback": "Tepat. Nadi 76 x/menit reguler, napas 16 x/menit, suhu 36,7 °C — semuanya dalam batas normal. Mengalihkan perhatian membuat napas pasien tetap alami.", "scores": {"teknik": 2, "urutan": 2}, "next": "s5", "best": true},
-            {"id": "b", "text": "Meraba nadi dengan ibu jari selama 10 detik lalu dikali 6.", "feedback": "Kurang tepat. Ibu jari punya denyut sendiri sehingga bisa terhitung keliru, dan 10 detik terlalu singkat. Gunakan telunjuk dan jari tengah, 30 detik × 2 bila reguler.", "scores": {"teknik": 0, "urutan": 1}, "next": "s5"},
-            {"id": "c", "text": "Berkata, “Sekarang saya hitung napas Bapak, tolong bernapas biasa,” lalu menghitung 30 detik.", "feedback": "Kurang tepat. Pasien yang tahu napasnya dihitung cenderung mengubah pola napas. Alihkan perhatiannya, misalnya sambil tetap memegang pergelangan tangan.", "scores": {"teknik": 1, "urutan": 1}, "next": "s5"}
+            {
+              "id": "b",
+              "text": "Meraba nadi dengan ibu jari selama 10 detik lalu dikali 6.",
+              "feedback": "Kurang tepat. Ibu jari punya denyut sendiri sehingga bisa terhitung keliru, dan 10 detik terlalu singkat. Gunakan telunjuk dan jari tengah, 30 detik × 2 bila reguler.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s5"
+            },
+            {
+              "id": "c",
+              "text": "Berkata, “Sekarang saya hitung napas Bapak, tolong bernapas biasa,” lalu menghitung 30 detik.",
+              "feedback": "Kurang tepat. Pasien yang tahu napasnya dihitung cenderung mengubah pola napas. Alihkan perhatiannya, misalnya sambil tetap memegang pergelangan tangan.",
+              "scores": {
+                "teknik": 1,
+                "urutan": 1
+              },
+              "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Meraba a. radialis kedua tangan dengan jari telunjuk dan tengah, menilai keteraturan, menghitung 30 detik dikali 2; lalu tetap memegang pergelangan tangan sambil mengamati gerak dada-perut dan menghitung napas 30 detik dikali 2.",
+              "feedback": "Tepat. Nadi 76 x/menit reguler, napas 16 x/menit, suhu 36,7 °C — semuanya dalam batas normal. Mengalihkan perhatian membuat napas pasien tetap alami.",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s5",
+              "best": true
+            }
           ]
         },
         {
@@ -370,9 +499,37 @@
           "narration": "Dada pasien terbuka. Dari depan dan samping, bentuk dada tampak normal, simetris, gerak napas sama kanan-kiri, tanpa kelainan kulit. Anda lanjut ke palpasi.",
           "patient": "“Saya cuma duduk saja, Dok?”",
           "choices": [
-            {"id": "a", "text": "Meraba dinding dada mencari nyeri tekan, menilai pengembangan dengan ibu jari di tepi lengkung iga saat napas dalam, lalu menilai fremitus dengan sisi telapak tangan pada titik simetris sambil pasien mengucapkan “tujuh puluh tujuh”.", "feedback": "Tepat. Ketiga komponen palpasi checklist (nyeri tekan, pengembangan, fremitus) dilakukan dan dibandingkan kanan-kiri. Hasil: tidak ada nyeri tekan, pengembangan simetris, fremitus sama kuat.", "scores": {"teknik": 2, "interpretasi": 2}, "next": "s6", "best": true},
-            {"id": "b", "text": "Menilai fremitus hanya pada dada kanan karena pasien tidak punya keluhan.", "feedback": "Kurang tepat. Fremitus hanya bermakna bila dibandingkan dengan titik simetris di sisi lain. Nyeri tekan dan pengembangan paru juga belum dinilai.", "scores": {"teknik": 0, "interpretasi": 0}, "next": "s6"},
-            {"id": "c", "text": "Menilai pengembangan dada saja, lalu langsung ke perkusi.", "feedback": "Belum lengkap. Nyeri tekan dan fremitus taktil juga termasuk item palpasi pada checklist.", "scores": {"teknik": 1, "interpretasi": 1}, "next": "s6"}
+            {
+              "id": "b",
+              "text": "Menilai fremitus hanya pada dada kanan karena pasien tidak punya keluhan.",
+              "feedback": "Kurang tepat. Fremitus hanya bermakna bila dibandingkan dengan titik simetris di sisi lain. Nyeri tekan dan pengembangan paru juga belum dinilai.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Meraba dinding dada mencari nyeri tekan, menilai pengembangan dengan ibu jari di tepi lengkung iga saat napas dalam, lalu menilai fremitus dengan sisi telapak tangan pada titik simetris sambil pasien mengucapkan “tujuh puluh tujuh”.",
+              "feedback": "Tepat. Ketiga komponen palpasi checklist (nyeri tekan, pengembangan, fremitus) dilakukan dan dibandingkan kanan-kiri. Hasil: tidak ada nyeri tekan, pengembangan simetris, fremitus sama kuat.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Menilai pengembangan dada saja, lalu langsung ke perkusi.",
+              "feedback": "Belum lengkap. Nyeri tekan dan fremitus taktil juga termasuk item palpasi pada checklist.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 1
+              },
+              "next": "s6"
+            }
           ]
         },
         {
@@ -381,9 +538,37 @@
           "narration": "Anda bersiap melakukan perkusi dada anterior.",
           "patient": "“Diketuk-ketuk ya, Dok?”",
           "choices": [
-            {"id": "a", "text": "Menjelaskan singkat, lalu memperkusi mulai dari daerah di atas klavikula (apeks) kanan dan kiri, turun per sela iga dengan pleksimeter rapat di sela iga, membandingkan titik simetris; kemudian menilai batas paru-hati kanan saat napas biasa dan saat napas dalam ditahan.", "feedback": "Tepat. Apeks tidak terlewat, perkusi dilakukan di sela iga dan dibandingkan kanan-kiri. Hasil: sonor di seluruh lapang paru, redup di area jantung dan hati, batas paru-hati turun saat inspirasi dalam.", "scores": {"teknik": 2, "interpretasi": 2}, "next": "s7", "best": true},
-            {"id": "b", "text": "Memulai perkusi dari sela iga ke-3 ke bawah di sisi kanan, lalu baru di sisi kiri.", "feedback": "Kurang tepat. Glosarium menekankan ketepatan titik perkusi untuk apeks, dan perkusi harus dibandingkan kanan-kiri secara bergantian, bukan satu sisi lalu sisi lain.", "scores": {"teknik": 0, "interpretasi": 1}, "next": "s7"},
-            {"id": "c", "text": "Memperkusi dengan pleksimeter di atas tulang iga karena lebih mudah dirasakan.", "feedback": "Kurang tepat. Tulang meredam bunyi sehingga hasil tampak lebih redup dari sebenarnya. Letakkan pleksimeter rapat di sela iga.", "scores": {"teknik": 0, "interpretasi": 0}, "next": "s7"}
+            {
+              "id": "a",
+              "text": "Menjelaskan singkat, lalu memperkusi mulai dari daerah di atas klavikula (apeks) kanan dan kiri, turun per sela iga dengan pleksimeter rapat di sela iga, membandingkan titik simetris; kemudian menilai batas paru-hati kanan saat napas biasa dan saat napas dalam ditahan.",
+              "feedback": "Tepat. Apeks tidak terlewat, perkusi dilakukan di sela iga dan dibandingkan kanan-kiri. Hasil: sonor di seluruh lapang paru, redup di area jantung dan hati, batas paru-hati turun saat inspirasi dalam.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s7",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Memulai perkusi dari sela iga ke-3 ke bawah di sisi kanan, lalu baru di sisi kiri.",
+              "feedback": "Kurang tepat. Glosarium menekankan ketepatan titik perkusi untuk apeks, dan perkusi harus dibandingkan kanan-kiri secara bergantian, bukan satu sisi lalu sisi lain.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s7"
+            },
+            {
+              "id": "c",
+              "text": "Memperkusi dengan pleksimeter di atas tulang iga karena lebih mudah dirasakan.",
+              "feedback": "Kurang tepat. Tulang meredam bunyi sehingga hasil tampak lebih redup dari sebenarnya. Letakkan pleksimeter rapat di sela iga.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s7"
+            }
           ]
         },
         {
@@ -392,9 +577,37 @@
           "narration": "Anda mengambil stetoskop.",
           "patient": "“Napasnya bagaimana, Dok?”",
           "choices": [
-            {"id": "a", "text": "Menggosok diafragma stetoskop di telapak tangan, meminta pasien bernapas lewat mulut sedikit lebih dalam, lalu mendengarkan dari apeks ke bawah, minimal satu siklus napas per titik, membandingkan kanan-kiri.", "feedback": "Tepat. Stetoskop hangat (item kenyamanan), teknik dan urutan benar. Hasil: vesikuler kanan = kiri, tanpa ronkhi dan wheezing.", "scores": {"teknik": 2, "komunikasi": 2}, "next": "s8", "best": true},
-            {"id": "b", "text": "Mendengarkan dari atas baju pasien agar pasien tidak kedinginan.", "feedback": "Kurang tepat. Kain menimbulkan bunyi gesekan dan meredam suara napas. Tempel langsung di kulit dan hangatkan stetoskop dahulu.", "scores": {"teknik": 0, "komunikasi": 1}, "next": "s8"},
-            {"id": "c", "text": "Mendengarkan di dua titik saja (kanan atas dan kiri bawah) dengan stetoskop dingin.", "feedback": "Kurang tepat. Titik yang dibandingkan harus simetris dan mencakup apeks sampai bawah. Stetoskop dingin juga mengurangi nilai kenyamanan pasien.", "scores": {"teknik": 0, "komunikasi": 0}, "next": "s8"}
+            {
+              "id": "b",
+              "text": "Mendengarkan dari atas baju pasien agar pasien tidak kedinginan.",
+              "feedback": "Kurang tepat. Kain menimbulkan bunyi gesekan dan meredam suara napas. Tempel langsung di kulit dan hangatkan stetoskop dahulu.",
+              "scores": {
+                "teknik": 0,
+                "komunikasi": 1
+              },
+              "next": "s8"
+            },
+            {
+              "id": "c",
+              "text": "Mendengarkan di dua titik saja (kanan atas dan kiri bawah) dengan stetoskop dingin.",
+              "feedback": "Kurang tepat. Titik yang dibandingkan harus simetris dan mencakup apeks sampai bawah. Stetoskop dingin juga mengurangi nilai kenyamanan pasien.",
+              "scores": {
+                "teknik": 0,
+                "komunikasi": 0
+              },
+              "next": "s8"
+            },
+            {
+              "id": "a",
+              "text": "Menggosok diafragma stetoskop di telapak tangan, meminta pasien bernapas lewat mulut sedikit lebih dalam, lalu mendengarkan dari apeks ke bawah, minimal satu siklus napas per titik, membandingkan kanan-kiri.",
+              "feedback": "Tepat. Stetoskop hangat (item kenyamanan), teknik dan urutan benar. Hasil: vesikuler kanan = kiri, tanpa ronkhi dan wheezing.",
+              "scores": {
+                "teknik": 2,
+                "komunikasi": 2
+              },
+              "next": "s8",
+              "best": true
+            }
           ]
         },
         {
@@ -403,9 +616,37 @@
           "narration": "Pemeriksaan selesai. Pasien sudah merapikan bajunya.",
           "patient": "“Jadi bagaimana hasilnya, Dok?”",
           "choices": [
-            {"id": "a", "text": "Mencuci tangan, lalu: “Tensi, nadi, napas, dan suhu Bapak normal. Paru-paru Bapak mengembang sama kanan-kiri dan suara napasnya bersih. Supaya tetap sehat, rutin cek kesehatan, tetap tidak merokok, olahraga teratur, makan seimbang, cukup istirahat, dan kelola stres. Ada yang ingin ditanyakan?”", "feedback": "Tepat. Cuci tangan setelah pemeriksaan, hasil disampaikan dengan bahasa pasien, dan edukasi sesuai checklist diberikan.", "scores": {"komunikasi": 2, "interpretasi": 2}, "next": null, "best": true},
-            {"id": "b", "text": "“Vesikuler kanan-kiri, sonor, fremitus simetris, tanda vital dalam batas normal.”", "feedback": "Kurang tepat. Isinya benar, tetapi pasien tidak memahami istilah medis. Edukasi dan cuci tangan juga terlewat.", "scores": {"komunikasi": 0, "interpretasi": 2}, "next": null},
-            {"id": "c", "text": "“Semuanya baik, Pak. Silakan pulang.”", "feedback": "Belum cukup. Hasil perlu disimpulkan sedikit lebih jelas, diikuti edukasi sederhana dan kesempatan bertanya, serta cuci tangan setelah pemeriksaan.", "scores": {"komunikasi": 1, "interpretasi": 1}, "next": null}
+            {
+              "id": "a",
+              "text": "Mencuci tangan, lalu: “Tensi, nadi, napas, dan suhu Bapak normal. Paru-paru Bapak mengembang sama kanan-kiri dan suara napasnya bersih. Supaya tetap sehat, rutin cek kesehatan, tetap tidak merokok, olahraga teratur, makan seimbang, cukup istirahat, dan kelola stres. Ada yang ingin ditanyakan?”",
+              "feedback": "Tepat. Cuci tangan setelah pemeriksaan, hasil disampaikan dengan bahasa pasien, dan edukasi sesuai checklist diberikan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "“Vesikuler kanan-kiri, sonor, fremitus simetris, tanda vital dalam batas normal.”",
+              "feedback": "Kurang tepat. Isinya benar, tetapi pasien tidak memahami istilah medis. Edukasi dan cuci tangan juga terlewat.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 2
+              },
+              "next": null
+            },
+            {
+              "id": "c",
+              "text": "“Semuanya baik, Pak. Silakan pulang.”",
+              "feedback": "Belum cukup. Hasil perlu disimpulkan sedikit lebih jelas, diikuti edukasi sederhana dan kesempatan bertanya, serta cuci tangan setelah pemeriksaan.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 1
+              },
+              "next": null
+            }
           ]
         }
       ]
@@ -422,9 +663,37 @@
           "narration": "Pasien duduk agak membungkuk dan tampak sedikit sesak saat berbicara.",
           "patient": "“Dok, saya agak sesak kalau tiduran.”",
           "choices": [
-            {"id": "a", "text": "Mencuci tangan, salam, memperkenalkan diri, mengonfirmasi identitas, menjelaskan pemeriksaan dan meminta izin, lalu memeriksa pasien dalam posisi duduk yang nyaman baginya dengan privasi dijaga.", "feedback": "Tepat. GREET dan consent dilakukan, dan posisi dipilih dengan mempertimbangkan kenyamanan pasien yang sesak (checklist item 2). Dada anterior bisa diperiksa dalam posisi duduk.", "scores": {"komunikasi": 2, "urutan": 2}, "next": "s2", "best": true},
-            {"id": "b", "text": "Meminta pasien berbaring datar karena pemeriksaan paru anterior “harus” telentang.", "feedback": "Kurang tepat. Pasien mengatakan lebih sesak saat berbaring. Posisi harus mempertimbangkan kenyamanan; posisi duduk tetap memungkinkan pemeriksaan anterior.", "scores": {"komunikasi": 0, "urutan": 1}, "next": "s2"},
-            {"id": "c", "text": "Langsung mengukur tekanan darah tanpa memperkenalkan diri karena pasien tampak sesak.", "feedback": "Kurang tepat. Pasien tidak dalam kondisi gawat; salam, perkenalan, identitas, cuci tangan, dan izin tetap perlu dilakukan dengan singkat.", "scores": {"komunikasi": 0, "urutan": 0}, "next": "s2"}
+            {
+              "id": "b",
+              "text": "Meminta pasien berbaring datar karena pemeriksaan paru anterior “harus” telentang.",
+              "feedback": "Kurang tepat. Pasien mengatakan lebih sesak saat berbaring. Posisi harus mempertimbangkan kenyamanan; posisi duduk tetap memungkinkan pemeriksaan anterior.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Mencuci tangan, salam, memperkenalkan diri, mengonfirmasi identitas, menjelaskan pemeriksaan dan meminta izin, lalu memeriksa pasien dalam posisi duduk yang nyaman baginya dengan privasi dijaga.",
+              "feedback": "Tepat. GREET dan consent dilakukan, dan posisi dipilih dengan mempertimbangkan kenyamanan pasien yang sesak (checklist item 2). Dada anterior bisa diperiksa dalam posisi duduk.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Langsung mengukur tekanan darah tanpa memperkenalkan diri karena pasien tampak sesak.",
+              "feedback": "Kurang tepat. Pasien tidak dalam kondisi gawat; salam, perkenalan, identitas, cuci tangan, dan izin tetap perlu dilakukan dengan singkat.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            }
           ]
         },
         {
@@ -433,9 +702,37 @@
           "narration": "Tekanan darah 118/78 mmHg, nadi 96 x/menit reguler, suhu aksila 36,8 °C. Sambil tetap memegang pergelangan tangan pasien, Anda menghitung napas: 12 kali dalam 30 detik, teratur.",
           "patient": "“Bagaimana, Dok?”",
           "choices": [
-            {"id": "a", "text": "Mencatat laju napas 24 x/menit, lebih cepat dari batas normal dewasa (takipnea), dan menandainya sebagai temuan yang perlu diperhatikan saat memeriksa paru.", "feedback": "Tepat. 12 × 2 = 24 x/menit; ini di atas kisaran normal dewasa yang umum dipakai (12–20 x/menit) dan sesuai dengan keluhan sesak.", "scores": {"interpretasi": 2, "teknik": 2}, "next": "s3", "best": true},
-            {"id": "b", "text": "Mencatat laju napas 12 x/menit dan menganggapnya normal.", "feedback": "Kurang tepat. Hitungan 30 detik harus dikali 2, sehingga laju napas 24 x/menit — lebih cepat dari normal.", "scores": {"interpretasi": 0, "teknik": 1}, "next": "s3"},
-            {"id": "c", "text": "Mengulang hitungan napas selama 10 detik dan mengalikan 6 agar lebih cepat.", "feedback": "Kurang tepat. Hitungan 10 detik kurang akurat. Hitungan 30 detik × 2 yang sudah dilakukan sudah sesuai glosarium; yang perlu adalah menginterpretasikannya.", "scores": {"interpretasi": 0, "teknik": 0}, "next": "s3"}
+            {
+              "id": "a",
+              "text": "Mencatat laju napas 24 x/menit, lebih cepat dari batas normal dewasa (takipnea), dan menandainya sebagai temuan yang perlu diperhatikan saat memeriksa paru.",
+              "feedback": "Tepat. 12 × 2 = 24 x/menit; ini di atas kisaran normal dewasa yang umum dipakai (12–20 x/menit) dan sesuai dengan keluhan sesak.",
+              "scores": {
+                "interpretasi": 2,
+                "teknik": 2
+              },
+              "next": "s3",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Mencatat laju napas 12 x/menit dan menganggapnya normal.",
+              "feedback": "Kurang tepat. Hitungan 30 detik harus dikali 2, sehingga laju napas 24 x/menit — lebih cepat dari normal.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s3"
+            },
+            {
+              "id": "c",
+              "text": "Mengulang hitungan napas selama 10 detik dan mengalikan 6 agar lebih cepat.",
+              "feedback": "Kurang tepat. Hitungan 10 detik kurang akurat. Hitungan 30 detik × 2 yang sudah dilakukan sudah sesuai glosarium; yang perlu adalah menginterpretasikannya.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 0
+              },
+              "next": "s3"
+            }
           ]
         },
         {
@@ -444,9 +741,37 @@
           "narration": "Dari depan, bentuk dada tampak simetris saat diam dan kulit tidak tampak kelainan. Saat pasien bernapas, dada kanan bagian bawah tampak bergerak lebih sedikit dibanding kiri.",
           "patient": "“Kenapa dilihat lama, Dok?”",
           "choices": [
-            {"id": "a", "text": "Menjelaskan singkat bahwa Anda melihat gerak napas, lalu mencatat: dada simetris statis, tetapi gerak dada kanan bawah tertinggal (asimetris dinamis), kulit normal.", "feedback": "Tepat. Membedakan simetrisitas statis dan dinamis penting; sisi yang tertinggal menunjukkan sisi yang perlu diperhatikan pada palpasi, perkusi, dan auskultasi.", "scores": {"interpretasi": 2, "komunikasi": 2}, "next": "s4", "best": true},
-            {"id": "b", "text": "Mencatat “dada simetris” karena bentuknya saat diam sama kanan dan kiri.", "feedback": "Kurang tepat. Inspeksi dinamis (saat bernapas) menunjukkan sisi kanan bawah tertinggal. Simetrisitas dinilai saat diam dan saat bernapas.", "scores": {"interpretasi": 0, "komunikasi": 1}, "next": "s4"},
-            {"id": "c", "text": "Diam saja dan langsung lanjut ke palpasi tanpa mencatat temuan.", "feedback": "Kurang tepat. Temuan inspeksi perlu dicatat dan pertanyaan pasien sebaiknya dijawab singkat.", "scores": {"interpretasi": 0, "komunikasi": 0}, "next": "s4"}
+            {
+              "id": "b",
+              "text": "Mencatat “dada simetris” karena bentuknya saat diam sama kanan dan kiri.",
+              "feedback": "Kurang tepat. Inspeksi dinamis (saat bernapas) menunjukkan sisi kanan bawah tertinggal. Simetrisitas dinilai saat diam dan saat bernapas.",
+              "scores": {
+                "interpretasi": 0,
+                "komunikasi": 1
+              },
+              "next": "s4"
+            },
+            {
+              "id": "c",
+              "text": "Diam saja dan langsung lanjut ke palpasi tanpa mencatat temuan.",
+              "feedback": "Kurang tepat. Temuan inspeksi perlu dicatat dan pertanyaan pasien sebaiknya dijawab singkat.",
+              "scores": {
+                "interpretasi": 0,
+                "komunikasi": 0
+              },
+              "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Menjelaskan singkat bahwa Anda melihat gerak napas, lalu mencatat: dada simetris statis, tetapi gerak dada kanan bawah tertinggal (asimetris dinamis), kulit normal.",
+              "feedback": "Tepat. Membedakan simetrisitas statis dan dinamis penting; sisi yang tertinggal menunjukkan sisi yang perlu diperhatikan pada palpasi, perkusi, dan auskultasi.",
+              "scores": {
+                "interpretasi": 2,
+                "komunikasi": 2
+              },
+              "next": "s4",
+              "best": true
+            }
           ]
         },
         {
@@ -455,9 +780,37 @@
           "narration": "Tidak ada nyeri tekan. Saat napas dalam, ibu jari kanan bergerak lebih sedikit daripada ibu jari kiri. Saat pasien mengucapkan “tujuh puluh tujuh”, getaran di dada kanan bawah teraba lebih lemah dibandingkan titik yang sama di kiri; di bagian atas getaran sama kuat.",
           "patient": "“Tujuh puluh tujuh… tujuh puluh tujuh…”",
           "choices": [
-            {"id": "a", "text": "Mencatat: tidak ada nyeri tekan, pengembangan dada kanan tertinggal, fremitus taktil menurun di kanan bawah.", "feedback": "Tepat. Fremitus menurun berarti ada sesuatu yang meredam getaran suara antara paru dan dinding dada, misalnya cairan atau udara di rongga pleura.", "scores": {"interpretasi": 2, "teknik": 2}, "next": "s5", "best": true},
-            {"id": "b", "text": "Mencatat fremitus meningkat di kanan bawah karena sisi itu bermasalah.", "feedback": "Kurang tepat. Getaran yang teraba lebih lemah berarti fremitus menurun. Fremitus meningkat lebih khas untuk konsolidasi (paru menjadi padat).", "scores": {"interpretasi": 0, "teknik": 1}, "next": "s5"},
-            {"id": "c", "text": "Menganggap perbedaan getaran tidak bermakna dan mencatat fremitus normal.", "feedback": "Kurang tepat. Perbedaan kanan-kiri pada titik simetris justru inti pemeriksaan fremitus dan harus dicatat.", "scores": {"interpretasi": 0, "teknik": 1}, "next": "s5"}
+            {
+              "id": "a",
+              "text": "Mencatat: tidak ada nyeri tekan, pengembangan dada kanan tertinggal, fremitus taktil menurun di kanan bawah.",
+              "feedback": "Tepat. Fremitus menurun berarti ada sesuatu yang meredam getaran suara antara paru dan dinding dada, misalnya cairan atau udara di rongga pleura.",
+              "scores": {
+                "interpretasi": 2,
+                "teknik": 2
+              },
+              "next": "s5",
+              "best": true
+            },
+            {
+              "id": "b",
+              "text": "Mencatat fremitus meningkat di kanan bawah karena sisi itu bermasalah.",
+              "feedback": "Kurang tepat. Getaran yang teraba lebih lemah berarti fremitus menurun. Fremitus meningkat lebih khas untuk konsolidasi (paru menjadi padat).",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s5"
+            },
+            {
+              "id": "c",
+              "text": "Menganggap perbedaan getaran tidak bermakna dan mencatat fremitus normal.",
+              "feedback": "Kurang tepat. Perbedaan kanan-kiri pada titik simetris justru inti pemeriksaan fremitus dan harus dicatat.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s5"
+            }
           ]
         },
         {
@@ -466,9 +819,37 @@
           "narration": "Apeks kanan dan kiri sonor. Di sisi kiri, lapang paru sonor sampai ke bawah (kecuali area jantung). Di sisi kanan, bunyi berubah menjadi redup mulai sekitar sela iga ke-4 dan meluas ke samping sampai daerah ketiak — lebih tinggi daripada batas hati yang biasa; titik setinggi itu di kiri sonor.",
           "patient": "“Ada apa, Dok?”",
           "choices": [
-            {"id": "a", "text": "Mencatat redup di lapang paru kanan bawah yang seharusnya sonor, dan menjawab pasien bahwa pemeriksaan belum selesai dan hasilnya akan dijelaskan sesudahnya.", "feedback": "Tepat. Redup yang lebih tinggi dari batas hati dan meluas ke samping, sementara titik simetris di kiri sonor, bukan redup hati yang normal. Pasien diberi jawaban yang menenangkan.", "scores": {"interpretasi": 2, "komunikasi": 2}, "next": "s6", "best": true},
-            {"id": "b", "text": "Menganggap redup tersebut normal karena di kanan bawah memang ada hati.", "feedback": "Kurang tepat. Redup hati normal ada di kanan bawah, tetapi di sini redup mulai lebih tinggi, meluas ke samping, dan disertai fremitus menurun — bandingkan selalu dengan titik simetris di kiri.", "scores": {"interpretasi": 0, "komunikasi": 1}, "next": "s6"},
-            {"id": "c", "text": "Berkata, “Wah, paru Ibu sepertinya berisi cairan banyak,” lalu melanjutkan pemeriksaan.", "feedback": "Kurang tepat. Kesimpulan disampaikan setelah pemeriksaan selesai dan dengan kata-kata yang tidak menakutkan. Temuan perkusi saja belum cukup untuk kesimpulan.", "scores": {"interpretasi": 1, "komunikasi": 0}, "next": "s6"}
+            {
+              "id": "b",
+              "text": "Menganggap redup tersebut normal karena di kanan bawah memang ada hati.",
+              "feedback": "Kurang tepat. Redup hati normal ada di kanan bawah, tetapi di sini redup mulai lebih tinggi, meluas ke samping, dan disertai fremitus menurun — bandingkan selalu dengan titik simetris di kiri.",
+              "scores": {
+                "interpretasi": 0,
+                "komunikasi": 1
+              },
+              "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Mencatat redup di lapang paru kanan bawah yang seharusnya sonor, dan menjawab pasien bahwa pemeriksaan belum selesai dan hasilnya akan dijelaskan sesudahnya.",
+              "feedback": "Tepat. Redup yang lebih tinggi dari batas hati dan meluas ke samping, sementara titik simetris di kiri sonor, bukan redup hati yang normal. Pasien diberi jawaban yang menenangkan.",
+              "scores": {
+                "interpretasi": 2,
+                "komunikasi": 2
+              },
+              "next": "s6",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Berkata, “Wah, paru Ibu sepertinya berisi cairan banyak,” lalu melanjutkan pemeriksaan.",
+              "feedback": "Kurang tepat. Kesimpulan disampaikan setelah pemeriksaan selesai dan dengan kata-kata yang tidak menakutkan. Temuan perkusi saja belum cukup untuk kesimpulan.",
+              "scores": {
+                "interpretasi": 1,
+                "komunikasi": 0
+              },
+              "next": "s6"
+            }
           ]
         },
         {
@@ -477,9 +858,37 @@
           "narration": "Dengan stetoskop yang sudah dihangatkan, Anda mendengarkan dari apeks ke bawah. Suara napas vesikuler di kiri dan di kanan atas. Di kanan bawah suara napas terdengar jauh lebih lemah. Tidak terdengar suara napas bronkial, ronkhi, atau wheezing.",
           "patient": "“Hhh… begini, Dok?”",
           "choices": [
-            {"id": "a", "text": "Menyimpulkan: gerak dada kanan tertinggal, fremitus menurun, perkusi redup, dan vesikuler melemah di kanan bawah — pola yang sesuai dengan cairan di rongga pleura kanan (efusi pleura); perlu dilaporkan dan dievaluasi lebih lanjut oleh dokter.", "feedback": "Tepat. Keempat temuan menunjuk ke arah yang sama. Fremitus menurun dan tidak adanya suara napas bronkial membedakannya dari konsolidasi. Pemeriksaan fisik hanya menunjukkan pola yang sesuai; kepastiannya memerlukan pemeriksaan penunjang (mis. foto toraks).", "scores": {"interpretasi": 2, "teknik": 2}, "next": "s7", "best": true},
-            {"id": "b", "text": "Menyimpulkan pola konsolidasi (pneumonia) karena perkusi redup.", "feedback": "Kurang tepat. Konsolidasi juga redup, tetapi biasanya fremitus meningkat dan dapat terdengar suara napas bronkial. Di sini fremitus dan suara napas justru menurun.", "scores": {"interpretasi": 0, "teknik": 1}, "next": "s7"},
-            {"id": "c", "text": "Menyimpulkan paru normal karena tidak ada ronkhi maupun wheezing.", "feedback": "Kurang tepat. Tidak adanya suara tambahan tidak berarti normal; suara dasar yang melemah di satu sisi adalah temuan abnormal.", "scores": {"interpretasi": 0, "teknik": 1}, "next": "s7"}
+            {
+              "id": "b",
+              "text": "Menyimpulkan pola konsolidasi (pneumonia) karena perkusi redup.",
+              "feedback": "Kurang tepat. Konsolidasi juga redup, tetapi biasanya fremitus meningkat dan dapat terdengar suara napas bronkial. Di sini fremitus dan suara napas justru menurun.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "Menyimpulkan: gerak dada kanan tertinggal, fremitus menurun, perkusi redup, dan vesikuler melemah di kanan bawah — pola yang sesuai dengan cairan di rongga pleura kanan (efusi pleura); perlu dilaporkan dan dievaluasi lebih lanjut oleh dokter.",
+              "feedback": "Tepat. Keempat temuan menunjuk ke arah yang sama. Fremitus menurun dan tidak adanya suara napas bronkial membedakannya dari konsolidasi. Pemeriksaan fisik hanya menunjukkan pola yang sesuai; kepastiannya memerlukan pemeriksaan penunjang (mis. foto toraks).",
+              "scores": {
+                "interpretasi": 2,
+                "teknik": 2
+              },
+              "next": "s7",
+              "best": true
+            },
+            {
+              "id": "c",
+              "text": "Menyimpulkan paru normal karena tidak ada ronkhi maupun wheezing.",
+              "feedback": "Kurang tepat. Tidak adanya suara tambahan tidak berarti normal; suara dasar yang melemah di satu sisi adalah temuan abnormal.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s7"
+            }
           ]
         },
         {
@@ -488,9 +897,37 @@
           "narration": "Pemeriksaan selesai. Anda merapikan pakaian pasien dan mencuci tangan.",
           "patient": "“Jadi paru-paru saya kenapa, Dok?”",
           "choices": [
-            {"id": "a", "text": "“Bu, dari pemeriksaan tadi, napas Ibu sedikit lebih cepat dari normal. Paru kanan bagian bawah tidak mengembang sebaik yang kiri, ketukannya terdengar lebih padat, dan suara napasnya lebih pelan. Ini bisa terjadi bila ada cairan di sekitar paru. Untuk memastikan, perlu pemeriksaan lanjutan oleh dokter. Sambil menunggu, posisi duduk yang nyaman boleh dipertahankan, dan tetap tidak merokok. Ada yang ingin Ibu tanyakan?”", "feedback": "Tepat. Temuan dijelaskan dengan bahasa pasien, jujur tanpa menakut-nakuti, tidak menetapkan diagnosis pasti atau terapi, menyarankan evaluasi lanjutan, memberi edukasi sederhana, dan membuka kesempatan bertanya.", "scores": {"komunikasi": 2, "interpretasi": 2}, "next": null, "best": true},
-            {"id": "b", "text": "“Ibu kena efusi pleura kanan, nanti cairannya harus disedot.”", "feedback": "Kurang tepat. Istilah medis tidak dipahami pasien, diagnosis belum pasti dari pemeriksaan fisik saja, dan keputusan tindakan bukan bagian station ini. Sampaikan temuan dan perlunya pemeriksaan lanjutan.", "scores": {"komunikasi": 0, "interpretasi": 1}, "next": null},
-            {"id": "c", "text": "“Tidak apa-apa, Bu, hanya kecapekan. Istirahat saja di rumah.”", "feedback": "Kurang tepat. Menyembunyikan temuan abnormal tidak jujur dan dapat menunda penanganan. Sampaikan temuan apa adanya dengan tenang dan sarankan evaluasi lanjutan.", "scores": {"komunikasi": 1, "interpretasi": 0}, "next": null}
+            {
+              "id": "b",
+              "text": "“Ibu kena efusi pleura kanan, nanti cairannya harus disedot.”",
+              "feedback": "Kurang tepat. Istilah medis tidak dipahami pasien, diagnosis belum pasti dari pemeriksaan fisik saja, dan keputusan tindakan bukan bagian station ini. Sampaikan temuan dan perlunya pemeriksaan lanjutan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1
+              },
+              "next": null
+            },
+            {
+              "id": "c",
+              "text": "“Tidak apa-apa, Bu, hanya kecapekan. Istirahat saja di rumah.”",
+              "feedback": "Kurang tepat. Menyembunyikan temuan abnormal tidak jujur dan dapat menunda penanganan. Sampaikan temuan apa adanya dengan tenang dan sarankan evaluasi lanjutan.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 0
+              },
+              "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Bu, dari pemeriksaan tadi, napas Ibu sedikit lebih cepat dari normal. Paru kanan bagian bawah tidak mengembang sebaik yang kiri, ketukannya terdengar lebih padat, dan suara napasnya lebih pelan. Ini bisa terjadi bila ada cairan di sekitar paru. Untuk memastikan, perlu pemeriksaan lanjutan oleh dokter. Sambil menunggu, posisi duduk yang nyaman boleh dipertahankan, dan tetap tidak merokok. Ada yang ingin Ibu tanyakan?”",
+              "feedback": "Tepat. Temuan dijelaskan dengan bahasa pasien, jujur tanpa menakut-nakuti, tidak menetapkan diagnosis pasti atau terapi, menyarankan evaluasi lanjutan, memberi edukasi sederhana, dan membuka kesempatan bertanya.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
+            }
           ]
         }
       ]

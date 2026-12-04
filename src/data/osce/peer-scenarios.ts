@@ -1,8 +1,7 @@
 import type {RubricCase} from './types';
 
 // Skenario peer untuk checklist OSCE Fase I (checklist resminya tidak memuat kasus).
-// - Skenario yang id-nya sama dengan id simulasi diambil dari simulasi skill tersebut.
-// - Sisanya skenario singkat untuk topik yang simulasinya belum ada.
+// Id-nya sama dengan id simulasi skill tersebut, karena kasusnya sama.
 // `title` dan `prompt` dibaca peserta, jadi hasil pemeriksaan ditaruh di `findings` (untuk penguji).
 
 const c = (id: string, title: string, prompt: string, findings: string[], opening?: string, story?: string[]): RubricCase => ({
@@ -136,63 +135,96 @@ export const peerScenarios: Record<string, RubricCase[]> = {
     c('sulit-dibangunkan', 'Sulit dibangunkan sejak pagi', 'Tn. Budi, 60 tahun, dibawa keluarganya karena sulit dibangunkan sejak pagi. Ia tidak jatuh dan tidak ada cedera leher. Lakukan pemeriksaan GCS dan refleks batang otak, lalu laporkan hasilnya.',
       ['Buka mata saat diberi rangsang nyeri (E2), mengerang (V2), kedua siku fleksi (M3). GCS total 7.', 'Refleks cahaya, kornea, dan doll’s eye positif di kedua sisi (diperiksa pada manekin).'],
       undefined, ['Pejamkan mata dan jangan menjawab saat dipanggil.', 'Saat diberi rangsang nyeri: buka mata, mengerang, dan tekuk kedua siku. Cukup tekanan ringan.']),
+    c('jatuh-dari-motor', 'Tidak sadar setelah jatuh dari motor', 'Seorang laki-laki 24 tahun tidak sadar setelah jatuh dari motor. Ia memakai collar neck. Lakukan pemeriksaan GCS dan refleks batang otak yang aman, lalu laporkan hasilnya.',
+      ['Buka mata saat dirangsang nyeri (E2), mengerang (V2), tangan menepis (M5). GCS total 9.', 'Pupil kanan lebar dan tidak bereaksi, pupil kiri normal. Refleks kornea positif di kedua sisi.', 'Doll’s eye harus ditunda karena curiga cedera leher.'],
+      undefined, ['Pejamkan mata dan jangan menjawab.', 'Saat dirangsang nyeri: buka mata, mengerang, lalu tepis tangan pemeriksa.']),
   ],
   'motorik-refleks': [
     c('lemah-separuh-badan', 'Tangan dan kaki kanan lemah', 'Tn. Harto, 58 tahun, mengeluh tangan dan kaki kanannya lemah sejak tiga minggu lalu. Lakukan anamnesis serta pemeriksaan kekuatan otot dan refleks fisiologis, lalu sampaikan hasil dan edukasi.',
       ['Kekuatan otot kanan 4, kiri 5.', 'Refleks fisiologis kanan meningkat, kiri normal.', 'Mengarah ke stroke, perlu dirujuk.'],
       '“Tangan dan kaki kanan saya lemah, Dok. Pegang gelas saja sering jatuh.”',
       ['Muncul mendadak saat bangun tidur, sekarang sedikit membaik.', 'Waktu itu bicaranya juga sempat pelo.', 'Punya darah tinggi, jarang minum obat, dan merokok.']),
+    c('takut-stroke', 'Takut kena stroke', 'Ny. Wati, 35 tahun, pegal di lengan kanan setelah mengangkat galon. Lakukan anamnesis serta pemeriksaan kekuatan otot dan refleks fisiologis, lalu sampaikan hasil dan edukasi.',
+      ['Kekuatan otot semua 5.', 'Refleks fisiologis normal dan sama di kedua sisi.'],
+      '“Lengan saya pegal, Dok. Saya takut stroke.”', ['Pegal muncul sehari setelah mengangkat galon.', 'Tidak lemah, baal, pelo, atau perot.', 'Tidak punya darah tinggi atau kencing manis.']),
   ],
   dermatologi: [
     c('gatal-melingkar', 'Gatal di perut', 'Seorang laki-laki 21 tahun mengeluh bercak gatal di perut sejak dua minggu lalu. Lakukan anamnesis dan pemeriksaan kulit, lalu sampaikan hasil dan edukasi.',
       ['Plak kemerahan berbentuk cincin, batas tegas, tepi lebih merah dan bersisik, bagian tengah tampak menyembuh.', 'Hanya di perut.', 'Mengarah ke infeksi jamur kulit (kurap).'],
       '“Perut saya gatal, Dok, bercaknya makin lebar.”',
       ['Makin gatal saat berkeringat.', 'Teman sekamar juga gatal-gatal dan handuknya sering dipakai bergantian.', 'Belum diobati.']),
+    c('tahi-lalat', 'Tahi lalat di lengan', 'Seorang perempuan 27 tahun ingin memeriksakan tahi lalat di lengan kirinya. Lakukan anamnesis dan pemeriksaan kulit, lalu sampaikan hasil dan edukasi.',
+      ['Satu makula cokelat di lengan bawah kiri, bulat, 3 mm, warna merata, tepi rata, batas tegas.', 'Tidak nyeri. Tidak ada tanda yang mencurigakan.'],
+      '“Saya takut ini kanker, Dok.”', ['Ada sejak kecil dan tidak berubah.', 'Tidak gatal atau berdarah. Keluarga tidak ada yang kanker kulit.']),
   ],
   'fisik-anak': [
     c('kontrol-bayi-2-bulan', 'Kontrol bayi 2 bulan', 'Bayi Arka, 2 bulan, dibawa ibunya untuk kontrol rutin. Ia menyusu kuat dan tidak ada keluhan. Lakukan pemeriksaan fisik lengkap termasuk refleks primitif, lalu sampaikan hasilnya kepada penguji.',
       ['Aktif, menangis kuat, tanda vital normal sesuai usia.', 'Pemeriksaan kepala sampai ekstremitas normal.', 'Refleks primitif simetris dan sesuai usianya.'],
       '“Saya cuma mau kontrol rutin, Dok.” (diucapkan ibu)'),
+    c('lengan-kurang-gerak', 'Lengan kiri jarang digerakkan', 'Bayi Sena, 3 minggu, dibawa ibunya karena lengan kirinya jarang bergerak sejak lahir. Lakukan pemeriksaan fisik lengkap termasuk refleks primitif, lalu sampaikan hasilnya kepada penguji.',
+      ['Tanda vital normal. Tulang selangka dan lengan tidak nyeri atau bengkak.', 'Refleks Moro hanya muncul di kanan. Palmar grasp ada di kedua tangan.', 'Mengarah ke cedera pleksus brakialis kiri, perlu dirujuk.'],
+      '“Yang kanan gerak terus, Dok, yang kiri tidak.” (diucapkan ibu)', ['Berat lahir 4.200 gram, bahunya sempat sulit keluar.', 'Menyusu kuat dan tidak demam.']),
   ],
   'antropometri-pediatri': [
     c('timbang-bayi-6-bulan', 'Timbang bayi 6 bulan', 'Bayi Dito, laki-laki, tepat 6 bulan, dibawa ibunya untuk ditimbang dan diukur. Lakukan pengukuran antropometri, nilai dengan kurva WHO, lalu sampaikan hasil dan edukasi kepada penguji.',
       ['BB 7,9 kg, PB 67,6 cm, lingkar kepala 43,3 cm.', 'Semua di sekitar garis tengah kurva WHO: gizi baik, panjang badan dan lingkar kepala normal.'],
       '“Berat badan anak saya sudah bagus belum, Dok?” (diucapkan ibu)', ['Minum ASI saja, belum mulai MPASI.']),
+    c('berat-susah-naik', 'Berat badan susah naik', 'Anak Kirana, perempuan, 12 bulan, dibawa ibunya karena berat badannya hampir tidak naik selama tiga bulan. Lakukan pengukuran antropometri, nilai dengan kurva WHO, lalu sampaikan hasil dan edukasi kepada penguji.',
+      ['BB 6,8 kg, PB 71,5 cm, lingkar kepala 44,5 cm.', 'Berat badan kurang, panjang badan normal, gizi kurang, lingkar kepala normal.'],
+      '“Saya sudah coba semua, Dok.” (diucapkan ibu)', ['Makan bubur dan kuah sayur, jarang telur, ikan, atau daging.', 'Sering pilek.']),
   ],
   'konseling-laktasi': [
     c('puting-lecet', 'Puting lecet saat menyusui', 'Ny. Rina, 25 tahun, melahirkan anak pertama seminggu lalu. Putingnya lecet dan ia merasa ASI-nya kurang. Lakukan konseling laktasi dan tunjukkan cara menyusui yang benar.',
       ['Pelekatan belum benar: bayi hanya mengisap puting, bukan sebagian besar areola.', 'Bayi BAK 7 kali sehari, tanda ASI-nya cukup.'],
       '“Puting saya perih tiap menyusui, Dok. ASI saya juga kayaknya kurang.”',
       ['Hamil dan melahirkan normal, tanpa penyulit.', 'Bayi menyusu tiap 2–3 jam dan BAK 7 kali sehari.', 'Ingin tetap memberi ASI, tetapi tiga bulan lagi kembali bekerja.', 'Ibu mertua menyarankan ditambah susu formula.']),
+    c('payudara-merah-demam', 'Payudara merah dan demam', 'Ny. Tari, 29 tahun, menyusui bayi 3 minggu. Payudara kirinya nyeri dan ia demam sejak kemarin. Lakukan konseling laktasi dan tunjukkan cara menyusui yang benar.',
+      ['Suhu 38,6 °C. Payudara kiri merah, hangat, dan nyeri, tanpa benjolan berisi cairan.', 'Mengarah ke mastitis. Tetap menyusui atau memerah ASI dan periksa ke dokter hari ini.'],
+      '“Sakit sekali, Dok. Saya takut menyusui.”', ['Hamil dan melahirkan normal.', 'Puting kiri lecet, sudah dua hari tidak menyusui di sisi itu.', 'Takut ASI-nya berbahaya untuk bayi.']),
   ],
   'vaksinasi-dewasa': [
     c('hepatitis-b-sebelum-koas', 'Vaksin hepatitis B sebelum koas', 'Seorang mahasiswa kedokteran 21 tahun ingin vaksin hepatitis B sebelum mulai koas. Lakukan konseling, pastikan vaksin aman diberikan, lalu lakukan injeksi intramuskular.',
       ['Boleh divaksin hari ini.', 'Vaksin hepatitis B 1 ml intramuskular di deltoid, bulan ke-0, 1, dan 6.'],
       '“Saya mau vaksin hepatitis B, Dok, sebentar lagi koas.”',
       ['Belum pernah vaksin hepatitis B. Hasil HBsAg dan anti-HBs negatif.', 'Sedang sehat, tidak ada alergi, tidak minum obat rutin.', 'Agak takut jarum suntik.']),
+    c('vaksin-saat-demam', 'Ingin vaksin influenza', 'Ny. Mira, 55 tahun, dengan diabetes, datang untuk vaksin influenza. Lakukan konseling dan tentukan apakah vaksin bisa diberikan hari ini.',
+      ['Suhu 38,9 °C, napas 26 x/menit. Vaksin ditunda dan pasien perlu diperiksa dokter.', 'Setelah keputusan disampaikan, minta peserta memperagakan injeksi pada manekin.'],
+      '“Anak saya menyuruh vaksin flu, Dok.”', ['Demam, batuk, dan sesak sejak kemarin (sampaikan hanya bila ditanya).', 'Tidak ada alergi.']),
   ],
   'vaksinasi-anak': [
     c('pentabio-18-bulan', 'Imunisasi anak 18 bulan', 'Anak Naya, 18 bulan, dibawa ibunya untuk imunisasi Pentabio lanjutan. Ibu membawa buku KIA. Lakukan prosedur vaksinasi dan edukasi kepada ibu.',
       ['Boleh divaksin hari ini.', 'Pentabio 0,5 ml intramuskular di lengan kiri atas.', 'Pantau 30 menit setelah imunisasi.'],
       '“Saya mau imunisasi anak saya, Dok. Nanti demam tidak, ya?” (diucapkan ibu)',
       ['Anak sedang sehat, tidak ada alergi.', 'Imunisasi sebelumnya lengkap, setelahnya hanya demam ringan.']),
+    c('batuk-pilek-ringan', 'Imunisasi saat batuk pilek', 'Anak Bima, 18 bulan, dijadwalkan imunisasi Pentabio lanjutan, tetapi sedang batuk pilek. Lakukan prosedur vaksinasi dan edukasi kepada ibu.',
+      ['Suhu 36,9 °C, aktif, tidak sesak. Imunisasi tetap boleh diberikan.', 'Katakan vial pertama VVM-nya C. Peserta harus mengganti vial.'],
+      '“Anak saya pilek, ditunda saja ya, Dok?” (diucapkan ibu)', ['Pilek sejak kemarin, minum tetap baik.', 'Tidak ada alergi atau reaksi berat sebelumnya.']),
   ],
   'baby-delivery': [
     c('ingin-mengejan', 'Hamil cukup bulan, ingin mengejan', 'Ny. Dewi, 27 tahun, hamil anak kedua, 39 minggu. Ia kenceng-kenceng sejak subuh dan sekarang ingin mengejan. Lakukan persiapan dan pertolongan persalinan normal.',
       ['His 4 kali dalam 10 menit, DJJ 140 x/menit.', 'Pembukaan lengkap, ketuban sudah pecah dan jernih, kepala sudah di dasar panggul.', 'Bayi langsung menangis, tidak ada lilitan tali pusat, plasenta lahir lengkap.'],
       '“Dok, saya sudah ingin mengejan!”', ['Anak pertama lahir normal.', 'Rutin kontrol, tidak ada penyakit atau alergi.']),
+    c('lilitan-dan-rahim-lembek', 'Persalinan anak pertama', 'Ny. Nanda, 24 tahun, hamil anak pertama, 40 minggu. Ia kenceng-kenceng sejak semalam dan sekarang ingin mengejan. Lakukan persiapan dan pertolongan persalinan.',
+      ['DJJ 140 x/menit, pembukaan lengkap, ketuban jernih.', 'Setelah kepala lahir: tali pusat melilit erat.', 'Bayi menangis kuat. Plasenta lengkap, tetapi rahim lembek dan baru mengeras setelah masase.'],
+      '“Dok, rasanya ingin mengejan!”', ['Rutin kontrol, tidak ada penyakit atau alergi.']),
   ],
   'pap-smear': [
     c('keputihan', 'Keputihan', 'Ny. Lina, 38 tahun, punya dua anak, datang karena keputihan dan belum pernah pap smear. Lakukan anamnesis singkat dan pap smear, lalu sampaikan hasil dan edukasi.',
       ['Genitalia luar normal.', 'Serviks licin, tidak ada luka atau massa, tidak mudah berdarah.', 'Hasil pap smear menunggu sekitar 1 minggu.'],
       '“Saya keputihan, Dok, sudah dua minggu.”',
       ['Keputihan putih, tidak berbau, tidak gatal.', 'Tidak ada perdarahan setelah berhubungan. Haid teratur, terakhir selesai seminggu lalu.', 'Memakai KB suntik, tidak merokok, keluarga tidak ada yang kanker.']),
+    c('berdarah-setelah-berhubungan', 'Berdarah setelah berhubungan', 'Ny. Sri, 46 tahun, punya tiga anak, berdarah setelah berhubungan sejak dua bulan lalu. Lakukan anamnesis singkat dan pemeriksaan serviks, lalu sampaikan hasil dan edukasi.',
+      ['Ada massa di serviks yang mudah berdarah.', 'Perlu dirujuk ke dokter kandungan tanpa menunggu hasil pap smear.'],
+      '“Saya malu cerita, Dok.”', ['Keputihan berbau, berat badan turun.', 'Merokok dan belum pernah pap smear.', 'Haid terakhir selesai seminggu lalu.']),
   ],
   'antenatal-care': [
     c('kontrol-36-minggu', 'Kontrol hamil 36 minggu', 'Ny. Ayu, 26 tahun, hamil anak pertama, 36 minggu, datang untuk kontrol rutin. Lakukan anamnesis dan pemeriksaan kehamilan termasuk Leopold, lalu sampaikan hasil dan edukasi.',
       ['Tanda vital normal, tinggi fundus 34 cm.', 'Leopold: bokong di fundus, punggung di kiri, kepala di bawah dan belum masuk panggul.', 'DJJ 140 x/menit, teratur.'],
       '“Saya mau kontrol kehamilan, Dok.”',
       ['Gerakan janin aktif. Tidak ada kenceng-kenceng, ketuban rembes, atau perdarahan.', 'Rutin kontrol, tidak ada penyakit atau alergi.']),
+    c('penuh-di-ulu-hati', 'Perut atas terasa penuh', 'Ny. Dian, 30 tahun, hamil anak kedua, 37 minggu. Ia merasa ada yang keras di perut atas. Lakukan anamnesis dan pemeriksaan kehamilan termasuk Leopold, lalu sampaikan hasil dan edukasi.',
+      ['Tanda vital normal, tinggi fundus 34 cm.', 'Leopold: kepala di fundus, punggung di kanan, bokong di bawah dan belum masuk panggul.', 'DJJ 144 x/menit, terdengar di kanan atas pusar. Perlu USG dan rencana persalinan.'],
+      '“Tendangannya di bawah terus, Dok.”', ['Tidak ada kenceng-kenceng, ketuban rembes, atau perdarahan.', 'Anak pertama lahir normal.']),
   ],
   ekg: [
     c('ekg-normal', 'Cek kesehatan sebelum bekerja', 'Seorang laki-laki 40 tahun menjalani pemeriksaan kesehatan sebelum bekerja dan tidak punya keluhan. Lakukan perekaman EKG 12 sadapan, laporkan irama dan heart rate, lalu jelaskan hasilnya kepada pasien.',
@@ -214,6 +246,9 @@ export const peerScenarios: Record<string, RubricCase[]> = {
     c('teriris-pisau', 'Lengan teriris pisau dapur', 'Seorang juru masak 28 tahun teriris pisau dapur di lengan bawah kiri satu jam lalu. Lukanya pendek, bersih, dan tepinya rata. Lakukan penjahitan luka dan edukasi.',
       ['Gerak, rasa raba, dan aliran darah di tangan normal.', 'Cukup 2 jahitan kulit.'],
       '“Lengan saya kena pisau waktu masak, Dok. Dijahitnya sakit tidak?”', ['Tidak alergi obat bius.', 'Vaksin tetanus lengkap, terakhir dua tahun lalu.']),
+    c('kena-pagar-besi', 'Betis tergores pagar besi', 'Seorang laki-laki 35 tahun tergores pagar besi di betis dua jam lalu. Lukanya 3 cm dan ada pasir di dalamnya. Lakukan penjahitan luka dan edukasi.',
+      ['Gerak, rasa raba, dan aliran darah normal. Luka harus dibersihkan sebelum dijahit.', 'Vaksin tetanus terakhir 8 tahun lalu, jadi perlu penguat.'],
+      '“Langsung jahit saja, Dok. Saya buru-buru.”', ['Tidak alergi obat bius.', 'Vaksin tetanus terakhir 8 tahun lalu.']),
   ],
   'akses-intravena': [
     c('diare-habis-jajan', 'Diare dan lemas setelah jajan', 'Seorang laki-laki 22 tahun diare dan muntah sejak kemarin setelah jajan di pinggir jalan. Sekarang ia lemas dan tidak bisa minum. Pasang infus Ringer Laktat 500 ml untuk 4 jam (infus set 20 tetes/ml).',

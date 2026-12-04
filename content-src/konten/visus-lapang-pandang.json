@@ -373,6 +373,16 @@
           "patient": "“Terus diperiksanya bagaimana, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Meminta izin lalu langsung memeriksa tanpa cuci tangan karena pemeriksaan mata hampir tidak menyentuh pasien.",
+              "feedback": "Kurang. Cuci tangan sebelum dan sesudah pemeriksaan adalah item checklist tersendiri.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan bahwa ia akan membaca huruf di papan untuk menilai ketajaman penglihatan, lalu luas penglihatannya diperiksa dengan jari, pemeriksaannya tidak sakit, meminta izin, lalu mencuci tangan.",
               "feedback": "Tepat. Consent menjelaskan maksud, tujuan, dan cara pemeriksaan serta meminta izin (item 3), lalu cuci tangan (item 4).",
@@ -382,16 +392,6 @@
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meminta izin lalu langsung memeriksa tanpa cuci tangan karena pemeriksaan mata hampir tidak menyentuh pasien.",
-              "feedback": "Kurang. Cuci tangan sebelum dan sesudah pemeriksaan adalah item checklist tersendiri.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -411,6 +411,16 @@
           "narration": "Snellen chart tergantung di dinding dan terang.",
           "choices": [
             {
+              "id": "b",
+              "text": "Meminta pasien berdiri 3 meter dari chart dan menutup mata kiri dengan menekan bola matanya agar tidak mengintip.",
+              "feedback": "Kurang tepat. Jarak harus 6 meter, dan penekanan bola mata membuat mata kiri kabur sementara sehingga hasilnya keliru saat gilirannya diperiksa.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Meminta pasien duduk menghadap chart pada jarak 6 meter, menutup mata kiri dengan telapak tangan tanpa menekan, lalu memandang ke depan dengan santai tanpa memicingkan mata.",
               "feedback": "Tepat. Jarak 6 meter, mulai dari mata kanan, mata kiri ditutup tanpa ditekan, dan pandangan santai (item 5–7).",
@@ -420,16 +430,6 @@
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meminta pasien berdiri 3 meter dari chart dan menutup mata kiri dengan menekan bola matanya agar tidak mengintip.",
-              "feedback": "Kurang tepat. Jarak harus 6 meter, dan penekanan bola mata membuat mata kiri kabur sementara sehingga hasilnya keliru saat gilirannya diperiksa.",
-              "scores": {
-                "teknik": 0,
-                "urutan": 1
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -450,17 +450,6 @@
           "patient": "“Yang paling bawah ini tidak kelihatan, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mencatat visus mata kanan (VOD) 6/6. Hitung jari dan pinhole tidak diperlukan karena visus sudah normal.",
-              "feedback": "Tepat. Baris terkecil yang terbaca benar adalah baris 6, sehingga visusnya 6/6 (normal). Cara pemeriksaan dipilih sesuai temuan (item 9).",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mencatat VOD 6/5 karena baris 5 adalah baris berikutnya.",
               "feedback": "Kurang tepat. Visus dicatat dari baris terkecil yang terbaca benar, yaitu baris 6, bukan baris yang gagal dibaca.",
@@ -479,6 +468,17 @@
                 "interpretasi": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Mencatat visus mata kanan (VOD) 6/6. Hitung jari dan pinhole tidak diperlukan karena visus sudah normal.",
+              "feedback": "Tepat. Baris terkecil yang terbaca benar adalah baris 6, sehingga visusnya 6/6 (normal). Cara pemeriksaan dipilih sesuai temuan (item 9).",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -526,17 +526,6 @@
           "narration": "Anda beralih ke pemeriksaan lapang pandang perifer, mulai dari mata kanan pasien.",
           "choices": [
             {
-              "id": "a",
-              "text": "Duduk berhadapan dengan mata setinggi mata pasien, sekitar 60 cm–1 m. Pasien menutup mata kiri tanpa menekan, Anda menutup mata kanan Anda, pasien memandang mata Anda yang terbuka, dan jari diletakkan tepat di tengah antara Anda dan pasien.",
-              "feedback": "Tepat. Mata kiri Anda yang terbuka berhadapan dengan mata kanan pasien, fiksasi jelas, dan objek di tengah (item 11–14).",
-              "scores": {
-                "teknik": 2,
-                "urutan": 2
-              },
-              "next": "s7",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Pasien menutup mata kiri dan Anda juga menutup mata kiri Anda.",
               "feedback": "Kurang tepat. Pemeriksa menutup mata yang berhadapan dengan mata pasien yang ditutup, yaitu mata kanan pemeriksa. Bila mata kiri yang ditutup, kedua mata yang terbuka tidak berhadapan sehingga lapang pandang tidak bisa dibandingkan.",
@@ -555,6 +544,17 @@
                 "urutan": 0
               },
               "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "Duduk berhadapan dengan mata setinggi mata pasien, sekitar 60 cm–1 m. Pasien menutup mata kiri tanpa menekan, Anda menutup mata kanan Anda, pasien memandang mata Anda yang terbuka, dan jari diletakkan tepat di tengah antara Anda dan pasien.",
+              "feedback": "Tepat. Mata kiri Anda yang terbuka berhadapan dengan mata kanan pasien, fiksasi jelas, dan objek di tengah (item 11–14).",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s7",
+              "best": true
             }
           ]
         },
@@ -565,6 +565,16 @@
           "patient": "“Saya lihat mata Dokter terus, ya?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menggerakkan jari dengan cepat dan terus-menerus dari tengah ke arah luar.",
+              "feedback": "Kurang tepat. Objek digerakkan dari luar ke tengah, perlahan dan bertahap, agar saat pertama kali terlihat dapat dinilai.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Menggerakkan jari perlahan langkah demi langkah dari luar ke tengah secara radier dari arah temporal, nasal, atas, bawah, dan diagonal, meminta pasien berkata “ya” saat mulai melihat, lalu membuka kedua mata Anda dan meletakkan kedua tangan di dua kuadran berlawanan sambil menanyakan apa yang tampak. Seluruh prosedur diulang untuk mata kiri. Pasien selalu melihat bersamaan dengan Anda.",
               "feedback": "Tepat. Donders 1 dan Donders 2 dilakukan dengan benar (item 15–18) dan diulang pada mata kiri (item 19). Lapang pandang kedua mata normal.",
@@ -574,16 +584,6 @@
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menggerakkan jari dengan cepat dan terus-menerus dari tengah ke arah luar.",
-              "feedback": "Kurang tepat. Objek digerakkan dari luar ke tengah, perlahan dan bertahap, agar saat pertama kali terlihat dapat dinilai.",
-              "scores": {
-                "teknik": 0,
-                "urutan": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -690,17 +690,6 @@
           "patient": "“Kacamatanya dilepas atau tidak, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menjelaskan pemeriksaan dan meminta izin, mencuci tangan, lalu meminta pasien duduk 6 meter dari chart, melepas kacamata dulu, menutup mata kiri tanpa menekan, dan memandang santai tanpa memicingkan mata. Dijelaskan bahwa pemeriksaan nanti diulang dengan kacamata.",
-              "feedback": "Tepat. Consent, cuci tangan, dan persiapan visus sesuai item 3–7; visus diperiksa tanpa kacamata lalu dengan kacamata.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2
-              },
-              "next": "s3",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meminta izin, mencuci tangan, lalu memeriksa dengan kacamata saja karena pasien sehari-hari memakainya.",
               "feedback": "Kurang. Checklist meminta kacamata dilepas dulu, lalu pemeriksaan diulang dengan kacamata.",
@@ -719,6 +708,17 @@
                 "teknik": 1
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Menjelaskan pemeriksaan dan meminta izin, mencuci tangan, lalu meminta pasien duduk 6 meter dari chart, melepas kacamata dulu, menutup mata kiri tanpa menekan, dan memandang santai tanpa memicingkan mata. Dijelaskan bahwa pemeriksaan nanti diulang dengan kacamata.",
+              "feedback": "Tepat. Consent, cuci tangan, dan persiapan visus sesuai item 3–7; visus diperiksa tanpa kacamata lalu dengan kacamata.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -727,6 +727,16 @@
           "title": "Visus tanpa dan dengan kacamata",
           "narration": "Tanpa kacamata, mata kanan dapat membaca sampai baris bertanda 12; mata kiri juga sampai baris 12. Dengan kacamata, kedua mata dapat membaca sampai baris 6.",
           "choices": [
+            {
+              "id": "b",
+              "text": "Mencatat VOD dan VOS 12/6.",
+              "feedback": "Kurang tepat. Pembilang adalah jarak pemeriksaan (6 meter), jadi notasinya 6/12. Hasil dengan kacamata juga perlu dicatat.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s4"
+            },
             {
               "id": "a",
               "text": "Mencatat: VOD 6/12 tanpa kacamata, 6/6 dengan kacamata; VOS 6/12 tanpa kacamata, 6/6 dengan kacamata. Penurunan visus terkoreksi penuh dengan kacamata.",
@@ -737,16 +747,6 @@
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mencatat VOD dan VOS 12/6.",
-              "feedback": "Kurang tepat. Pembilang adalah jarak pemeriksaan (6 meter), jadi notasinya 6/12. Hasil dengan kacamata juga perlu dicatat.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -805,17 +805,6 @@
           "patient": "“Nah, sekarang baru kelihatan, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mengingatkan pasien tetap memandang mata Anda tanpa melirik, mengulang gerakan dari temporal atas dan temporal bawah langkah demi langkah, lalu mencatat bahwa batas penglihatan pasien di sisi temporal jauh lebih sempit dibanding pemeriksa.",
-              "feedback": "Tepat. Temuan abnormal dikonfirmasi dengan memastikan fiksasi dan mengulang pemeriksaan sebelum dicatat.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menganggap normal karena pasien akhirnya dapat melihat jari.",
               "feedback": "Kurang tepat. Yang dinilai adalah kapan objek mulai terlihat dibanding pemeriksa. Pasien yang baru melihat jauh lebih ke tengah menunjukkan lapang pandang yang menyempit.",
@@ -834,6 +823,17 @@
                 "interpretasi": 0
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Mengingatkan pasien tetap memandang mata Anda tanpa melirik, mengulang gerakan dari temporal atas dan temporal bawah langkah demi langkah, lalu mencatat bahwa batas penglihatan pasien di sisi temporal jauh lebih sempit dibanding pemeriksa.",
+              "feedback": "Tepat. Temuan abnormal dikonfirmasi dengan memastikan fiksasi dan mengulang pemeriksaan sebelum dicatat.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -881,6 +881,16 @@
           "narration": "Penguji meminta Anda menyebutkan hasil pemeriksaan.",
           "choices": [
             {
+              "id": "b",
+              "text": "“Hemianopia bitemporal karena tumor hipofisis.”",
+              "feedback": "Kurang tepat. Defek hanya ditemukan di mata kanan, dan tes konfrontasi tidak cukup untuk menentukan letak atau penyebab kelainan. Gambarkan temuan dan rujuk.",
+              "scores": {
+                "interpretasi": 0,
+                "komunikasi": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "“Visus kedua mata 6/12 tanpa kacamata dan 6/6 dengan kacamata. Tes konfrontasi: lapang pandang mata kanan menyempit di sisi temporal, kuadran atas dan bawah, dibanding pemeriksa; mata kiri sesuai pemeriksa. Perlu pemeriksaan lapang pandang formal (perimetri).”",
               "feedback": "Tepat. Temuan digambarkan per mata dan per kuadran, tanpa menyimpulkan penyebab, dan disertai rencana perimetri.",
@@ -890,16 +900,6 @@
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Hemianopia bitemporal karena tumor hipofisis.”",
-              "feedback": "Kurang tepat. Defek hanya ditemukan di mata kanan, dan tes konfrontasi tidak cukup untuk menentukan letak atau penyebab kelainan. Gambarkan temuan dan rujuk.",
-              "scores": {
-                "interpretasi": 0,
-                "komunikasi": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -920,6 +920,16 @@
           "patient": "“Jadi mata saya kenapa, Dok? Bahaya tidak?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Kemungkinan Ibu ada tumor di otak. Segera ke rumah sakit.”",
+              "feedback": "Kurang tepat. Kesimpulan ini berlebihan dari tes konfrontasi dan membuat pasien takut. Gambarkan temuan dan jelaskan perlunya pemeriksaan lanjutan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 0
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "“Dengan kacamata, ketajaman penglihatan kedua mata Ibu baik. Namun, penglihatan bagian luar mata kanan Ibu lebih sempit daripada normal, ini mungkin yang membuat Ibu sering menyenggol benda di kanan. Pemeriksaan tadi masih sederhana, jadi Ibu perlu diperiksa dengan alat khusus pengukur luas penglihatan di dokter mata untuk mencari penyebabnya. Sementara itu, berhati-hatilah saat berjalan di tempat ramai atau berkendara. Ada yang ingin ditanyakan?” Lalu merangkum dan mencuci tangan.",
               "feedback": "Tepat. Hasil disampaikan apa adanya dengan bahasa awam, tidak menakut-nakuti, disertai rujukan (item 20 dan 21: mengetahui keterbatasan), kesempatan bertanya, dan cuci tangan.",
@@ -929,16 +939,6 @@
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Kemungkinan Ibu ada tumor di otak. Segera ke rumah sakit.”",
-              "feedback": "Kurang tepat. Kesimpulan ini berlebihan dari tes konfrontasi dan membuat pasien takut. Gambarkan temuan dan jelaskan perlunya pemeriksaan lanjutan.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 0
-              },
-              "next": null
             },
             {
               "id": "c",

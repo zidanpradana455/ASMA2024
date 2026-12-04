@@ -330,6 +330,16 @@ const content: SkillContent = {
           "patient": "“Selamat pagi, Dok. Akhir-akhir ini saya gampang capek.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Memperkenalkan diri lalu langsung bertanya “Ada benjolan tidak?” dan segera mulai memeriksa.",
+              "feedback": "Kurang tepat. Identitas belum lengkap dan anamnesis belum menggali onset, karakteristik, gejala penyerta, faktor risiko, serta resume (item 2–4).",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Memberi salam, memperkenalkan diri, menanyakan nama, umur, alamat, dan pekerjaan, lalu menggali onset, karakteristik lelah, gejala penyerta (pucat, benjolan, demam, penurunan berat badan, perdarahan), pengobatan, faktor pemberat/peringan, pola makan, gaya hidup, riwayat keluarga dan penyakit kronik, dan menutup dengan resume.",
               "feedback": "Tepat. Item 1–4 tercakup: identitas lengkap, riwayat penyakit sekarang, faktor risiko, dan resume masalah yang sistematis.",
@@ -339,16 +349,6 @@ const content: SkillContent = {
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Memperkenalkan diri lalu langsung bertanya “Ada benjolan tidak?” dan segera mulai memeriksa.",
-              "feedback": "Kurang tepat. Identitas belum lengkap dan anamnesis belum menggali onset, karakteristik, gejala penyerta, faktor risiko, serta resume (item 2–4).",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -369,6 +369,17 @@ const content: SkillContent = {
           "patient": "“Saya diperiksa apa saja, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Nanti juga tahu sendiri, Mbak.” lalu langsung menarik kelopak mata pasien.",
+              "feedback": "Kurang tepat. Tidak ada penjelasan, persetujuan, maupun cuci tangan sebelum menyentuh pasien.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0,
+                "teknik": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan bahwa akan diperiksa mata, mulut, kelenjar getah bening di leher dan ketiak, perut, serta tangan dan kaki, meminta izin, mencuci tangan 6 langkah WHO, dan meminta pasien memberi tahu bila ada yang nyeri.",
               "feedback": "Tepat. Item 5–7: tujuan dan cara dijelaskan, persetujuan diminta, cuci tangan, dan pasien diminta merespons selama pemeriksaan.",
@@ -379,17 +390,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Nanti juga tahu sendiri, Mbak.” lalu langsung menarik kelopak mata pasien.",
-              "feedback": "Kurang tepat. Tidak ada penjelasan, persetujuan, maupun cuci tangan sebelum menyentuh pasien.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0,
-                "teknik": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -411,17 +411,6 @@ const content: SkillContent = {
           "patient": "“Matanya dilihat ya, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Tanpa senter, meminta pasien melihat ke atas, menarik lembut kelopak bawah kedua mata dan menilai konjungtiva serta sklera; lalu dengan senter dan spatel menilai bibir, mukosa, gusi, palatum, serta lidah bagian atas, samping, dan bawah.",
-              "feedback": "Tepat. Sesuai item 8. Hasil: konjungtiva merah muda, sklera putih, mulut dan lidah normal.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s4",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menyorotkan senter ke kedua mata untuk menilai konjungtiva, lalu melihat mulut tanpa senter.",
               "feedback": "Kurang tepat. Checklist meminta kebalikannya: konjungtiva dan sklera tanpa senter, mulut dan lidah dengan senter.",
@@ -440,6 +429,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Tanpa senter, meminta pasien melihat ke atas, menarik lembut kelopak bawah kedua mata dan menilai konjungtiva serta sklera; lalu dengan senter dan spatel menilai bibir, mukosa, gusi, palatum, serta lidah bagian atas, samping, dan bawah.",
+              "feedback": "Tepat. Sesuai item 8. Hasil: konjungtiva merah muda, sklera putih, mulut dan lidah normal.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s4",
+              "best": true
             }
           ]
         },
@@ -489,17 +489,6 @@ const content: SkillContent = {
           "patient": "“Ketiaknya juga, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menjelaskan dan meminta izin, membuka area aksila satu sisi, mengabduksikan lengan sambil menyangganya, meraba area lateral, subscapularis, sentral, dan pectoralis, lalu mengulang di sisi lain.",
-              "feedback": "Tepat. Sesuai item 11, privasi dijaga dan lengan disangga agar otot rileks. Tidak teraba kelenjar.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meminta pasien mengangkat kedua lengan tinggi-tinggi lalu meraba bagian tengah aksila saja.",
               "feedback": "Kurang tepat. Lengan yang terangkat tegang membuat otot kaku; lengan sebaiknya disangga, dan keempat area perlu diraba.",
@@ -518,6 +507,17 @@ const content: SkillContent = {
                 "teknik": 0
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Menjelaskan dan meminta izin, membuka area aksila satu sisi, mengabduksikan lengan sambil menyangganya, meraba area lateral, subscapularis, sentral, dan pectoralis, lalu mengulang di sisi lain.",
+              "feedback": "Tepat. Sesuai item 11, privasi dijaga dan lengan disangga agar otot rileks. Tidak teraba kelenjar.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -528,6 +528,16 @@ const content: SkillContent = {
           "patient": "“Saya tiduran begini, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Berdiri di kiri pasien dengan tungkai lurus, lalu langsung palpasi tanpa inspeksi dan perkusi.",
+              "feedback": "Kurang tepat. Dokter berdiri di kanan pasien, lutut ditekuk, dan inspeksi serta perkusi hepar–lien dilakukan sebelum palpasi.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 0
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Meminta pasien telentang, perut dibuka, lengan di samping badan, lutut ditekuk; berdiri di kanan pasien, inspeksi dari samping dan atas, perkusi batas hepar dan lien (Castell saat ekspirasi dan inspirasi dalam), palpasi bimanual hepar, lien, ginjal, raba limfonodi sekitar umbilikus, lalu inguinal kanan–kiri.",
               "feedback": "Tepat. Item 12–15 lengkap dan berurutan. Hasil: tidak ada benjolan, batas hepar normal, lien tetap timpani, organ dan kelenjar tidak teraba.",
@@ -537,16 +547,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Berdiri di kiri pasien dengan tungkai lurus, lalu langsung palpasi tanpa inspeksi dan perkusi.",
-              "feedback": "Kurang tepat. Dokter berdiri di kanan pasien, lutut ditekuk, dan inspeksi serta perkusi hepar–lien dilakukan sebelum palpasi.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 0
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -606,17 +606,6 @@ const content: SkillContent = {
           "patient": "“Jadi saya kenapa, Dok? Kurang darah, ya?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Mbak, dari pemeriksaan tadi tidak ditemukan tanda pucat di mata, mulut, maupun telapak tangan. Kelenjar getah bening di leher, ketiak, dan lipat paha tidak membesar, hati dan limpanya juga normal. Rasa capeknya mungkin berkaitan dengan kurang istirahat saat ujian; bila tidak membaik, silakan kontrol kembali. Ada yang ingin ditanyakan?”",
-              "feedback": "Tepat. Hasil disimpulkan dengan bahasa pasien, jujur, tidak berlebihan, dan pasien diberi kesempatan bertanya (item 17).",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Konjungtiva tidak anemis, limfadenopati negatif, hepatosplenomegali negatif.”",
               "feedback": "Kurang tepat. Isinya benar, tetapi istilah medis tidak dipahami pasien.",
@@ -635,6 +624,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Mbak, dari pemeriksaan tadi tidak ditemukan tanda pucat di mata, mulut, maupun telapak tangan. Kelenjar getah bening di leher, ketiak, dan lipat paha tidak membesar, hati dan limpanya juga normal. Rasa capeknya mungkin berkaitan dengan kurang istirahat saat ujian; bila tidak membaik, silakan kontrol kembali. Ada yang ingin ditanyakan?”",
+              "feedback": "Tepat. Hasil disimpulkan dengan bahasa pasien, jujur, tidak berlebihan, dan pasien diberi kesempatan bertanya (item 17).",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -652,17 +652,6 @@ const content: SkillContent = {
           "narration": "Pasien tampak agak lemas tetapi bisa bercakap dengan baik.",
           "patient": "“Dok, saya lemas terus, naik tangga sedikit sudah ngos-ngosan.”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Setelah salam dan identitas, menggali onset dan karakteristik lemas, gejala penyerta (pucat, pusing, benjolan, demam, penurunan berat badan), kemungkinan kehilangan darah (menstruasi, BAB hitam), pola makan, riwayat keluarga dan penyakit kronik, obat yang diminum, lalu merangkum.",
-              "feedback": "Tepat. Penggalian sistematis dan terarah (item 2–4). Pasien menyebut menstruasi lebih banyak dan lebih lama beberapa bulan ini serta jarang makan lauk hewani.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
             {
               "id": "b",
               "text": "Langsung menyimpulkan “Ibu pasti kurang darah” dan segera memeriksa.",
@@ -682,6 +671,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Setelah salam dan identitas, menggali onset dan karakteristik lemas, gejala penyerta (pucat, pusing, benjolan, demam, penurunan berat badan), kemungkinan kehilangan darah (menstruasi, BAB hitam), pola makan, riwayat keluarga dan penyakit kronik, obat yang diminum, lalu merangkum.",
+              "feedback": "Tepat. Penggalian sistematis dan terarah (item 2–4). Pasien menyebut menstruasi lebih banyak dan lebih lama beberapa bulan ini serta jarang makan lauk hewani.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -692,6 +692,16 @@ const content: SkillContent = {
           "patient": "“Gimana matanya, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyorotkan senter ke mata untuk memastikan, lalu menyebut sklera kuning.",
+              "feedback": "Kurang tepat. Konjungtiva dan sklera dinilai tanpa senter, dan sklera di skenario ini putih; jangan menambah temuan yang tidak ada.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Mencatat konjungtiva palpebra kanan dan kiri pucat (anemis) dan sklera tidak ikterik, lalu melanjutkan pemeriksaan tanpa menyimpulkan dulu.",
               "feedback": "Tepat. Temuan dicatat dengan benar dan dibandingkan kedua mata; kesimpulan menunggu seluruh pemeriksaan.",
@@ -701,16 +711,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyorotkan senter ke mata untuk memastikan, lalu menyebut sklera kuning.",
-              "feedback": "Kurang tepat. Konjungtiva dan sklera dinilai tanpa senter, dan sklera di skenario ini putih; jangan menambah temuan yang tidak ada.",
-              "scores": {
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -770,17 +770,6 @@ const content: SkillContent = {
           "patient": "“Leher saya nggak ada benjolan kok, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Tetap meraba kesepuluh kelompok kelenjar leher sesuai urutan checklist dalam posisi duduk dengan area terbuka, lalu aksila bilateral (lateral, subscapularis, sentral, pectoralis) dengan lengan disangga.",
-              "feedback": "Tepat. Item 9–11 lengkap. Tidak teraba pembesaran kelenjar; temuan negatif ini juga penting dilaporkan.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Melewatkan palpasi kelenjar karena pasien bilang tidak ada benjolan.",
               "feedback": "Kurang tepat. Kelenjar kecil sering tidak disadari pasien; palpasi tetap wajib.",
@@ -799,6 +788,17 @@ const content: SkillContent = {
                 "teknik": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Tetap meraba kesepuluh kelompok kelenjar leher sesuai urutan checklist dalam posisi duduk dengan area terbuka, lalu aksila bilateral (lateral, subscapularis, sentral, pectoralis) dengan lengan disangga.",
+              "feedback": "Tepat. Item 9–11 lengkap. Tidak teraba pembesaran kelenjar; temuan negatif ini juga penting dilaporkan.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -848,6 +848,16 @@ const content: SkillContent = {
           "patient": "“Tangan saya memang sering kelihatan putih, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Mencatat kuku cekung seperti sendok karena pasien pucat.",
+              "feedback": "Kurang tepat. Bentuk kuku di skenario ini normal; temuan dicatat sesuai yang terlihat, bukan yang diperkirakan.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Mencatat telapak tangan, lipatan telapak tangan, dan dasar kuku pucat bilateral, bentuk kuku normal, tanpa hematoma, dan mengenali bahwa temuan ini bersama konjungtiva pucat sesuai dengan tanda anemia.",
               "feedback": "Tepat. Item 16 dilakukan lengkap dan temuan dikenali sebagai satu pola: pucat di beberapa tempat sesuai dengan anemia yang perlu dipastikan dengan pemeriksaan darah.",
@@ -857,16 +867,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mencatat kuku cekung seperti sendok karena pasien pucat.",
-              "feedback": "Kurang tepat. Bentuk kuku di skenario ini normal; temuan dicatat sesuai yang terlihat, bukan yang diperkirakan.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -887,6 +887,16 @@ const content: SkillContent = {
           "patient": "“Jadi saya sakit apa, Dok? Bahaya nggak?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Ibu kena anemia defisiensi besi karena haid. Minum tablet besi tiga kali sehari.”",
+              "feedback": "Kurang tepat. Penyebab dan jenis anemia belum bisa dipastikan dari pemeriksaan fisik, dan pemberian terapi tidak dinilai di station ini. Sampaikan temuan dan sarankan pemeriksaan darah.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 0
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "“Bu, bagian dalam kelopak mata, bibir, telapak tangan, dan kuku Ibu tampak pucat. Tanda seperti ini bisa menunjukkan kadar sel darah merah Ibu kurang, yang dapat membuat badan lemas. Kelenjar getah bening, hati, dan limpa Ibu tidak membesar. Untuk memastikan dan mencari penyebabnya, Ibu perlu pemeriksaan darah dan kontrol ke dokter, termasuk membicarakan menstruasi yang banyak tadi. Ada yang ingin Ibu tanyakan?”",
               "feedback": "Tepat. Temuan disampaikan dengan bahasa pasien, jujur tanpa menakut-nakuti, tidak menetapkan diagnosis pasti atau terapi, menyarankan pemeriksaan darah lanjutan, dan membuka kesempatan bertanya (item 17–18).",
@@ -896,16 +906,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Ibu kena anemia defisiensi besi karena haid. Minum tablet besi tiga kali sehari.”",
-              "feedback": "Kurang tepat. Penyebab dan jenis anemia belum bisa dipastikan dari pemeriksaan fisik, dan pemberian terapi tidak dinilai di station ini. Sampaikan temuan dan sarankan pemeriksaan darah.",
-              "scores": {
-                "komunikasi": 1,
-                "interpretasi": 0
-              },
-              "next": null
             },
             {
               "id": "c",

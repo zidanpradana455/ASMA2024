@@ -309,17 +309,6 @@ const content: SkillContent = {
           "patient": "“Selamat pagi, Dok. Saya mau periksa telinga.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memberi salam, memperkenalkan diri, mengonfirmasi nama dan usia pasien, lalu bertanya, “Apa yang membuat Bapak ingin memeriksakan telinga?”",
-              "feedback": "Tepat. Salam, perkenalan, identitas, dan pertanyaan terbuka sesuai checklist item 1.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung bertanya, “Telinga yang kanan atau kiri yang sakit?”",
               "feedback": "Kurang tepat. Belum ada salam dan identitas, dan pertanyaan tertutup mengasumsikan ada keluhan sakit. Mulailah dengan salam lalu pertanyaan terbuka.",
@@ -338,6 +327,17 @@ const content: SkillContent = {
                 "urutan": 0
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam, memperkenalkan diri, mengonfirmasi nama dan usia pasien, lalu bertanya, “Apa yang membuat Bapak ingin memeriksakan telinga?”",
+              "feedback": "Tepat. Salam, perkenalan, identitas, dan pertanyaan terbuka sesuai checklist item 1.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -348,6 +348,16 @@ const content: SkillContent = {
           "patient": "“Sebenarnya tidak ada keluhan, Dok. Cuma khawatir saja.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Mengatakan, “Kalau tidak ada keluhan, tidak perlu banyak tanya. Kita langsung periksa saja.”",
+              "feedback": "Kurang tepat. Tanpa keluhan pun riwayat kesehatan dan pola hidup (paparan bising) tetap relevan dan dinilai di checklist.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menanyakan riwayat infeksi telinga, operasi, trauma, keluarga dengan gangguan pendengaran, cara membersihkan telinga, dan kebiasaan volume earphone; lalu meresume dan menjelaskan pemeriksaan dengan lampu kepala, otoskop, dan garpu tala serta meminta izin.",
               "feedback": "Tepat. Riwayat penyakit, keluarga, dan pola hidup tergali (item 3), resume dibuat (item 4), dan tujuan pemeriksaan dijelaskan dengan persetujuan (item 5).",
@@ -357,16 +367,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengatakan, “Kalau tidak ada keluhan, tidak perlu banyak tanya. Kita langsung periksa saja.”",
-              "feedback": "Kurang tepat. Tanpa keluhan pun riwayat kesehatan dan pola hidup (paparan bising) tetap relevan dan dinilai di checklist.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -426,17 +426,6 @@ const content: SkillContent = {
           "patient": "“Kalau terasa sakit, saya bilang ya, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menginspeksi depan dan belakang kedua daun telinga untuk mencari scar, bekas operasi, peradangan, dan pits/sinus; lalu meraba pinna, mastoid, tip mastoid, regio parotis, dan sendi temporomandibular sambil menanyakan nyeri.",
-              "feedback": "Tepat. Inspeksi mencakup daerah yang diminta checklist (item 9) dan palpasi lengkap pada lima lokasi (item 10). Hasil: tidak ada kelainan dan tidak nyeri tekan.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Melihat sekilas bagian depan daun telinga, lalu langsung mengambil otoskop.",
               "feedback": "Kurang tepat. Belakang telinga dan daerah preaurikula belum dilihat, dan palpasi (item 10) terlewat.",
@@ -455,6 +444,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Menginspeksi depan dan belakang kedua daun telinga untuk mencari scar, bekas operasi, peradangan, dan pits/sinus; lalu meraba pinna, mastoid, tip mastoid, regio parotis, dan sendi temporomandibular sambil menanyakan nyeri.",
+              "feedback": "Tepat. Inspeksi mencakup daerah yang diminta checklist (item 9) dan palpasi lengkap pada lima lokasi (item 10). Hasil: tidak ada kelainan dan tidak nyeri tekan.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -504,6 +504,16 @@ const content: SkillContent = {
           "patient": "“Ada kotorannya, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyatakan ada serumen sehingga liang telinga abnormal dan harus dibersihkan.",
+              "feedback": "Kurang tepat. Serumen sedikit yang tidak menutupi liang telinga adalah normal dan berfungsi melindungi liang telinga.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Menyimpulkan liang telinga kedua sisi lapang dengan sedikit serumen yang normal, membran timpani utuh dengan refleks cahaya positif (kanan ±jam 5, kiri ±jam 7).",
               "feedback": "Tepat. Serumen sedikit adalah normal; membran timpani utuh, pearly grey, dengan refleks cahaya di kuadran anteroinferior sesuai sisinya (item 14).",
@@ -513,16 +523,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyatakan ada serumen sehingga liang telinga abnormal dan harus dibersihkan.",
-              "feedback": "Kurang tepat. Serumen sedikit yang tidak menutupi liang telinga adalah normal dan berfungsi melindungi liang telinga.",
-              "scores": {
-                "interpretasi": 0,
-                "teknik": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -543,6 +543,16 @@ const content: SkillContent = {
           "patient": "“Nanti saya harus bilang apa, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Memukulkan garpu tala ke tepi meja agar bunyinya keras, lalu melakukan ketiga tes.",
+              "feedback": "Kurang tepat. Memukul ke benda keras menimbulkan nada tambahan dan bunyi terlalu keras; pukulkan ringan ke benda kenyal.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan apa yang harus dilaporkan pasien, menggetarkan garpu tala dengan memukulkannya ringan ke siku, melakukan Rinne, Weber, dan Schwabach dengan benar, lalu menginterpretasikan: Rinne (+) kedua telinga, Weber tanpa lateralisasi, Schwabach sama dengan pemeriksa.",
               "feedback": "Tepat. Teknik dan interpretasi ketiga tes sesuai item 15–17 dan glosarium checklist; hasilnya normal.",
@@ -552,16 +562,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Memukulkan garpu tala ke tepi meja agar bunyinya keras, lalu melakukan ketiga tes.",
-              "feedback": "Kurang tepat. Memukul ke benda keras menimbulkan nada tambahan dan bunyi terlalu keras; pukulkan ringan ke benda kenyal.",
-              "scores": {
-                "teknik": 0,
-                "interpretasi": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -582,17 +582,6 @@ const content: SkillContent = {
           "patient": "“Jadi bagaimana telinga saya, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Telinga luar, saluran telinga, dan gendang telinga Bapak kanan dan kiri baik, dan tes pendengaran sederhana tadi hasilnya normal. Supaya tetap baik, pakai earphone dengan volume secukupnya dan sesekali istirahatkan telinga, jangan membersihkan dengan cotton bud, dan periksa lagi bila pendengaran terasa turun atau telinga berdenging. Ada yang ingin ditanyakan?” Lalu mencuci tangan.",
-              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam (item 18), edukasi sesuai pola hidup pasien (item 19), memberi kesempatan bertanya, dan cuci tangan setelah pemeriksaan.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Membran timpani intak, refleks cahaya positif, Rinne positif bilateral, Weber tidak ada lateralisasi, Schwabach sama dengan pemeriksa.” Lalu mempersilakan pasien pulang.",
               "feedback": "Kurang tepat. Kesimpulannya benar, tetapi istilah medis tidak dipahami pasien dan edukasi belum diberikan.",
@@ -611,6 +600,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Telinga luar, saluran telinga, dan gendang telinga Bapak kanan dan kiri baik, dan tes pendengaran sederhana tadi hasilnya normal. Supaya tetap baik, pakai earphone dengan volume secukupnya dan sesekali istirahatkan telinga, jangan membersihkan dengan cotton bud, dan periksa lagi bila pendengaran terasa turun atau telinga berdenging. Ada yang ingin ditanyakan?” Lalu mencuci tangan.",
+              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam (item 18), edukasi sesuai pola hidup pasien (item 19), memberi kesempatan bertanya, dan cuci tangan setelah pemeriksaan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -668,6 +668,16 @@ const content: SkillContent = {
           "patient": "“Saya sudah coba korek pakai cotton bud, malah makin buntu.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menegur pasien, “Ibu salah, cotton bud itu berbahaya,” lalu langsung memeriksa.",
+              "feedback": "Kurang tepat. Edukasi diberikan di akhir dengan cara yang menghargai pasien; resume dan penjelasan tujuan pemeriksaan terlewat.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Melengkapi riwayat penyakit, keluarga, dan pola hidup, meresume (“Jadi, telinga kanan terasa buntu sejak 3 hari setelah berenang, tanpa nyeri dan cairan, dan Ibu biasa memakai cotton bud…”), lalu menjelaskan pemeriksaan dan meminta izin.",
               "feedback": "Tepat. Item 3–5 dilakukan: riwayat lengkap, resume sistematis, dan penjelasan tujuan dengan persetujuan.",
@@ -677,16 +687,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menegur pasien, “Ibu salah, cotton bud itu berbahaya,” lalu langsung memeriksa.",
-              "feedback": "Kurang tepat. Edukasi diberikan di akhir dengan cara yang menghargai pasien; resume dan penjelasan tujuan pemeriksaan terlewat.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -707,6 +707,16 @@ const content: SkillContent = {
           "patient": "“Telinganya tidak sakit kok, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Melewati palpasi karena pasien bilang tidak nyeri.",
+              "feedback": "Kurang tepat. Palpasi tetap dinilai di checklist (item 10); nyeri tekan bisa ada walau pasien tidak merasa nyeri spontan.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Menginspeksi depan dan belakang kedua telinga, meraba pinna, mastoid, tip mastoid, parotis, dan sendi temporomandibular, dimulai dari telinga kiri lalu kanan, sambil menanyakan nyeri.",
               "feedback": "Tepat. Inspeksi dan palpasi lengkap (item 9–10); tidak ada nyeri tekan. Memulai dari sisi yang tidak dikeluhkan membantu membandingkan.",
@@ -716,16 +726,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Melewati palpasi karena pasien bilang tidak nyeri.",
-              "feedback": "Kurang tepat. Palpasi tetap dinilai di checklist (item 10); nyeri tekan bisa ada walau pasien tidak merasa nyeri spontan.",
-              "scores": {
-                "teknik": 0,
-                "urutan": 1
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -746,17 +746,6 @@ const content: SkillContent = {
           "patient": "“Kelihatan apa, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Tidak mendorong spekulum lebih dalam; mencatat liang telinga kanan tertutup serumen sehingga membran timpani kanan tidak dapat dinilai, dan telinga kiri dalam batas normal.",
-              "feedback": "Tepat. Temuan dicatat apa adanya (item 14). Membran timpani yang tidak terlihat tidak boleh disebut normal, dan spekulum tidak dipakai untuk mendorong serumen.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mendorong spekulum lebih dalam untuk menembus serumen agar membran timpani terlihat.",
               "feedback": "Kurang tepat. Tindakan ini menyakitkan, bisa melukai liang telinga, dan justru mendorong serumen lebih dalam.",
@@ -775,6 +764,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Tidak mendorong spekulum lebih dalam; mencatat liang telinga kanan tertutup serumen sehingga membran timpani kanan tidak dapat dinilai, dan telinga kiri dalam batas normal.",
+              "feedback": "Tepat. Temuan dicatat apa adanya (item 14). Membran timpani yang tidak terlihat tidak boleh disebut normal, dan spekulum tidak dipakai untuk mendorong serumen.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -824,17 +824,6 @@ const content: SkillContent = {
           "patient": "“Aneh, Dok, justru yang kanan yang lebih keras.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menginterpretasikan Weber lateralisasi ke kanan dan Schwabach kanan memanjang; bersama Rinne kanan (−), pola ini sesuai dengan gangguan pendengaran tipe konduktif telinga kanan, sejalan dengan serumen yang menutup liang telinga.",
-              "feedback": "Tepat. Ketiga tes saling mendukung (item 16–17). Kesimpulan disebut “sesuai dengan”, bukan diagnosis pasti, dan dikaitkan dengan temuan otoskopi.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s7",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menginterpretasikan Weber lateralisasi ke kanan sebagai gangguan sensorineural telinga kanan.",
               "feedback": "Kurang tepat. Pada gangguan sensorineural, bunyi Weber terdengar lebih keras di telinga yang sehat. Lateralisasi ke kanan dengan Rinne kanan (−) dan Schwabach kanan memanjang mengarah ke tipe konduktif kanan.",
@@ -853,6 +842,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "Menginterpretasikan Weber lateralisasi ke kanan dan Schwabach kanan memanjang; bersama Rinne kanan (−), pola ini sesuai dengan gangguan pendengaran tipe konduktif telinga kanan, sejalan dengan serumen yang menutup liang telinga.",
+              "feedback": "Tepat. Ketiga tes saling mendukung (item 16–17). Kesimpulan disebut “sesuai dengan”, bukan diagnosis pasti, dan dikaitkan dengan temuan otoskopi.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s7",
+              "best": true
             }
           ]
         },
@@ -863,6 +863,16 @@ const content: SkillContent = {
           "patient": "“Jadi telinga saya kenapa, Dok? Apa saya jadi tuli?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Telinga Ibu ada gangguan pendengaran konduktif kanan, Rinne negatif dan Weber lateralisasi ke kanan.” Lalu mempersilakan pasien pulang.",
+              "feedback": "Kurang tepat. Istilah medis tidak dipahami pasien, kekhawatiran pasien tentang tuli tidak dijawab, dan edukasi serta rencana lanjutan tidak disampaikan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "“Saluran telinga kanan Ibu tertutup kotoran telinga yang mengeras, jadi gendang telinganya belum bisa dilihat. Tes garpu tala menunjukkan suara terhambat masuk lewat saluran telinga, lebih cocok dengan sumbatan itu daripada gangguan saraf pendengaran. Kotoran ini perlu dibersihkan oleh dokter dengan alat yang sesuai, lalu gendang telinga diperiksa ulang. Sementara itu jangan dikorek dengan cotton bud atau benda lain dan jaga telinga tetap kering. Segera periksa bila muncul nyeri atau keluar cairan. Ada yang ingin ditanyakan?” Lalu mencuci tangan.",
               "feedback": "Tepat. Hasil disampaikan dengan bahasa awam dan menenangkan tanpa memastikan diagnosis (item 18), perlunya penanganan lanjutan oleh dokter disampaikan sesuai keterbatasan (item 20), dan edukasi sederhana relevan dengan kebiasaan pasien (item 19).",
@@ -872,16 +882,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Telinga Ibu ada gangguan pendengaran konduktif kanan, Rinne negatif dan Weber lateralisasi ke kanan.” Lalu mempersilakan pasien pulang.",
-              "feedback": "Kurang tepat. Istilah medis tidak dipahami pasien, kekhawatiran pasien tentang tuli tidak dijawab, dan edukasi serta rencana lanjutan tidak disampaikan.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 1
-              },
-              "next": null
             },
             {
               "id": "c",

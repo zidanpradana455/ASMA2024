@@ -298,17 +298,6 @@ const content: SkillContent = {
           "patient": "“Selamat pagi, Dok. Saya mau cek kesehatan saja.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memberi salam, memperkenalkan diri, menanyakan nama dan usia pasien, menjelaskan bahwa akan diperiksa tanda vital dan perut beserta tujuannya, lalu meminta izin.",
-              "feedback": "Tepat. Salam, perkenalan, identitas, penjelasan tujuan dan prosedur, serta permintaan izin semuanya dilakukan sebelum menyentuh pasien (item 1–2).",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung meminta pasien berbaring dan membuka bajunya karena pemeriksaan harus cepat.",
               "feedback": "Kurang tepat. Tanpa perkenalan, identitas, penjelasan, dan izin, pasien bisa merasa tidak nyaman. Mulailah dengan salam, perkenalan, identitas, penjelasan, lalu minta izin.",
@@ -327,6 +316,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam, memperkenalkan diri, menanyakan nama dan usia pasien, menjelaskan bahwa akan diperiksa tanda vital dan perut beserta tujuannya, lalu meminta izin.",
+              "feedback": "Tepat. Salam, perkenalan, identitas, penjelasan tujuan dan prosedur, serta permintaan izin semuanya dilakukan sebelum menyentuh pasien (item 1–2).",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -374,16 +374,6 @@ const content: SkillContent = {
           "narration": "Tanda vital selesai dan alat sudah dirapikan. Anda membersihkan tangan lagi dengan handrub, lalu akan memulai pemeriksaan abdomen.",
           "choices": [
             {
-              "id": "a",
-              "text": "Meminta pasien berbaring dengan kaki lurus, berdiri di sisi kiri pasien, lalu membuka baju sampai dada.",
-              "feedback": "Kurang tepat. Kaki lurus membuat otot perut tegang, dan pemeriksa seharusnya berdiri di sisi kanan.",
-              "scores": {
-                "teknik": 0,
-                "komunikasi": 1
-              },
-              "next": "s4"
-            },
-            {
               "id": "b",
               "text": "Berdiri di sisi kanan, meminta pasien berbaring dan membuka area perut, menutup bagian lain dengan selimut, lalu menekuk lututnya dan menyangga dengan 2 bantal.",
               "feedback": "Tepat (item 8). Lutut ditekuk agar otot perut rileks, dan posisi ini dipertahankan sampai pemeriksaan selesai. Selimut menjaga privasi pasien.",
@@ -393,6 +383,16 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien berbaring dengan kaki lurus, berdiri di sisi kiri pasien, lalu membuka baju sampai dada.",
+              "feedback": "Kurang tepat. Kaki lurus membuat otot perut tegang, dan pemeriksa seharusnya berdiri di sisi kanan.",
+              "scores": {
+                "teknik": 0,
+                "komunikasi": 1
+              },
+              "next": "s4"
             },
             {
               "id": "c",
@@ -412,17 +412,6 @@ const content: SkillContent = {
           "narration": "Area abdomen sudah terbuka dan pasien berbaring nyaman dengan lutut ditekuk.",
           "choices": [
             {
-              "id": "a",
-              "text": "Mengamati seluruh abdomen: bentuk dan kontur dibandingkan dengan dada, kulit, pembuluh darah, massa, lalu mencondongkan badan setinggi perut untuk melihat peristaltik dan pulsasi.",
-              "feedback": "Tepat (item 9). Inspeksi mencakup bentuk, kulit, pembuluh darah, massa, peristaltik, dan pulsasi. Temuan: perut datar, simetris, tidak ada bekas luka, pelebaran vena, atau massa yang tampak.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Melihat sekilas dari kepala pasien, lalu langsung mengambil stetoskop.",
               "feedback": "Kurang tepat. Inspeksi yang terburu-buru dapat melewatkan bekas luka, pelebaran vena, atau massa. Amati seluruh abdomen secara sistematis, termasuk dari samping.",
@@ -441,6 +430,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Mengamati seluruh abdomen: bentuk dan kontur dibandingkan dengan dada, kulit, pembuluh darah, massa, lalu mencondongkan badan setinggi perut untuk melihat peristaltik dan pulsasi.",
+              "feedback": "Tepat (item 9). Inspeksi mencakup bentuk, kulit, pembuluh darah, massa, peristaltik, dan pulsasi. Temuan: perut datar, simetris, tidak ada bekas luka, pelebaran vena, atau massa yang tampak.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -449,16 +449,6 @@ const content: SkillContent = {
           "title": "Auskultasi",
           "narration": "Inspeksi selesai. Anda memegang stetoskop.",
           "choices": [
-            {
-              "id": "a",
-              "text": "Melakukan perkusi terlebih dahulu agar tahu letak organ, baru auskultasi.",
-              "feedback": "Kurang tepat. Pada abdomen urutannya inspeksi – auskultasi – perkusi – palpasi. Ketukan dan tekanan bisa memengaruhi bising usus.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 1
-              },
-              "next": "s6"
-            },
             {
               "id": "b",
               "text": "Menghangatkan diafragma stetoskop, meletakkannya di 1 titik di abdomen, dan mendengarkan bising usus selama 1 menit.",
@@ -469,6 +459,16 @@ const content: SkillContent = {
               },
               "next": "s6",
               "best": true
+            },
+            {
+              "id": "a",
+              "text": "Melakukan perkusi terlebih dahulu agar tahu letak organ, baru auskultasi.",
+              "feedback": "Kurang tepat. Pada abdomen urutannya inspeksi – auskultasi – perkusi – palpasi. Ketukan dan tekanan bisa memengaruhi bising usus.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 1
+              },
+              "next": "s6"
             },
             {
               "id": "c",
@@ -488,6 +488,16 @@ const content: SkillContent = {
           "narration": "Bising usus normal. Anda menghangatkan tangan dan bersiap melakukan perkusi.",
           "choices": [
             {
+              "id": "b",
+              "text": "Perkusi 13 titik, lalu perkusi lien hanya sekali tanpa meminta pasien menarik napas.",
+              "feedback": "Belum lengkap. Liver span tidak diukur, dan perkusi lien harus dibandingkan antara ekspirasi dan inspirasi dalam.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Perkusi 13 titik di keempat kuadran; mengukur liver span di linea midclavicularis kanan dan batas lobus kiri di garis tengah; perkusi lien di sela iga terbawah linea axillaris anterior kiri saat ekspirasi lalu saat inspirasi dalam.",
               "feedback": "Tepat (item 11–13). Temuan: timpani di seluruh kuadran kecuali area hepar, liver span kanan 9 cm, dan perkusi lien tetap timpani saat ekspirasi maupun inspirasi dalam. Semuanya normal.",
@@ -497,16 +507,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Perkusi 13 titik, lalu perkusi lien hanya sekali tanpa meminta pasien menarik napas.",
-              "feedback": "Belum lengkap. Liver span tidak diukur, dan perkusi lien harus dibandingkan antara ekspirasi dan inspirasi dalam.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -527,6 +527,16 @@ const content: SkillContent = {
           "patient": "“Tidak ada yang sakit, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung palpasi dalam dengan kuat di seluruh perut tanpa melihat wajah pasien.",
+              "feedback": "Kurang tepat. Mulai dengan palpasi superfisial yang lembut, lalu palpasi dalam, sambil memperhatikan ekspresi pasien.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Palpasi superfisial lalu dalam di keempat kuadran sambil memperhatikan wajah pasien, dilanjutkan palpasi bimanual hepar dan lien saat pasien menarik napas dalam, serta ginjal.",
               "feedback": "Tepat (item 14). Temuan: dinding perut lemas, tidak ada nyeri tekan, tidak teraba massa; hepar, lien, dan ginjal tidak teraba. Semuanya normal.",
@@ -536,16 +546,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung palpasi dalam dengan kuat di seluruh perut tanpa melihat wajah pasien.",
-              "feedback": "Kurang tepat. Mulai dengan palpasi superfisial yang lembut, lalu palpasi dalam, sambil memperhatikan ekspresi pasien.",
-              "scores": {
-                "teknik": 0,
-                "interpretasi": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -576,6 +576,16 @@ const content: SkillContent = {
               "next": null
             },
             {
+              "id": "c",
+              "text": "“Normal semua, Pak. Silakan pulang.”",
+              "feedback": "Belum cukup. Hasil perlu disimpulkan lebih jelas, edukasi sederhana perlu diberikan, dan cuci tangan setelah pemeriksaan jangan terlewat.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 1
+              },
+              "next": null
+            },
+            {
               "id": "b",
               "text": "Cuci tangan, lalu: “Tekanan darah, suhu, nadi, dan napas Bapak normal. Bentuk perut, suara usus, serta ukuran hati dan limpa juga normal, tidak ada nyeri saat ditekan.” Dilanjutkan edukasi: cek kesehatan berkala, tetap tidak merokok, olahraga rutin, makan seimbang dan teratur, istirahat cukup, kelola stres.",
               "feedback": "Tepat (item 15–17 dan 19). Hasil disimpulkan dan disampaikan dengan bahasa pasien, edukasi sesuai checklist, dan cuci tangan setelah pemeriksaan.",
@@ -585,16 +595,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "c",
-              "text": "“Normal semua, Pak. Silakan pulang.”",
-              "feedback": "Belum cukup. Hasil perlu disimpulkan lebih jelas, edukasi sederhana perlu diberikan, dan cuci tangan setelah pemeriksaan jangan terlewat.",
-              "scores": {
-                "komunikasi": 1,
-                "interpretasi": 1
-              },
-              "next": null
             }
           ]
         }
@@ -613,16 +613,6 @@ const content: SkillContent = {
           "patient": "“Dok, ulu hati saya perih sejak dua hari ini.”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Wah, itu pasti maag, Bu. Langsung saya periksa ya.”",
-              "feedback": "Kurang tepat. Jangan menyimpulkan diagnosis sebelum memeriksa. Mulailah dengan salam, perkenalan, identitas, penjelasan, dan izin.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
-            },
-            {
               "id": "b",
               "text": "Memberi salam dan memperkenalkan diri, menanyakan identitas, menunjukkan empati atas keluhannya, menjelaskan pemeriksaan tanda vital dan perut beserta tujuannya, lalu meminta izin.",
               "feedback": "Tepat (item 1–2). Empati penting karena pasien sedang tidak nyaman, dan izin diminta sebelum pemeriksaan.",
@@ -632,6 +622,16 @@ const content: SkillContent = {
               },
               "next": "s2",
               "best": true
+            },
+            {
+              "id": "a",
+              "text": "“Wah, itu pasti maag, Bu. Langsung saya periksa ya.”",
+              "feedback": "Kurang tepat. Jangan menyimpulkan diagnosis sebelum memeriksa. Mulailah dengan salam, perkenalan, identitas, penjelasan, dan izin.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
             },
             {
               "id": "c",
@@ -651,6 +651,16 @@ const content: SkillContent = {
           "narration": "Pasien setuju diperiksa. Anda sudah mencuci tangan.",
           "choices": [
             {
+              "id": "b",
+              "text": "Melewati tanda vital karena keluhan pasien ada di perut.",
+              "feedback": "Kurang tepat. Tanda vital adalah bagian checklist station ini dan tetap harus diperiksa.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Mengukur tekanan darah, suhu, nadi radialis 1 menit, dan napas 1 menit secara diam-diam.",
               "feedback": "Tepat (item 3–6). Hasil: TD 116/78 mmHg, suhu 36,8 °C, nadi 84 kali/menit reguler, napas 18 kali/menit. Tanda vital dalam batas normal.",
@@ -660,16 +670,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Melewati tanda vital karena keluhan pasien ada di perut.",
-              "feedback": "Kurang tepat. Tanda vital adalah bagian checklist station ini dan tetap harus diperiksa.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -843,6 +843,15 @@ const content: SkillContent = {
           "narration": "Nyeri tekan didapat di perut bagian atas tengah, tepat di bawah processus xiphoideus, di antara kedua arkus kosta. Temuan lain dalam batas normal.",
           "choices": [
             {
+              "id": "b",
+              "text": "Nyeri tekan di regio hipokondrium kanan.",
+              "feedback": "Kurang tepat. Hipokondrium kanan berada di kanan atas di bawah arkus kosta kanan; lokasi ini di atas tengah, yaitu epigastrium.",
+              "scores": {
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Nyeri tekan di regio epigastrium.",
               "feedback": "Tepat. Regio atas tengah di bawah processus xiphoideus, diapit hipokondrium kanan dan kiri, adalah epigastrium.",
@@ -851,15 +860,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Nyeri tekan di regio hipokondrium kanan.",
-              "feedback": "Kurang tepat. Hipokondrium kanan berada di kanan atas di bawah arkus kosta kanan; lokasi ini di atas tengah, yaitu epigastrium.",
-              "scores": {
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -879,6 +879,17 @@ const content: SkillContent = {
           "patient": "“Jadi perut saya kenapa, Dok?”",
           "choices": [
             {
+              "id": "c",
+              "text": "“Tekanan darah, suhu, nadi, dan napas Ibu normal. Saat perut diperiksa, ada nyeri ketika ulu hati saya tekan, sedangkan bagian perut lainnya, suara usus, serta ukuran hati dan limpa baik. Nyeri di ulu hati ini masih perlu diperiksa lebih lanjut untuk mengetahui penyebabnya.” Dilanjutkan edukasi: makan teratur dan seimbang, tidak merokok, istirahat cukup, kelola stres, olahraga rutin, dan cek kesehatan berkala.",
+              "feedback": "Tepat (item 15, 16, 19). Temuan dan lokasinya disampaikan dengan bahasa pasien, hasil normal juga disebutkan, tanpa diagnosis atau pengobatan, diikuti edukasi sesuai checklist.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
+            },
+            {
               "id": "a",
               "text": "“Ibu ada nyeri tekan epigastrium, bising usus normal, timpani, hepar dan lien tidak teraba.”",
               "feedback": "Kurang tepat. Isinya benar, tetapi istilah medis tidak dipahami pasien. Gunakan bahasa sehari-hari seperti “ulu hati” dan “nyeri saat ditekan”.",
@@ -897,17 +908,6 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": null
-            },
-            {
-              "id": "c",
-              "text": "“Tekanan darah, suhu, nadi, dan napas Ibu normal. Saat perut diperiksa, ada nyeri ketika ulu hati saya tekan, sedangkan bagian perut lainnya, suara usus, serta ukuran hati dan limpa baik. Nyeri di ulu hati ini masih perlu diperiksa lebih lanjut untuk mengetahui penyebabnya.” Dilanjutkan edukasi: makan teratur dan seimbang, tidak merokok, istirahat cukup, kelola stres, olahraga rutin, dan cek kesehatan berkala.",
-              "feedback": "Tepat (item 15, 16, 19). Temuan dan lokasinya disampaikan dengan bahasa pasien, hasil normal juga disebutkan, tanpa diagnosis atau pengobatan, diikuti edukasi sesuai checklist.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
             }
           ]
         }

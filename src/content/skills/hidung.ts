@@ -328,18 +328,6 @@ const content: SkillContent = {
           "patient": "“Sekarang sudah lega, Dok, cuma ingin dicek saja.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menanyakan bersin, sekret, mimisan, nyeri wajah, dan pemicu; lalu menanyakan pola hidup (merokok, paparan debu atau asap), keluhan serupa di keluarga, dan di lingkungan sekitar.",
-              "feedback": "Tepat. Eksplorasi masalah (item 2) lengkap dan ketiga poin faktor risiko di glosarium item 3 ditanyakan.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "interpretasi": 2
-              },
-              "next": "s3",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menanyakan keluhan penyerta saja, lalu beralih ke pemeriksaan.",
               "feedback": "Kurang lengkap. Faktor risiko (pola hidup, keluarga, lingkungan sekitar) tidak ditanyakan sehingga item 3 bernilai 0.",
@@ -360,6 +348,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Menanyakan bersin, sekret, mimisan, nyeri wajah, dan pemicu; lalu menanyakan pola hidup (merokok, paparan debu atau asap), keluhan serupa di keluarga, dan di lingkungan sekitar.",
+              "feedback": "Tepat. Eksplorasi masalah (item 2) lengkap dan ketiga poin faktor risiko di glosarium item 3 ditanyakan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "interpretasi": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -368,6 +368,16 @@ const content: SkillContent = {
           "title": "Resume dan persetujuan",
           "narration": "Anamnesis selesai. Pasien tidak merokok, tidak ada keluhan serupa di keluarga maupun lingkungan.",
           "choices": [
+            {
+              "id": "b",
+              "text": "Berkata, “Baik, sekarang saya periksa hidungnya, ya,” lalu langsung bersiap.",
+              "feedback": "Kurang tepat. Resume tidak disampaikan dan tujuan tidak dijelaskan, sehingga item 4 dan 5 tidak mendapat nilai penuh.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s4"
+            },
             {
               "id": "a",
               "text": "Menyampaikan resume yang runtut (identitas, keluhan, perjalanan, keluhan penyerta, faktor risiko), lalu menjelaskan tujuan pemeriksaan hidung dan bertanya, “Apakah Bapak bersedia diperiksa?”",
@@ -378,16 +388,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Berkata, “Baik, sekarang saya periksa hidungnya, ya,” lalu langsung bersiap.",
-              "feedback": "Kurang tepat. Resume tidak disampaikan dan tujuan tidak dijelaskan, sehingga item 4 dan 5 tidak mendapat nilai penuh.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -446,17 +446,6 @@ const content: SkillContent = {
           "narration": "Pasien bernapas tenang lewat hidung. Hidung tampak simetris, kulit hidung dan sekitarnya tidak tampak kemerahan atau bengkak.",
           "choices": [
             {
-              "id": "a",
-              "text": "Menyebutkan: bernapas lewat hidung, hidung simetris, kulit tenang. Lalu meraba dorsum hidung, menekan kedua pipi dan daerah antara kedua bola mata, serta kedua dahi sambil menanyakan nyeri.",
-              "feedback": "Tepat. Ketiga poin inspeksi (item 9) dan ketiga daerah palpasi (item 10) dilakukan. Tidak ada nyeri tekan.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mengamati sebentar dalam diam, lalu menekan kedua pipi saja.",
               "feedback": "Kurang lengkap. Temuan inspeksi harus diucapkan, dan palpasi seharusnya juga di hidung, antara kedua bola mata, dan dahi.",
@@ -475,6 +464,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Menyebutkan: bernapas lewat hidung, hidung simetris, kulit tenang. Lalu meraba dorsum hidung, menekan kedua pipi dan daerah antara kedua bola mata, serta kedua dahi sambil menanyakan nyeri.",
+              "feedback": "Tepat. Ketiga poin inspeksi (item 9) dan ketiga daerah palpasi (item 10) dilakukan. Tidak ada nyeri tekan.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -522,6 +522,16 @@ const content: SkillContent = {
           "narration": "Dengan kepala tegak lalu sedikit ditengadahkan, Anda melihat di kedua sisi: mukosa merah muda dan basah, konka inferior dan media tidak membesar, septum lurus di tengah, tidak ada sekret maupun massa.",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyebutkan: “Hidung normal.”",
+              "feedback": "Kurang. Item 14 menilai narasi mukosa, konka, dan septum; menyebut “normal” saja tidak bisa dinilai.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Menyebutkan: “Kanan dan kiri: mukosa cavum nasi merah muda, basah; konka eutrofi; septum di tengah; tidak tampak sekret maupun massa.”",
               "feedback": "Tepat. Ketiga unsur item 14 (mukosa, konka, septum) dinarasikan, ditambah sekret dan massa.",
@@ -531,16 +541,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyebutkan: “Hidung normal.”",
-              "feedback": "Kurang. Item 14 menilai narasi mukosa, konka, dan septum; menyebut “normal” saja tidak bisa dinilai.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -561,6 +561,17 @@ const content: SkillContent = {
           "patient": "“Bagaimana hasilnya, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Merapatkan spekulum lalu menariknya, meletakkannya di meja, dan berkata, “Konka eutrofi, septum di tengah.”",
+              "feedback": "Kurang tepat. Spekulum yang ditarik tertutup dapat mencabut bulu hidung, spekulum bekas harus di nierbeken, dan hasil perlu disampaikan dengan bahasa awam disertai edukasi.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "Mengeluarkan spekulum dengan bibir tetap sedikit terbuka, meletakkannya di nierbeken, cuci tangan, lalu menjelaskan bahwa hidung bagian luar dan dalam tampak baik, menyarankan menghindari asap rokok dan debu, serta kembali bila keluhan muncul lagi atau memberat.",
               "feedback": "Tepat. Item 15, 16, 7, 17, dan 18 dilakukan dengan urut, dan hasil disampaikan dengan bahasa awam.",
@@ -571,17 +582,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Merapatkan spekulum lalu menariknya, meletakkannya di meja, dan berkata, “Konka eutrofi, septum di tengah.”",
-              "feedback": "Kurang tepat. Spekulum yang ditarik tertutup dapat mencabut bulu hidung, spekulum bekas harus di nierbeken, dan hasil perlu disampaikan dengan bahasa awam disertai edukasi.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1,
-                "teknik": 0
-              },
-              "next": null
             },
             {
               "id": "c",
@@ -611,17 +611,6 @@ const content: SkillContent = {
           "patient": "“Sudah sekitar tiga bulan, Dok. Bersin bisa berkali-kali kalau pagi, terus ingusnya encer, bening.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menanyakan sisi hidung yang tersumbat, pola waktu, pemicu, warna dan kekentalan sekret, gatal hidung atau mata, mimisan, dan nyeri wajah.",
-              "feedback": "Tepat. Eksplorasi keluhan yang lengkap membantu mengenali pola keluhan dan menentukan apa yang dicari saat pemeriksaan.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung bertanya, “Ibu alergi, ya?”",
               "feedback": "Kurang tepat. Pertanyaan menggiring dan tidak menggali keluhan; biarkan pasien bercerita lalu tanyakan detailnya.",
@@ -640,6 +629,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Menanyakan sisi hidung yang tersumbat, pola waktu, pemicu, warna dan kekentalan sekret, gatal hidung atau mata, mimisan, dan nyeri wajah.",
+              "feedback": "Tepat. Eksplorasi keluhan yang lengkap membantu mengenali pola keluhan dan menentukan apa yang dicari saat pemeriksaan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -690,6 +690,17 @@ const content: SkillContent = {
           "narration": "Anamnesis dirasa cukup. Alat sudah tersedia di meja.",
           "choices": [
             {
+              "id": "b",
+              "text": "Memakai headlamp dan langsung memeriksa sambil berdiri, menjelaskan tujuan setelah spekulum masuk.",
+              "feedback": "Kurang tepat. Resume dan consent harus sebelum pemeriksaan, dan berdiri membungkuk bernilai 0 untuk posisi.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0,
+                "teknik": 0
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Menyampaikan resume yang runtut, menjelaskan tujuan pemeriksaan dan meminta persetujuan, menyebutkan alat, memakai headlamp dengan benar, cuci tangan, lalu duduk oblique dengan lutut bersentuhan.",
               "feedback": "Tepat. Item 4 sampai 8 dilakukan berurutan dan sesuai glosarium.",
@@ -700,17 +711,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Memakai headlamp dan langsung memeriksa sambil berdiri, menjelaskan tujuan setelah spekulum masuk.",
-              "feedback": "Kurang tepat. Resume dan consent harus sebelum pemeriksaan, dan berdiri membungkuk bernilai 0 untuk posisi.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0,
-                "teknik": 0
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -732,6 +732,16 @@ const content: SkillContent = {
           "patient": "“Maaf, Dok, hidung saya agak mampet.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyebutkan “hidung simetris” lalu langsung ke spekulum tanpa palpasi.",
+              "feedback": "Kurang lengkap. Pola napas dan kulit hidung tidak disebutkan, dan palpasi (item 10) terlewat.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s5"
+            },
+            {
               "id": "a",
               "text": "Menyebutkan: tampak sesekali bernapas lewat mulut, hidung simetris, kulit di sekitar lubang hidung sedikit kemerahan. Lalu meraba hidung, kedua pipi dan daerah antara kedua bola mata, serta kedua dahi sambil membandingkan kiri–kanan.",
               "feedback": "Tepat. Ketiga poin inspeksi dan ketiga daerah palpasi dilakukan. Tidak ditemukan nyeri tekan.",
@@ -741,16 +751,6 @@ const content: SkillContent = {
               },
               "next": "s5",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyebutkan “hidung simetris” lalu langsung ke spekulum tanpa palpasi.",
-              "feedback": "Kurang lengkap. Pola napas dan kulit hidung tidak disebutkan, dan palpasi (item 10) terlewat.",
-              "scores": {
-                "teknik": 0,
-                "interpretasi": 1
-              },
-              "next": "s5"
             },
             {
               "id": "c",
@@ -770,17 +770,6 @@ const content: SkillContent = {
           "narration": "Anda memilih spekulum hidung yang sesuai ukuran lubang hidung pasien.",
           "choices": [
             {
-              "id": "a",
-              "text": "Menggenggam spekulum seperti rem tangan dengan telunjuk di dorsum hidung, tangan lain di belakang kepala; memasukkan tertutup, membuka perlahan tanpa menekan septum, menilai dengan kepala tegak lalu sedikit ditengadahkan, kemudian sisi lainnya.",
-              "feedback": "Tepat. Teknik item 12 dan 13 benar dan kedua posisi kepala dipakai sehingga konka inferior maupun media dapat dinilai.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Membuka spekulum lebar-lebar ke arah septum agar konka terlihat jelas.",
               "feedback": "Kurang tepat. Menekan septum menimbulkan nyeri dan dapat memicu mimisan; bibir spekulum dibuka perlahan secukupnya.",
@@ -799,6 +788,17 @@ const content: SkillContent = {
                 "teknik": 1
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Menggenggam spekulum seperti rem tangan dengan telunjuk di dorsum hidung, tangan lain di belakang kepala; memasukkan tertutup, membuka perlahan tanpa menekan septum, menilai dengan kepala tegak lalu sedikit ditengadahkan, kemudian sisi lainnya.",
+              "feedback": "Tepat. Teknik item 12 dan 13 benar dan kedua posisi kepala dipakai sehingga konka inferior maupun media dapat dinilai.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -847,18 +847,6 @@ const content: SkillContent = {
           "patient": "“Hidung saya kenapa, Dok? Bahaya tidak?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mengeluarkan spekulum dengan bibir sedikit terbuka, menaruhnya di nierbeken, cuci tangan, lalu menjelaskan: “Bagian dalam dinding hidung Ibu tampak bengkak dan pucat dengan cairan bening. Gambaran ini sesuai dengan reaksi hidung terhadap pemicu seperti debu. Untuk memastikannya perlu pemeriksaan lanjutan. Sementara itu sebaiknya hindari debu dan asap rokok, pakai masker saat membersihkan gudang, dan jaga rumah tetap bersih.”",
-              "feedback": "Tepat. Teknik akhir benar (item 15, 16, 7), hasil disampaikan dengan bahasa awam tanpa diagnosis pasti (item 17), edukasi sederhana sesuai pemicu (item 18), dan menyebut perlunya pemeriksaan lanjutan (item 19).",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menjelaskan, “Ibu menderita rinitis alergi kronis dan harus minum obat alergi setiap hari,” setelah menaruh spekulum di nierbeken.",
               "feedback": "Kurang tepat. Temuan disampaikan sebagai diagnosis pasti dengan istilah medis dan keputusan obat, padahal stase ini hanya meminta menyampaikan temuan dan edukasi sederhana.",
@@ -879,6 +867,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "Mengeluarkan spekulum dengan bibir sedikit terbuka, menaruhnya di nierbeken, cuci tangan, lalu menjelaskan: “Bagian dalam dinding hidung Ibu tampak bengkak dan pucat dengan cairan bening. Gambaran ini sesuai dengan reaksi hidung terhadap pemicu seperti debu. Untuk memastikannya perlu pemeriksaan lanjutan. Sementara itu sebaiknya hindari debu dan asap rokok, pakai masker saat membersihkan gudang, dan jaga rumah tetap bersih.”",
+              "feedback": "Tepat. Teknik akhir benar (item 15, 16, 7), hasil disampaikan dengan bahasa awam tanpa diagnosis pasti (item 17), edukasi sederhana sesuai pemicu (item 18), dan menyebut perlunya pemeriksaan lanjutan (item 19).",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

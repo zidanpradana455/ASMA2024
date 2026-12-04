@@ -337,6 +337,16 @@ const content: SkillContent = {
           "patient": "“Selamat pagi, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung meminta pasien naik ke timbangan karena tujuannya hanya mengukur berat badan.",
+              "feedback": "Kurang tepat. Salam, perkenalan, identitas, anamnesis, dan consent harus dilakukan sebelum pengukuran.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Membalas salam, memperkenalkan diri sebagai dokter yang bertugas, lalu menanyakan nama, umur, dan pekerjaan pasien.",
               "feedback": "Tepat. Item 1 checklist: memberi salam, mengenalkan diri, dan menanyakan identitas.",
@@ -346,16 +356,6 @@ const content: SkillContent = {
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung meminta pasien naik ke timbangan karena tujuannya hanya mengukur berat badan.",
-              "feedback": "Kurang tepat. Salam, perkenalan, identitas, anamnesis, dan consent harus dilakukan sebelum pengukuran.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -376,6 +376,17 @@ const content: SkillContent = {
           "patient": "“Sejak kerja kantoran setahun ini, celana saya rasanya agak sesak, Dok. Saya mau mulai olahraga, tapi ingin tahu dulu berat badan saya masih ideal atau tidak.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Mengatakan “Kalau begitu langsung saja kita timbang, Pak” tanpa bertanya lebih lanjut.",
+              "feedback": "Kurang tepat. Item 2–4 menilai anamnesis; hasil pengukuran baru bermakna bila dikaitkan dengan keluhan dan faktor risiko.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 0,
+                "interpretasi": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menanyakan sejak kapan dan berapa banyak berat badan naik, apakah mengganggu aktivitas, apa yang memperberat atau memperbaiki, serta gejala penyerta seperti mudah lelah, sesak saat aktivitas, atau nyeri sendi.",
               "feedback": "Tepat. Unsur keluhan utama di item 2 tergali, termasuk gejala penyerta. Menurut catatan checklist, dua gejala penyerta sudah dianggap sempurna. Pasien menyangkal mudah lelah, sesak, maupun nyeri sendi.",
@@ -386,17 +397,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengatakan “Kalau begitu langsung saja kita timbang, Pak” tanpa bertanya lebih lanjut.",
-              "feedback": "Kurang tepat. Item 2–4 menilai anamnesis; hasil pengukuran baru bermakna bila dikaitkan dengan keluhan dan faktor risiko.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 0,
-                "interpretasi": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -418,18 +418,6 @@ const content: SkillContent = {
           "patient": "“Saya tidak pernah sakit berat, Dok. Bapak saya darah tinggi. Saya tidak merokok, olahraga jarang karena sibuk.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Melengkapi riwayat penyakit dahulu, keluarga, dan pribadi (pola makan, aktivitas fisik, rokok, alkohol, tidur, stres), lalu menyampaikan resume dan meminta pasien mengonfirmasi.",
-              "feedback": "Tepat. Item 3 dan 4 terpenuhi. Resume: berat badan terasa naik sejak setahun, tanpa gejala penyerta, ayah hipertensi, kurang aktivitas fisik, tidak merokok.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "interpretasi": 2
-              },
-              "next": "s4",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menanyakan riwayat keluarga saja karena pasien sudah menyebut tidak pernah sakit.",
               "feedback": "Kurang lengkap. Riwayat pribadi dan gaya hidup juga dinilai, dan resume masalah (item 4) belum dilakukan.",
@@ -450,6 +438,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Melengkapi riwayat penyakit dahulu, keluarga, dan pribadi (pola makan, aktivitas fisik, rokok, alkohol, tidur, stres), lalu menyampaikan resume dan meminta pasien mengonfirmasi.",
+              "feedback": "Tepat. Item 3 dan 4 terpenuhi. Resume: berat badan terasa naik sejak setahun, tanpa gejala penyerta, ayah hipertensi, kurang aktivitas fisik, tidak merokok.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "interpretasi": 2
+              },
+              "next": "s4",
+              "best": true
             }
           ]
         },
@@ -502,18 +502,6 @@ const content: SkillContent = {
           "patient": "“Langsung naik saja, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Meminta pasien melepas sepatu dan meletakkan barang bawaan, berdiri tegak di tengah timbangan dengan berat rata di kedua kaki tanpa berpegangan; Anda berdiri di depan skala, membaca saat stabil (62,0 kg), lalu mengulang (62,2 kg).",
-              "feedback": "Tepat. Instruksi (item 8), landmark berat dibagi rata kedua telapak kaki (item 9), posisi dokter di depan skala, dan pengulangan (item 10) terpenuhi.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2,
-                "urutan": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Membiarkan pasien naik dengan sepatu lalu mengurangi “kira-kira 1 kg” dari hasilnya.",
               "feedback": "Kurang tepat. Checklist meminta alas kaki dan barang bawaan dilepas; mengira-ngira koreksi membuat hasil tidak akurat.",
@@ -534,6 +522,18 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien melepas sepatu dan meletakkan barang bawaan, berdiri tegak di tengah timbangan dengan berat rata di kedua kaki tanpa berpegangan; Anda berdiri di depan skala, membaca saat stabil (62,0 kg), lalu mengulang (62,2 kg).",
+              "feedback": "Tepat. Instruksi (item 8), landmark berat dibagi rata kedua telapak kaki (item 9), posisi dokter di depan skala, dan pengulangan (item 10) terpenuhi.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -543,6 +543,17 @@ const content: SkillContent = {
           "narration": "Pasien sudah tanpa alas kaki dan berdiri di depan stadiometer. Kepalanya agak menunduk melihat lantai.",
           "patient": "“Begini posisinya sudah benar, Dok?”",
           "choices": [
+            {
+              "id": "b",
+              "text": "Membiarkan kepala menunduk dan membaca skala setinggi ubun-ubun dari posisi berjongkok.",
+              "feedback": "Kurang tepat. Kepala yang menunduk menurunkan vertex sehingga tinggi tercatat lebih rendah; kepala harus pada bidang Frankfort dan skala dibaca setinggi mata.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s7"
+            },
             {
               "id": "a",
               "text": "Meminta pasien berdiri membelakangi stadiometer, tumit rapat, tumit-bokong-punggung atas menempel, kepala diatur pada bidang Frankfort, menarik napas dan menahan; headpiece diturunkan sampai vertex, dibaca setinggi mata (168,0 cm), lalu diulang (168,2 cm).",
@@ -554,17 +565,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Membiarkan kepala menunduk dan membaca skala setinggi ubun-ubun dari posisi berjongkok.",
-              "feedback": "Kurang tepat. Kepala yang menunduk menurunkan vertex sehingga tinggi tercatat lebih rendah; kepala harus pada bidang Frankfort dan skala dibaca setinggi mata.",
-              "scores": {
-                "komunikasi": 1,
-                "teknik": 0,
-                "urutan": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -628,18 +628,6 @@ const content: SkillContent = {
           "patient": "“Jadi bagaimana hasilnya, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mengisi blangko (hasil pertama dan kedua) dan menyerahkannya ke penguji, lalu menjelaskan: “IMT Bapak 22,0, termasuk berat badan normal, dan lingkar perut 82 cm masih di bawah batas.” Kemudian memberi edukasi CERDIK — terutama rajin olahraga dan diet sehat seimbang, dengan cek kesehatan berkala karena ayah hipertensi — memberi kesempatan bertanya, mencuci tangan, dan berterima kasih.",
-              "feedback": "Tepat. Item 11–14 terpenuhi: blangko diserahkan, hasil disampaikan dengan bahasa awam, dan edukasi disesuaikan dengan gaya hidup serta riwayat keluarga pasien.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2,
-                "urutan": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mengatakan “Semua normal, Pak, tidak perlu apa-apa” tanpa mengisi blangko.",
               "feedback": "Kurang tepat. Blangko harus diisi dan diserahkan (item 11), dan edukasi CERDIK tetap diberikan (item 13) karena pasien kurang aktivitas fisik dan punya riwayat keluarga hipertensi.",
@@ -660,6 +648,18 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "Mengisi blangko (hasil pertama dan kedua) dan menyerahkannya ke penguji, lalu menjelaskan: “IMT Bapak 22,0, termasuk berat badan normal, dan lingkar perut 82 cm masih di bawah batas.” Kemudian memberi edukasi CERDIK — terutama rajin olahraga dan diet sehat seimbang, dengan cek kesehatan berkala karena ayah hipertensi — memberi kesempatan bertanya, mencuci tangan, dan berterima kasih.",
+              "feedback": "Tepat. Item 11–14 terpenuhi: blangko diserahkan, hasil disampaikan dengan bahasa awam, dan edukasi disesuaikan dengan gaya hidup serta riwayat keluarga pasien.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -677,18 +677,6 @@ const content: SkillContent = {
           "narration": "Pasien masuk sambil tersenyum canggung.",
           "patient": "“Dok, berat badan saya naik terus dua tahun ini. Saya agak malu sebenarnya mau periksa.”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Memberi salam, memperkenalkan diri, menanyakan identitas, lalu berkata “Terima kasih sudah mau datang, Bu,” dan menggali berapa kenaikannya, kapan mulai, apakah mengganggu aktivitas, faktor yang memengaruhi, dan gejala penyerta.",
-              "feedback": "Tepat. Item 1–2 terpenuhi dengan sikap yang membuat pasien nyaman. Pasien menyebut berat naik sekitar 10 kg dalam dua tahun, mudah lelah, dan lutut pegal saat naik tangga — dua gejala penyerta tergali.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "interpretasi": 2
-              },
-              "next": "s2",
-              "best": true
-            },
             {
               "id": "b",
               "text": "Berkata “Memang kelihatan gemuk, Bu,” lalu menanyakan identitas.",
@@ -710,6 +698,18 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam, memperkenalkan diri, menanyakan identitas, lalu berkata “Terima kasih sudah mau datang, Bu,” dan menggali berapa kenaikannya, kapan mulai, apakah mengganggu aktivitas, faktor yang memengaruhi, dan gejala penyerta.",
+              "feedback": "Tepat. Item 1–2 terpenuhi dengan sikap yang membuat pasien nyaman. Pasien menyebut berat naik sekitar 10 kg dalam dua tahun, mudah lelah, dan lutut pegal saat naik tangga — dua gejala penyerta tergali.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "interpretasi": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -719,6 +719,17 @@ const content: SkillContent = {
           "narration": "Anda melanjutkan anamnesis riwayat dan gaya hidup.",
           "patient": "“Bapak saya kencing manis, ibu saya darah tinggi. Saya suka teh manis, sehari bisa tiga gelas. Olahraga hampir tidak pernah. Tidak merokok.”",
           "choices": [
+            {
+              "id": "b",
+              "text": "Berkata “Pantas saja, Bu, kebanyakan teh manis,” lalu melanjutkan pemeriksaan.",
+              "feedback": "Kurang tepat. Nada menyalahkan merusak hubungan dengan pasien, dan resume belum dilakukan. Kebiasaan ini dibahas netral saat edukasi.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1,
+                "interpretasi": 1
+              },
+              "next": "s3"
+            },
             {
               "id": "a",
               "text": "Melengkapi riwayat penyakit dahulu dan riwayat pribadi (pola makan, aktivitas, tidur, stres), lalu meresume: berat badan naik sekitar 10 kg dalam dua tahun dengan mudah lelah dan lutut pegal, riwayat keluarga diabetes dan hipertensi, sering minum manis, jarang beraktivitas fisik — dan meminta pasien mengonfirmasi.",
@@ -730,17 +741,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Berkata “Pantas saja, Bu, kebanyakan teh manis,” lalu melanjutkan pemeriksaan.",
-              "feedback": "Kurang tepat. Nada menyalahkan merusak hubungan dengan pasien, dan resume belum dilakukan. Kebiasaan ini dibahas netral saat edukasi.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1,
-                "interpretasi": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -804,18 +804,6 @@ const content: SkillContent = {
           "patient": "“Saya pegangan dulu ya, Dok, takut oleng.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Berdiri dekat untuk berjaga, meminta pasien perlahan melepas pegangan dan berdiri tegak di tengah timbangan dengan berat rata di kedua kaki; membaca dari depan skala (74,0 kg) dan mengulang (74,2 kg). Lalu mengukur TB dengan stadiometer di belakang pasien, kepala pada bidang Frankfort, headpiece di vertex (155,0 cm; ulangan 155,1 cm).",
-              "feedback": "Tepat. Keamanan pasien dijaga tanpa mengorbankan akurasi: berpegangan mengubah angka timbangan. Posisi dan pengulangan sesuai item 8–10.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2,
-                "urutan": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Membiarkan pasien tetap berpegangan dan mencatat hasilnya.",
               "feedback": "Kurang tepat. Tumpuan pada dinding mengurangi berat yang terbaca. Berjagalah di dekat pasien agar ia merasa aman berdiri tanpa pegangan.",
@@ -836,6 +824,18 @@ const content: SkillContent = {
                 "urutan": 0
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Berdiri dekat untuk berjaga, meminta pasien perlahan melepas pegangan dan berdiri tegak di tengah timbangan dengan berat rata di kedua kaki; membaca dari depan skala (74,0 kg) dan mengulang (74,2 kg). Lalu mengukur TB dengan stadiometer di belakang pasien, kepala pada bidang Frankfort, headpiece di vertex (155,0 cm; ulangan 155,1 cm).",
+              "feedback": "Tepat. Keamanan pasien dijaga tanpa mengorbankan akurasi: berpegangan mengubah angka timbangan. Posisi dan pengulangan sesuai item 8–10.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -888,6 +888,17 @@ const content: SkillContent = {
           "patient": "“Dok, angkanya bagaimana?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menuliskan IMT 47,7 (74 ÷ 1,55) dan kategori obesitas berat.",
+              "feedback": "Kurang tepat. Tinggi badan harus dikuadratkan: 74 ÷ 2,40 = 30,8. Salah hitung menghasilkan kategori yang keliru.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Menghitung IMT 74,0 ÷ (1,55 × 1,55) = 30,8 kg/m² (ulangan juga ≈ 30,8), mengisi blangko hasil pertama dan kedua, menuliskan penilaian: IMT kategori obesitas dan lingkar perut di atas batas 88 cm untuk perempuan (sesuai dengan obesitas sentral), lalu menyerahkan blangko ke penguji.",
               "feedback": "Tepat. Perhitungan benar, kategori diambil dari satu rujukan secara konsisten, dan blangko diserahkan (item 11).",
@@ -898,17 +909,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menuliskan IMT 47,7 (74 ÷ 1,55) dan kategori obesitas berat.",
-              "feedback": "Kurang tepat. Tinggi badan harus dikuadratkan: 74 ÷ 2,40 = 30,8. Salah hitung menghasilkan kategori yang keliru.",
-              "scores": {
-                "interpretasi": 0,
-                "teknik": 0,
-                "urutan": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -930,6 +930,16 @@ const content: SkillContent = {
           "patient": "“Saya sudah gemuk sekali ya, Dok? Apa saya sudah kena kencing manis seperti Bapak?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Iya, Bu, dengan berat segini hampir pasti sudah kena kencing manis.”",
+              "feedback": "Kurang tepat. Antropometri tidak menegakkan diabetes. Diagnosis yang berlebihan membuat pasien cemas tanpa dasar; sampaikan risiko dan perlunya pemeriksaan lanjutan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "“Dari pengukuran, IMT Ibu 30,8, termasuk kategori obesitas, dan lingkar perut 96 cm, di atas batas untuk perempuan. Artinya ada penumpukan lemak di perut yang meningkatkan risiko kencing manis, darah tinggi, dan penyakit jantung. Pengukuran ini belum bisa menentukan apakah Ibu sudah kencing manis, jadi perlu pemeriksaan lanjutan seperti tekanan darah dan gula darah. Kabar baiknya, ini bisa diperbaiki bertahap.”",
               "feedback": "Tepat. Hasil disampaikan jujur dan netral (item 12), dengan angka dan artinya, tanpa memvonis penyakit, dan menyebut perlunya pemeriksaan lanjutan — sesuai profesionalisme untuk merujuk atau berkonsultasi bila perlu (item 14).",
@@ -939,16 +949,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Iya, Bu, dengan berat segini hampir pasti sudah kena kencing manis.”",
-              "feedback": "Kurang tepat. Antropometri tidak menegakkan diabetes. Diagnosis yang berlebihan membuat pasien cemas tanpa dasar; sampaikan risiko dan perlunya pemeriksaan lanjutan.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -968,18 +968,6 @@ const content: SkillContent = {
           "narration": "Pasien tampak lebih tenang dan bertanya apa yang bisa ia lakukan.",
           "patient": "“Terus saya harus bagaimana, Dok? Saya sudah pernah coba diet, gagal terus.”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Menghargai usahanya, lalu memberi edukasi CERDIK yang realistis: cek kesehatan (tekanan darah, gula darah) secara berkala, tetap tidak merokok, mulai rajin olahraga bertahap seperti jalan kaki, diet sehat seimbang dengan mengurangi teh manis sedikit demi sedikit, istirahat cukup, dan kelola stres; memberi kesempatan bertanya, mencuci tangan, dan berterima kasih.",
-              "feedback": "Tepat. Edukasi CERDIK (item 13) disesuaikan dengan faktor risiko pasien, bertahap dan tidak menyalahkan, lalu pertemuan ditutup dengan cuci tangan.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2,
-                "urutan": 2
-              },
-              "next": null,
-              "best": true
-            },
             {
               "id": "b",
               "text": "“Pokoknya Ibu harus berhenti makan manis total dan olahraga dua jam setiap hari mulai besok.”",
@@ -1001,6 +989,18 @@ const content: SkillContent = {
                 "urutan": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "Menghargai usahanya, lalu memberi edukasi CERDIK yang realistis: cek kesehatan (tekanan darah, gula darah) secara berkala, tetap tidak merokok, mulai rajin olahraga bertahap seperti jalan kaki, diet sehat seimbang dengan mengurangi teh manis sedikit demi sedikit, istirahat cukup, dan kelola stres; memberi kesempatan bertanya, mencuci tangan, dan berterima kasih.",
+              "feedback": "Tepat. Edukasi CERDIK (item 13) disesuaikan dengan faktor risiko pasien, bertahap dan tidak menyalahkan, lalu pertemuan ditutup dengan cuci tangan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

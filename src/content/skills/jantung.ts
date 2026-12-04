@@ -320,17 +320,6 @@ const content: SkillContent = {
           "patient": "“Selamat pagi, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Selamat pagi, Pak. Saya dokter muda Rina yang akan memeriksa Bapak hari ini. Boleh saya tahu nama lengkap dan usia Bapak?”",
-              "feedback": "Tepat. Salam, perkenalan diri, dan menanyakan identitas adalah item pertama checklist, sekaligus membangun rasa percaya pasien.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Pagi, Pak. Langsung saja, silakan buka baju dan berbaring di bed.”",
               "feedback": "Kurang tepat. Anda melewatkan perkenalan, identitas, anamnesis, dan izin. Mulailah dengan salam, perkenalan diri, dan menanyakan identitas.",
@@ -349,6 +338,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "“Selamat pagi, Pak. Saya dokter muda Rina yang akan memeriksa Bapak hari ini. Boleh saya tahu nama lengkap dan usia Bapak?”",
+              "feedback": "Tepat. Salam, perkenalan diri, dan menanyakan identitas adalah item pertama checklist, sekaligus membangun rasa percaya pasien.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -358,6 +358,17 @@ const content: SkillContent = {
           "narration": "Pasien bercerita bahwa sudah sekitar dua minggu ia merasa nyeri dada seperti tertekan saat mengangkat material, lalu membaik bila ia beristirahat.",
           "patient": "“Dadanya seperti ketindihan, Dok, sampai ke bahu dan lengan kiri.”",
           "choices": [
+            {
+              "id": "b",
+              "text": "Bertanya beruntun dengan pertanyaan tertutup: “Nyerinya tajam? Sudah seminggu? Bapak merokok?” lalu langsung ke pemeriksaan.",
+              "feedback": "Kurang tepat. Checklist meminta pertanyaan terbuka dan resume. Pertanyaan tertutup beruntun membuat informasi penting terlewat dan pasien tidak sempat bercerita.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1,
+                "interpretasi": 1
+              },
+              "next": "s3"
+            },
             {
               "id": "a",
               "text": "Menggali keluhan dengan OLDCARTS, menanyakan riwayat hipertensi/kencing manis/penyakit jantung pada pasien dan keluarga serta kebiasaan merokok dan olahraga, lalu merangkum: “Jadi Bapak mengalami nyeri dada seperti tertindih sejak dua minggu… Apakah ada yang ingin dikoreksi atau ditambahkan?”",
@@ -369,17 +380,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Bertanya beruntun dengan pertanyaan tertutup: “Nyerinya tajam? Sudah seminggu? Bapak merokok?” lalu langsung ke pemeriksaan.",
-              "feedback": "Kurang tepat. Checklist meminta pertanyaan terbuka dan resume. Pertanyaan tertutup beruntun membuat informasi penting terlewat dan pasien tidak sempat bercerita.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1,
-                "interpretasi": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -443,18 +443,6 @@ const content: SkillContent = {
           "patient": "“Ada yang kelihatan aneh, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menyebutkan bahwa ictus cordis tidak tampak, lalu meraba dengan 4 jari di sekitar SIC 5 linea midclavicularis sinistra, mempersempit ke 2 jari, kemudian meraba area aorta, pulmonal, trikuspid, dan mitral untuk mencari thrill dan heaving.",
-              "feedback": "Tepat. Ictus cordis yang tidak tampak belum tentu abnormal; palpasi memastikannya. Di pasien ini ictus cordis teraba di SIC 5 sedikit medial linea midclavicularis sinistra, tidak kuat angkat, tanpa thrill maupun heaving.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menyimpulkan “ictus cordis tidak ada” karena tidak terlihat, lalu langsung ke perkusi.",
               "feedback": "Kurang tepat. Ictus cordis sering tidak tampak, terutama pada dinding dada tebal. Palpasi ictus cordis dan keempat area katup adalah item checklist tersendiri.",
@@ -475,6 +463,18 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Menyebutkan bahwa ictus cordis tidak tampak, lalu meraba dengan 4 jari di sekitar SIC 5 linea midclavicularis sinistra, mempersempit ke 2 jari, kemudian meraba area aorta, pulmonal, trikuspid, dan mitral untuk mencari thrill dan heaving.",
+              "feedback": "Tepat. Ictus cordis yang tidak tampak belum tentu abnormal; palpasi memastikannya. Di pasien ini ictus cordis teraba di SIC 5 sedikit medial linea midclavicularis sinistra, tidak kuat angkat, tanpa thrill maupun heaving.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -527,6 +527,17 @@ const content: SkillContent = {
           "patient": "“Dok, stetoskopnya dingin, nggak?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Mendengarkan hanya di apeks tanpa meraba karotis, lalu menyimpulkan bunyi jantung normal.",
+              "feedback": "Kurang tepat. Bunyi dan bising dapat berbeda di tiap area, jadi keempat area harus didengarkan. Tanpa meraba karotis, S1 dan S2 mudah tertukar.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Menghangatkan stetoskop, lalu dengan tangan kiri meraba a. carotis kanan dan tangan kanan mendengarkan berurutan di area aorta, pulmonal, trikuspid, dan mitral, menentukan S1 sebagai bunyi yang bersamaan dengan pulsasi karotis.",
               "feedback": "Tepat. Ini sesuai checklist: auskultasi keempat area sambil meraba karotis. Hasil: S1 dan S2 tunggal, irama reguler, tidak terdengar bising.",
@@ -537,17 +548,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mendengarkan hanya di apeks tanpa meraba karotis, lalu menyimpulkan bunyi jantung normal.",
-              "feedback": "Kurang tepat. Bunyi dan bising dapat berbeda di tiap area, jadi keempat area harus didengarkan. Tanpa meraba karotis, S1 dan S2 mudah tertukar.",
-              "scores": {
-                "komunikasi": 1,
-                "teknik": 0,
-                "interpretasi": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -569,6 +569,17 @@ const content: SkillContent = {
           "patient": "“Sekarang leher saya juga diperiksa, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menilai leher pasien dalam posisi berbaring datar dengan kepala lurus.",
+              "feedback": "Kurang tepat. Pada posisi datar vena jugularis normal pun tampak terisi, sehingga penilaian tidak bermakna. Naikkan sandaran sekitar 45° dan minta pasien menoleh ke kiri.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan tujuannya, menaikkan sandaran bed sekitar 45°, meminta pasien sedikit menoleh ke kiri, menunjukkan lokasi vena jugularis dextra, lalu mengukur jarak vertikal puncak pulsasi terhadap angulus sterni dengan dua penggaris.",
               "feedback": "Tepat. Ini mencakup item 10–12 checklist. Hasil: puncak pulsasi sekitar 2 cm di atas angulus sterni, sehingga JVP tidak meningkat (normal ≤ 3 cm).",
@@ -579,17 +590,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menilai leher pasien dalam posisi berbaring datar dengan kepala lurus.",
-              "feedback": "Kurang tepat. Pada posisi datar vena jugularis normal pun tampak terisi, sehingga penilaian tidak bermakna. Naikkan sandaran sekitar 45° dan minta pasien menoleh ke kiri.",
-              "scores": {
-                "komunikasi": 1,
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -611,17 +611,6 @@ const content: SkillContent = {
           "patient": "“Jadi jantung saya bagaimana, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Dari pemeriksaan tadi, bentuk dada, ukuran jantung, dan bunyi jantung Bapak dalam batas normal, tekanan pembuluh di leher juga normal. Tetapi nyeri dada saat bekerja tetap perlu diperiksa lebih lanjut, misalnya rekam jantung, dan dikonsultasikan ke dokter. Bila nyeri dada muncul saat istirahat, lebih lama dari biasanya, atau disertai keringat dingin dan sesak, segera ke IGD. Sambil menunggu, sebaiknya Bapak tidak merokok, makan seimbang, rutin cek tensi, dan cukup istirahat; untuk olahraga, tanyakan dulu jenis yang aman ke dokter. Ada yang ingin ditanyakan?”",
-              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam dan jujur, keterbatasan pemeriksaan fisik diakui dengan menyarankan pemeriksaan lanjutan, pasien diberi tahu tanda bahaya, dan edukasi SEHATI disesuaikan: olahraga ditunda sampai dievaluasi karena nyerinya muncul saat beraktivitas.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Jantung Bapak sehat, nyerinya mungkin cuma capek. Tidak perlu periksa lagi.”",
               "feedback": "Berbahaya. Nyeri dada saat aktivitas yang membaik dengan istirahat perlu pemeriksaan lanjutan walaupun pemeriksaan fisik normal. Akui keterbatasan pemeriksaan dan sarankan rujukan.",
@@ -640,6 +629,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Dari pemeriksaan tadi, bentuk dada, ukuran jantung, dan bunyi jantung Bapak dalam batas normal, tekanan pembuluh di leher juga normal. Tetapi nyeri dada saat bekerja tetap perlu diperiksa lebih lanjut, misalnya rekam jantung, dan dikonsultasikan ke dokter. Bila nyeri dada muncul saat istirahat, lebih lama dari biasanya, atau disertai keringat dingin dan sesak, segera ke IGD. Sambil menunggu, sebaiknya Bapak tidak merokok, makan seimbang, rutin cek tensi, dan cukup istirahat; untuk olahraga, tanyakan dulu jenis yang aman ke dokter. Ada yang ingin ditanyakan?”",
+              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam dan jujur, keterbatasan pemeriksaan fisik diakui dengan menyarankan pemeriksaan lanjutan, pasien diberi tahu tanda bahaya, dan edukasi SEHATI disesuaikan: olahraga ditunda sampai dievaluasi karena nyerinya muncul saat beraktivitas.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -700,6 +700,17 @@ const content: SkillContent = {
           "patient": "“Itu yang berdenyut di dada saya kenapa, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Wah, letaknya tidak normal, Bu. Sepertinya jantung Ibu bengkak.”",
+              "feedback": "Kurang tepat. Kesimpulan tidak boleh diambil dari inspeksi saja dan disampaikan sambil memeriksa, karena dapat membuat pasien cemas. Konfirmasi dulu dengan palpasi dan perkusi.",
+              "scores": {
+                "komunikasi": 0,
+                "teknik": 1,
+                "interpretasi": 1
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "“Itu denyut ujung jantung, Bu. Saya akan memastikannya dengan meraba.” Lalu mencatat lokasi pulsasi yang tampak dan melanjutkan ke palpasi.",
               "feedback": "Tepat. Temuan inspeksi dicatat lalu dikonfirmasi dengan palpasi. Anda menenangkan pasien tanpa menyimpulkan terlalu dini.",
@@ -710,17 +721,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Wah, letaknya tidak normal, Bu. Sepertinya jantung Ibu bengkak.”",
-              "feedback": "Kurang tepat. Kesimpulan tidak boleh diambil dari inspeksi saja dan disampaikan sambil memeriksa, karena dapat membuat pasien cemas. Konfirmasi dulu dengan palpasi dan perkusi.",
-              "scores": {
-                "komunikasi": 0,
-                "teknik": 1,
-                "interpretasi": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -742,6 +742,16 @@ const content: SkillContent = {
           "patient": "“Bagaimana, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyimpulkan ictus cordis normal karena masih teraba di dada kiri.",
+              "feedback": "Kurang tepat. Lokasi normal ictus cordis adalah SIC 5 sedikit medial dari linea midclavicularis sinistra. Di SIC 6 lateral linea midclavicularis berarti bergeser.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Menghitung ulang sela iga dari angulus sterni untuk memastikan SIC, lalu menyimpulkan bahwa ictus cordis bergeser ke lateral dan ke bawah dari lokasi normal (SIC 5 medial linea midclavicularis sinistra).",
               "feedback": "Tepat. Konfirmasi SIC dengan menghitung dari angulus sterni mencegah salah lokasi. Ictus cordis yang bergeser ke lateral-bawah memberi kesan pembesaran jantung dan perlu dicocokkan dengan perkusi.",
@@ -751,16 +761,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyimpulkan ictus cordis normal karena masih teraba di dada kiri.",
-              "feedback": "Kurang tepat. Lokasi normal ictus cordis adalah SIC 5 sedikit medial dari linea midclavicularis sinistra. Di SIC 6 lateral linea midclavicularis berarti bergeser.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -780,18 +780,6 @@ const content: SkillContent = {
           "narration": "Batas kanan jantung di SIC 4 linea parasternal dextra dan batas atas di SIC 2 linea parasternal sinistra. Saat perkusi ke medial untuk batas bawah (kiri-bawah), suara sonor sudah berubah menjadi redup sekitar dua jari lateral dari linea midclavicularis sinistra, kira-kira setinggi ictus cordis.",
           "patient": "“Masih lama, Dok?”",
           "choices": [
-            {
-              "id": "a",
-              "text": "“Sebentar lagi, Bu.” Lalu mencatat bahwa batas kiri-bawah jantung bergeser ke lateral dari linea midclavicularis sinistra, sesuai dengan letak ictus cordis yang bergeser.",
-              "feedback": "Tepat. Temuan perkusi konsisten dengan palpasi; keduanya memberi kesan pembesaran jantung ke kiri. Anda juga tetap menanggapi pasien.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
             {
               "id": "b",
               "text": "Mengulang perkusi dengan ketukan lebih keras dari siku sampai batasnya “kembali” ke linea midclavicularis.",
@@ -813,6 +801,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "“Sebentar lagi, Bu.” Lalu mencatat bahwa batas kiri-bawah jantung bergeser ke lateral dari linea midclavicularis sinistra, sesuai dengan letak ictus cordis yang bergeser.",
+              "feedback": "Tepat. Temuan perkusi konsisten dengan palpasi; keduanya memberi kesan pembesaran jantung ke kiri. Anda juga tetap menanggapi pasien.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -865,18 +865,6 @@ const content: SkillContent = {
           "patient": "“Leher saya juga diukur, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Iya, Bu, untuk melihat tekanan di pembuluh darah balik.” Lalu menunjukkan lokasi vena jugularis dextra dan mencatat JVP sekitar 2 cm di atas angulus sterni, tidak meningkat.",
-              "feedback": "Tepat. Posisi, lokasi vena, dan cara ukur sudah benar. Nilai ≤ 3 cm di atas angulus sterni berarti JVP tidak meningkat.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s7",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mencatat JVP meningkat karena ictus cordis sudah bergeser.",
               "feedback": "Kurang tepat. Setiap temuan dinilai dari pemeriksaannya sendiri. Pulsasi 2 cm di atas angulus sterni masih dalam batas normal.",
@@ -897,6 +885,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "“Iya, Bu, untuk melihat tekanan di pembuluh darah balik.” Lalu menunjukkan lokasi vena jugularis dextra dan mencatat JVP sekitar 2 cm di atas angulus sterni, tidak meningkat.",
+              "feedback": "Tepat. Posisi, lokasi vena, dan cara ukur sudah benar. Nilai ≤ 3 cm di atas angulus sterni berarti JVP tidak meningkat.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s7",
+              "best": true
             }
           ]
         },
@@ -907,6 +907,16 @@ const content: SkillContent = {
           "patient": "“Hasilnya bagaimana, Dok? Jantung saya baik-baik saja?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Ibu terkena gagal jantung dan harus segera minum obat jantung.”",
+              "feedback": "Kurang tepat. Pemeriksaan fisik saja belum cukup untuk menegakkan diagnosis atau memutuskan terapi. Sampaikan temuan dan rujuk untuk pemeriksaan lanjutan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "“Dari pemeriksaan tadi, denyut ujung jantung Ibu teraba lebih ke samping dan lebih ke bawah dari biasanya, dan dari ketukan, jantung Ibu juga tampak lebih lebar ke kiri. Ini bisa menandakan jantung Ibu lebih besar dari biasanya, tetapi pemeriksaan dengan tangan dan stetoskop belum bisa memastikannya. Bunyi jantung teratur dan tekanan di pembuluh leher normal. Untuk memastikannya, Ibu perlu pemeriksaan lanjutan seperti rontgen dada, rekam jantung, atau USG jantung, jadi saya akan merujuk Ibu ke dokter.”",
               "feedback": "Tepat. Temuan abnormal disampaikan dengan jujur dalam bahasa awam, tanpa menakut-nakuti dan tanpa mendiagnosis berlebihan, disertai rujukan untuk pemeriksaan lanjutan.",
@@ -916,16 +926,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Ibu terkena gagal jantung dan harus segera minum obat jantung.”",
-              "feedback": "Kurang tepat. Pemeriksaan fisik saja belum cukup untuk menegakkan diagnosis atau memutuskan terapi. Sampaikan temuan dan rujuk untuk pemeriksaan lanjutan.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",

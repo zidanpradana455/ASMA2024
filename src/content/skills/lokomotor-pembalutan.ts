@@ -373,6 +373,17 @@ const content: SkillContent = {
           "patient": "“Sekarang sudah tidak sakit sama sekali, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Karena sudah tidak sakit, langsung menyatakan lututnya sehat tanpa bertanya lagi.",
+              "feedback": "Kurang tepat. Keluhan yang sudah hilang tetap perlu digali; riwayat trauma atau lutut goyah bisa mengubah penilaian.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 0,
+                "interpretasi": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menanyakan riwayat trauma (jatuh, terkilir, terbentur), gejala penyerta (bengkak, kaku, lutut terasa goyah atau terkunci), obat atau urut yang sudah dilakukan, riwayat cedera sebelumnya, dan penyakit sendi dalam keluarga.",
               "feedback": "Tepat. Ini mencakup seluruh isi item 2: riwayat trauma, gejala penyerta, pengobatan, faktor risiko, dan riwayat keluarga.",
@@ -383,17 +394,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Karena sudah tidak sakit, langsung menyatakan lututnya sehat tanpa bertanya lagi.",
-              "feedback": "Kurang tepat. Keluhan yang sudah hilang tetap perlu digali; riwayat trauma atau lutut goyah bisa mengubah penilaian.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 0,
-                "interpretasi": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -415,6 +415,17 @@ const content: SkillContent = {
           "patient": "“Jadi lutut saya mau diperiksa bagaimana, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Meminta pasien menggulung celana hanya di lutut kanan karena kiri tidak dikeluhkan.",
+              "feedback": "Kurang tepat. Tanpa membuka sisi kiri, Anda tidak punya pembanding untuk Look, Feel, dan Move. Cuci tangan dan penjelasan juga terlewat.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Menyimpulkan anamnesis, menjelaskan bahwa kedua lutut akan dilihat, diraba, dan digerakkan, meminta izin, mencuci tangan, lalu meminta pasien membuka kedua lutut dengan privasi terjaga.",
               "feedback": "Tepat. Resume, penjelasan pemeriksaan (item 3), cuci tangan sebelum pemeriksaan (item 4), dan membuka kedua sisi untuk perbandingan.",
@@ -425,17 +436,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meminta pasien menggulung celana hanya di lutut kanan karena kiri tidak dikeluhkan.",
-              "feedback": "Kurang tepat. Tanpa membuka sisi kiri, Anda tidak punya pembanding untuk Look, Feel, dan Move. Cuci tangan dan penjelasan juga terlewat.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 1,
-                "teknik": 0
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -468,6 +468,17 @@ const content: SkillContent = {
               "next": "s5"
             },
             {
+              "id": "c",
+              "text": "Melihat lutut kanan sekilas lalu langsung meminta pasien menekuk lutut.",
+              "feedback": "Kurang lengkap. Inspeksi perlu sistematis (kulit, bentuk, otot) dan dibandingkan dengan sisi kiri sebelum masuk ke Feel.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 1,
+                "interpretasi": 0
+              },
+              "next": "s5"
+            },
+            {
               "id": "b",
               "text": "Mengamati kedua lutut dari depan dan samping: warna kulit, memar atau luka, bengkak, deformitas, dan otot paha, lalu membandingkan kiri dan kanan.",
               "feedback": "Tepat. Kedua lutut tampak simetris, tanpa kemerahan, bengkak, deformitas, maupun otot yang mengecil: temuan normal.",
@@ -478,17 +489,6 @@ const content: SkillContent = {
               },
               "next": "s5",
               "best": true
-            },
-            {
-              "id": "c",
-              "text": "Melihat lutut kanan sekilas lalu langsung meminta pasien menekuk lutut.",
-              "feedback": "Kurang lengkap. Inspeksi perlu sistematis (kulit, bentuk, otot) dan dibandingkan dengan sisi kiri sebelum masuk ke Feel.",
-              "scores": {
-                "urutan": 1,
-                "teknik": 1,
-                "interpretasi": 0
-              },
-              "next": "s5"
             }
           ]
         },
@@ -675,18 +675,6 @@ const content: SkillContent = {
           "patient": "“Apa yang mau diperiksa, Dok? Masih sakit sekali.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menyimpulkan anamnesis, menjelaskan bahwa kedua pergelangan kaki akan dilihat, diraba, dan digerakkan dengan hati-hati, meminta izin, mencuci tangan, lalu membuka kedua kaki termasuk melepas kaus kaki.",
-              "feedback": "Tepat. Resume dan penjelasan (item 3), cuci tangan (item 4), dan kedua sisi terbuka untuk perbandingan.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s3",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mencuci tangan dan membuka kaki kiri saja tanpa penjelasan karena pasien kesakitan.",
               "feedback": "Kurang tepat. Pasien yang kesakitan justru perlu tahu apa yang akan dilakukan. Kaki kanan juga perlu dibuka sebagai pembanding.",
@@ -707,6 +695,18 @@ const content: SkillContent = {
                 "teknik": 0
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Menyimpulkan anamnesis, menjelaskan bahwa kedua pergelangan kaki akan dilihat, diraba, dan digerakkan dengan hati-hati, meminta izin, mencuci tangan, lalu membuka kedua kaki termasuk melepas kaus kaki.",
+              "feedback": "Tepat. Resume dan penjelasan (item 3), cuci tangan (item 4), dan kedua sisi terbuka untuk perbandingan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -727,16 +727,6 @@ const content: SkillContent = {
               "next": "s4"
             },
             {
-              "id": "b",
-              "text": "Langsung menekan maleolus lateral untuk memastikan bengkaknya.",
-              "feedback": "Kurang tepat. Look selesai dulu sebelum menyentuh, dan area paling nyeri tidak diraba pertama kali.",
-              "scores": {
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s4"
-            },
-            {
               "id": "c",
               "text": "Mengamati dan membandingkan kedua pergelangan kaki: bengkak dan memar di sekitar maleolus lateral kiri, tanpa luka terbuka dan tanpa deformitas yang jelas.",
               "feedback": "Tepat. Inspeksi sistematis dengan pembanding. Tidak ada luka terbuka, jadi pembalutan nanti tidak memerlukan dressing luka.",
@@ -746,6 +736,16 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
+            },
+            {
+              "id": "b",
+              "text": "Langsung menekan maleolus lateral untuk memastikan bengkaknya.",
+              "feedback": "Kurang tepat. Look selesai dulu sebelum menyentuh, dan area paling nyeri tidak diraba pertama kali.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s4"
             }
           ]
         },
@@ -808,6 +808,16 @@ const content: SkillContent = {
               "next": "s6"
             },
             {
+              "id": "c",
+              "text": "“Cuma keseleo biasa,” lalu langsung mengambil perban.",
+              "feedback": "Belum cukup. Temuan perlu dijelaskan dan persetujuan tindakan harus diminta sebelum membalut.",
+              "scores": {
+                "komunikasi": 1,
+                "interpretasi": 1
+              },
+              "next": "s6"
+            },
+            {
               "id": "b",
               "text": "Menjelaskan dengan bahasa awam bahwa ada bengkak, memar, dan nyeri di sisi luar pergelangan kaki yang sesuai dengan cedera pada ikat sendi (keseleo); saat ini tidak ditemukan tanda yang mengarah ke patah tulang, tetapi pemeriksaan dengan tangan saja tidak bisa memastikannya sepenuhnya, sehingga perlu foto rontgen bila muncul nyeri pada tulang, tidak bisa menapak, atau keluhan tidak membaik. Lalu menjelaskan tujuan dan cara pemasangan perban elastis serta rasa tertekan yang wajar, dan meminta persetujuan.",
               "feedback": "Tepat. Ini isi item 6: kesimpulan pemeriksaan fisik yang tidak melebihkan diagnosis (patah tulang tidak dinyatakan pasti tidak ada) dan informed consent sebelum bandaging.",
@@ -817,16 +827,6 @@ const content: SkillContent = {
               },
               "next": "s6",
               "best": true
-            },
-            {
-              "id": "c",
-              "text": "“Cuma keseleo biasa,” lalu langsung mengambil perban.",
-              "feedback": "Belum cukup. Temuan perlu dijelaskan dan persetujuan tindakan harus diminta sebelum membalut.",
-              "scores": {
-                "komunikasi": 1,
-                "interpretasi": 1
-              },
-              "next": "s6"
             }
           ]
         },
@@ -837,16 +837,6 @@ const content: SkillContent = {
           "patient": "“Silakan, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memilih kasa gulung 2 inci dan membalut dari betis ke arah jari kaki.",
-              "feedback": "Kurang tepat. Glosarium meminta perban elastis 4 atau 6 inci, dan arah balutan dari distal ke proksimal agar cairan tidak terperangkap di distal.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 0
-              },
-              "next": "s7"
-            },
-            {
               "id": "b",
               "text": "Memilih perban elastis 4 inci, memposisikan pergelangan kaki netral dengan tungkai disangga, memulai putaran jangkar di pangkal jari kaki, membalut dengan putaran angka delapan melewati pergelangan kaki, lalu spiral ke proksimal dengan tumpang tindih ½–⅔, tegangan rata, jari kaki terbuka, dan ujung dikunci klip.",
               "feedback": "Tepat. Pemilihan perban (item 7) dan posisi serta metode pemasangan (item 8) sesuai.",
@@ -856,6 +846,16 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
+            },
+            {
+              "id": "a",
+              "text": "Memilih kasa gulung 2 inci dan membalut dari betis ke arah jari kaki.",
+              "feedback": "Kurang tepat. Glosarium meminta perban elastis 4 atau 6 inci, dan arah balutan dari distal ke proksimal agar cairan tidak terperangkap di distal.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 0
+              },
+              "next": "s7"
             },
             {
               "id": "c",
@@ -876,6 +876,16 @@ const content: SkillContent = {
           "patient": "“Rasanya agak kencang, tapi enak, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menganggap “agak kencang tapi enak” sudah cukup dan tidak memeriksa apa pun.",
+              "feedback": "Kurang tepat. Rasa pasien tidak menggantikan evaluasi objektif sensibilitas, pulsasi, CRT, suhu, dan gerak di distal.",
+              "scores": {
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Memastikan perban tidak terlalu kencang atau kendor (satu jari masih bisa masuk) dan cukup menopang sendi, lalu menilai sensibilitas jari kaki dibanding kanan, pulsasi a. dorsalis pedis, CRT kuku jari kaki, suhu, dan gerak jari kaki.",
               "feedback": "Tepat. Semua baik: rasa raba sama, nadi teraba, CRT < 2 detik, jari hangat dan dapat digerakkan. Ini isi item 9 dan 10.",
@@ -885,16 +895,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menganggap “agak kencang tapi enak” sudah cukup dan tidak memeriksa apa pun.",
-              "feedback": "Kurang tepat. Rasa pasien tidak menggantikan evaluasi objektif sensibilitas, pulsasi, CRT, suhu, dan gerak di distal.",
-              "scores": {
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -915,6 +915,17 @@ const content: SkillContent = {
           "patient": "“Di rumah saya harus bagaimana, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyarankan kaki dikompres hangat dan diurut keras agar cepat sembuh.",
+              "feedback": "Kurang tepat. Pada cedera akut, prinsip yang diajarkan adalah PRICE dengan kompres dingin; pengurutan keras dapat memperberat cedera.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1,
+                "interpretasi": 0
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "Menjelaskan PRICE: lindungi kaki dari cedera ulang, istirahatkan, kompres es yang dibungkus kain sekitar 15–20 menit, pertahankan perban elastis, dan tinggikan kaki lebih tinggi dari jantung; meminta kembali bila nyeri atau bengkak memburuk, tidak bisa menumpu, atau jari kaki baal, pucat, atau dingin; lalu mencuci tangan dan berterima kasih.",
               "feedback": "Tepat. Edukasi PRICE dan kapan harus kembali (item 11), cuci tangan sesudah tindakan, dan sikap hormat (profesionalisme).",
@@ -925,17 +936,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyarankan kaki dikompres hangat dan diurut keras agar cepat sembuh.",
-              "feedback": "Kurang tepat. Pada cedera akut, prinsip yang diajarkan adalah PRICE dengan kompres dingin; pengurutan keras dapat memperberat cedera.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 1,
-                "interpretasi": 0
-              },
-              "next": null
             },
             {
               "id": "c",

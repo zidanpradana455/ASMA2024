@@ -335,6 +335,16 @@
           "patient": "“Selamat pagi, Dok. Saya perlu surat keterangan periksa mata untuk melamar kerja.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung meminta pasien berdiri di depan Snellen chart karena ia tidak punya keluhan.",
+              "feedback": "Kurang tepat. Walaupun tanpa keluhan, anamnesis (item 1–2) tetap dinilai. Riwayat penyakit dan kacamata bisa mengubah cara pemeriksaan.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Memberi salam, memperkenalkan diri, mengonfirmasi identitas, lalu bertanya terbuka: “Bagaimana penglihatan Mbak selama ini?” dilanjutkan riwayat keluhan mata, penyakit dahulu, keluarga, pengobatan, pemakaian kacamata, dan diakhiri resume singkat.",
               "feedback": "Tepat. Item 1 (salam, identitas, pertanyaan terbuka, resume) dan item 2 (eksplorasi riwayat) terpenuhi. Menanyakan kacamata penting karena menentukan apakah visus perlu dinilai dengan kacamata.",
@@ -344,16 +354,6 @@
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung meminta pasien berdiri di depan Snellen chart karena ia tidak punya keluhan.",
-              "feedback": "Kurang tepat. Walaupun tanpa keluhan, anamnesis (item 1–2) tetap dinilai. Riwayat penyakit dan kacamata bisa mengubah cara pemeriksaan.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -374,6 +374,16 @@
           "patient": "“Jadi nanti saya diperiksa apa saja, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menjawab “Nanti juga tahu sendiri” lalu mulai memeriksa.",
+              "feedback": "Kurang tepat. Pasien berhak tahu apa yang akan dilakukan. Tanpa penjelasan dan izin, item 3 tidak terpenuhi.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan bahwa akan diperiksa ketajaman penglihatan jauh dengan membaca huruf di papan, lalu penglihatan bagian tengah dengan melihat kartu bergaris, masing-masing satu mata bergantian; meminta izin; lalu mencuci tangan.",
               "feedback": "Tepat. Informed consent (item 3) menjelaskan maksud, tujuan, dan tindakan dengan bahasa awam, lalu meminta izin. Cuci tangan sebelum pemeriksaan (item 4) dilakukan.",
@@ -383,16 +393,6 @@
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menjawab “Nanti juga tahu sendiri” lalu mulai memeriksa.",
-              "feedback": "Kurang tepat. Pasien berhak tahu apa yang akan dilakukan. Tanpa penjelasan dan izin, item 3 tidak terpenuhi.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -413,17 +413,6 @@
           "patient": "“Saya duduk di mana, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Meminta pasien duduk di kursi pada penanda 6 meter, menghadap lurus ke Snellen chart.",
-              "feedback": "Tepat. Checklist item 5: duduk menghadap Snellen chart pada jarak 6 meter. Pasien ini tidak berkacamata, jadi tidak ada kacamata yang perlu dilepas.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s4",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meminta pasien berdiri sekitar 3 meter dari chart supaya lebih mudah membaca.",
               "feedback": "Kurang tepat. Angka pada Snellen chart dihitung untuk jarak tertentu; bila jaraknya salah, hasil visus tidak dapat dibandingkan dengan nilai normal 6/6.",
@@ -442,6 +431,17 @@
                 "teknik": 0
               },
               "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien duduk di kursi pada penanda 6 meter, menghadap lurus ke Snellen chart.",
+              "feedback": "Tepat. Checklist item 5: duduk menghadap Snellen chart pada jarak 6 meter. Pasien ini tidak berkacamata, jadi tidak ada kacamata yang perlu dilepas.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s4",
+              "best": true
             }
           ]
         },
@@ -494,18 +494,6 @@
           "patient": "“Sudah semua, Dok. Hurufnya jelas.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mencatat visus mata kanan 6/6, lalu meminta pasien menutup mata kanan tanpa menekannya dan mengulangi prosedur yang sama untuk mata kiri.",
-              "feedback": "Tepat. Visus 6/6 adalah normal, sehingga pinhole atau hitung jari tidak diperlukan (item 9: sesuai temuan). Item 10: prosedur diulang pada mata kiri — hasilnya juga 6/6.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mencatat 6/6, lalu tetap memeriksa hitung jari dan lambaian tangan pada mata kanan agar lengkap.",
               "feedback": "Kurang tepat. Hitung jari, lambaian tangan, dan persepsi cahaya hanya dipakai bila huruf terbesar Snellen chart tidak terbaca. Melakukannya pada visus 6/6 tidak sesuai temuan dan membuang waktu.",
@@ -526,6 +514,18 @@
                 "interpretasi": 0
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Mencatat visus mata kanan 6/6, lalu meminta pasien menutup mata kanan tanpa menekannya dan mengulangi prosedur yang sama untuk mata kiri.",
+              "feedback": "Tepat. Visus 6/6 adalah normal, sehingga pinhole atau hitung jari tidak diperlukan (item 9: sesuai temuan). Item 10: prosedur diulang pada mata kiri — hasilnya juga 6/6.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -535,6 +535,17 @@
           "narration": "Visus kedua mata 6/6. Anda mengambil kartu Amsler grid.",
           "patient": "“Ini kartu kotak-kotak untuk apa, Dok?”",
           "choices": [
+            {
+              "id": "b",
+              "text": "Memasang kartu di dinding 6 meter di samping Snellen chart dan meminta pasien melihatnya dengan kedua mata.",
+              "feedback": "Kurang tepat. Amsler grid diperiksa pada jarak 30–40 cm, satu mata bergantian. Dari 6 meter, garis-garis kecil tidak dapat dinilai.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 0,
+                "komunikasi": 1
+              },
+              "next": "s7"
+            },
             {
               "id": "a",
               "text": "Meminta pasien menutup mata kiri tanpa menekan, memegang kartu pada jarak 30–40 cm, terus menatap titik hitam di tengah, lalu menanyakan apakah garis tampak lurus atau berkelok dan apakah ada bagian yang gelap atau hilang; kemudian mengulanginya untuk mata kiri.",
@@ -546,17 +557,6 @@
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Memasang kartu di dinding 6 meter di samping Snellen chart dan meminta pasien melihatnya dengan kedua mata.",
-              "feedback": "Kurang tepat. Amsler grid diperiksa pada jarak 30–40 cm, satu mata bergantian. Dari 6 meter, garis-garis kecil tidak dapat dinilai.",
-              "scores": {
-                "urutan": 1,
-                "teknik": 0,
-                "komunikasi": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -628,17 +628,6 @@
           "patient": "“Dok, akhir-akhir ini kalau saya lihat pakai mata kanan, garis pintu kok kelihatan agak bengkok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memberi salam, mengonfirmasi identitas, lalu menggali keluhan: sejak kapan, mata kanan saja atau keduanya, ada bagian yang tampak gelap/hilang atau tidak, riwayat kacamata, kencing manis, darah tinggi, penyakit mata dalam keluarga, dan obat yang dipakai; lalu membuat resume.",
-              "feedback": "Tepat. Item 1–2 terpenuhi. Pertanyaan tentang satu/dua mata, area gelap, dan riwayat penyakit membantu mengarahkan pemeriksaan tanpa langsung menyimpulkan.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mengatakan “Itu biasa, Pak, karena faktor usia” lalu langsung memeriksa.",
               "feedback": "Kurang tepat. Keluhan garis yang tampak bengkok tidak boleh dianggap biasa sebelum diperiksa. Anamnesis yang lengkap juga dinilai (item 2).",
@@ -657,6 +646,17 @@
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam, mengonfirmasi identitas, lalu menggali keluhan: sejak kapan, mata kanan saja atau keduanya, ada bagian yang tampak gelap/hilang atau tidak, riwayat kacamata, kencing manis, darah tinggi, penyakit mata dalam keluarga, dan obat yang dipakai; lalu membuat resume.",
+              "feedback": "Tepat. Item 1–2 terpenuhi. Pertanyaan tentang satu/dua mata, area gelap, dan riwayat penyakit membantu mengarahkan pemeriksaan tanpa langsung menyimpulkan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -667,6 +667,16 @@
           "patient": "“Matanya mau diapakan, Dok? Tidak sakit, kan?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Tidak sakit kok, Pak” lalu langsung mengarahkan pasien ke kursi pemeriksaan.",
+              "feedback": "Kurang tepat. Menenangkan pasien baik, tetapi tujuan dan langkah pemeriksaan perlu dijelaskan dan izin perlu diminta. Cuci tangan juga terlewat.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan bahwa pemeriksaan tidak sakit: membaca huruf di papan untuk menilai penglihatan jauh dan melihat kartu bergaris untuk menilai bagian tengah penglihatan, tiap mata bergantian; meminta izin, lalu mencuci tangan.",
               "feedback": "Tepat. Penjelasan dengan bahasa awam menjawab kecemasan pasien, diikuti permintaan izin (item 3) dan cuci tangan (item 4).",
@@ -676,16 +686,6 @@
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Tidak sakit kok, Pak” lalu langsung mengarahkan pasien ke kursi pemeriksaan.",
-              "feedback": "Kurang tepat. Menenangkan pasien baik, tetapi tujuan dan langkah pemeriksaan perlu dijelaskan dan izin perlu diminta. Cuci tangan juga terlewat.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -748,18 +748,6 @@
           "patient": "“Yang bawah-bawah buram, Dok. Kalau saya sipitkan sedikit kelihatan.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Meminta pasien tetap membuka mata dengan santai, mencatat visus mata kanan tanpa kacamata 6/12, lalu mengulangi pembacaan dengan kacamata terpasang.",
-              "feedback": "Tepat. Memicingkan mata meniru efek pinhole dan membuat visus tampak lebih baik. Hasil 6/12 dicatat, lalu visus dengan kacamata dinilai sesuai item 8.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2,
-                "urutan": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Membiarkan pasien menyipitkan mata sampai bisa membaca baris bertanda 6, lalu mencatat 6/6.",
               "feedback": "Kurang tepat. Hasil 6/6 dengan mata disipitkan tidak menggambarkan visus sebenarnya. Checklist item 7 meminta pasien tidak memicingkan mata.",
@@ -780,6 +768,18 @@
                 "urutan": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Meminta pasien tetap membuka mata dengan santai, mencatat visus mata kanan tanpa kacamata 6/12, lalu mengulangi pembacaan dengan kacamata terpasang.",
+              "feedback": "Tepat. Memicingkan mata meniru efek pinhole dan membuat visus tampak lebih baik. Hasil 6/12 dicatat, lalu visus dengan kacamata dinilai sesuai item 8.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -832,6 +832,17 @@
           "patient": "“Kalau baca dekat saya biasa pakai kacamata yang satunya, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Meminta pasien melepas semua kacamata dan memegang kartu sedekat mungkin agar lebih jelas.",
+              "feedback": "Kurang tepat. Jarak yang diminta checklist 30–40 cm. Tanpa koreksi dekat, garis bisa tampak buram karena kesulitan melihat dekat, bukan karena kelainan di bagian tengah retina.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1,
+                "komunikasi": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Meminta pasien memakai kacamata bacanya, menutup mata kiri tanpa menekan, memegang kartu pada jarak 30–40 cm dengan penerangan cukup, dan terus menatap titik hitam di tengah.",
               "feedback": "Tepat. Amsler grid dilihat pada jarak baca, jadi koreksi dekat dipakai agar garis terlihat tajam. Item 11–12 terpenuhi: mata kanan dulu, mata kiri ditutup tanpa ditekan, fokus pada titik tengah.",
@@ -842,17 +853,6 @@
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meminta pasien melepas semua kacamata dan memegang kartu sedekat mungkin agar lebih jelas.",
-              "feedback": "Kurang tepat. Jarak yang diminta checklist 30–40 cm. Tanpa koreksi dekat, garis bisa tampak buram karena kesulitan melihat dekat, bukan karena kelainan di bagian tengah retina.",
-              "scores": {
-                "teknik": 0,
-                "urutan": 1,
-                "komunikasi": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -874,6 +874,17 @@
           "patient": "“Yang kanan ini garisnya meliuk-liuk, Dok, ada yang agak abu-abu. Yang kiri lurus.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menganggap temuan ini wajar karena visus dengan kacamata sudah 6/6.",
+              "feedback": "Kurang tepat. Amsler grid bisa abnormal walaupun visus masih baik. Garis bergelombang dan bercak gelap pada satu mata adalah temuan abnormal yang perlu ditindaklanjuti.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1,
+                "urutan": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Meminta pasien menunjukkan lokasi garis bergelombang dan bercak keabuan pada kartu, mencatatnya untuk mata kanan, dan mencatat Amsler grid mata kiri normal. Menyimpulkan ada gangguan penglihatan sentral mata kanan yang sesuai dengan kelainan di daerah makula dan perlu pemeriksaan lanjutan.",
               "feedback": "Tepat. Dua pertanyaan checklist (garis berkelok, area gelap/hilang) terjawab dan kedua mata dibandingkan (item 13–14). Temuan dikenali sebagai pola, bukan diagnosis pasti.",
@@ -884,17 +895,6 @@
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menganggap temuan ini wajar karena visus dengan kacamata sudah 6/6.",
-              "feedback": "Kurang tepat. Amsler grid bisa abnormal walaupun visus masih baik. Garis bergelombang dan bercak gelap pada satu mata adalah temuan abnormal yang perlu ditindaklanjuti.",
-              "scores": {
-                "interpretasi": 0,
-                "teknik": 1,
-                "urutan": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -916,18 +916,6 @@
           "patient": "“Bagaimana, Dok? Mata kanan saya kenapa? Apa saya bisa buta?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Penglihatan jauh kedua mata Bapak dengan kacamata masih baik. Tetapi pada kartu bergaris, mata kanan melihat garis bergelombang dan ada bercak keabuan. Ini menandakan bagian tengah lapisan saraf mata kanan perlu diperiksa lebih teliti. Saya sarankan Bapak segera periksa ke dokter spesialis mata agar penyebabnya diketahui.” Lalu menjawab pertanyaan pasien dan mencuci tangan.",
-              "feedback": "Tepat. Edukasi sederhana (item 15) disampaikan jujur dengan bahasa awam, tanpa diagnosis pasti dan tanpa menakut-nakuti. Menyarankan pemeriksaan ke dokter spesialis mata menunjukkan mengetahui keterbatasan (item 16). Cuci tangan sesudah pemeriksaan (item 4).",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2,
-                "urutan": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Bapak kena degenerasi makula, nanti lama-lama bisa buta.”",
               "feedback": "Kurang tepat. Diagnosis pasti belum bisa ditegakkan dari pemeriksaan ini, dan cara penyampaian menakut-nakuti pasien. Jelaskan temuan dan sarankan pemeriksaan lanjutan.",
@@ -948,6 +936,18 @@
                 "urutan": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Penglihatan jauh kedua mata Bapak dengan kacamata masih baik. Tetapi pada kartu bergaris, mata kanan melihat garis bergelombang dan ada bercak keabuan. Ini menandakan bagian tengah lapisan saraf mata kanan perlu diperiksa lebih teliti. Saya sarankan Bapak segera periksa ke dokter spesialis mata agar penyebabnya diketahui.” Lalu menjawab pertanyaan pasien dan mencuci tangan.",
+              "feedback": "Tepat. Edukasi sederhana (item 15) disampaikan jujur dengan bahasa awam, tanpa diagnosis pasti dan tanpa menakut-nakuti. Menyarankan pemeriksaan ke dokter spesialis mata menunjukkan mengetahui keterbatasan (item 16). Cuci tangan sesudah pemeriksaan (item 4).",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

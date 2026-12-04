@@ -320,6 +320,16 @@
           "patient": "“Selamat pagi, Dok. Saya perlu surat keterangan sehat, katanya harus ada pemeriksaan mata.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung meminta pasien berdiri dan pindah ke depan Snellen chart.",
+              "feedback": "Kurang tepat. Identitas dan keluhan belum digali, padahal itu item checklist pertama dan kedua.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Memberi salam, memperkenalkan diri, memastikan nama dan usia, lalu bertanya: “Apakah ada keluhan pada mata atau penglihatan Anda selama ini?”",
               "feedback": "Tepat. Salam, identitas, dan pertanyaan terbuka membuka ruang bagi pasien menyampaikan keluhan yang mungkin tidak terpikir olehnya.",
@@ -329,16 +339,6 @@
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung meminta pasien berdiri dan pindah ke depan Snellen chart.",
-              "feedback": "Kurang tepat. Identitas dan keluhan belum digali, padahal itu item checklist pertama dan kedua.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -359,6 +359,16 @@
           "patient": "“Tidak ada, Dok. Melihat jauh dan dekat jelas, tidak pernah dobel.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung menulis “tidak ada keluhan” dan menutup anamnesis.",
+              "feedback": "Kurang lengkap. Riwayat dahulu, keluarga, pengobatan, dan kacamata belum ditanyakan, dan belum ada resume.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menanyakan riwayat sakit mata atau cedera mata sebelumnya, pemakaian kacamata, riwayat keluarga, dan obat yang rutin diminum, lalu merangkum: “Jadi Anda datang untuk surat sehat, tanpa keluhan mata dan tidak berkacamata, betul?”",
               "feedback": "Tepat. Eksplorasi riwayat dahulu, keluarga, pengobatan, dan pemakaian kacamata, lalu diakhiri resume, sesuai item 1–2.",
@@ -368,16 +378,6 @@
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung menulis “tidak ada keluhan” dan menutup anamnesis.",
-              "feedback": "Kurang lengkap. Riwayat dahulu, keluarga, pengobatan, dan kacamata belum ditanyakan, dan belum ada resume.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -398,17 +398,6 @@
           "patient": "“Pemeriksaannya seperti apa, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menjelaskan: “Saya akan memeriksa ketajaman penglihatan dengan membaca huruf di papan itu, satu mata bergantian, lalu memeriksa gerakan bola mata dengan mengikuti jari saya. Tidak sakit. Boleh saya lakukan?” Setelah pasien setuju, mencuci tangan.",
-              "feedback": "Tepat. Maksud, tujuan, dan cara pemeriksaan dijelaskan, izin diminta, dan tangan dicuci sebelum pemeriksaan.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s4",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menjawab “Nanti juga tahu” lalu mulai memeriksa.",
               "feedback": "Kurang tepat. Pasien berhak tahu apa yang akan dilakukan dan memberi izin. Cuci tangan juga terlewat.",
@@ -427,6 +416,17 @@
                 "urutan": 1
               },
               "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Menjelaskan: “Saya akan memeriksa ketajaman penglihatan dengan membaca huruf di papan itu, satu mata bergantian, lalu memeriksa gerakan bola mata dengan mengikuti jari saya. Tidak sakit. Boleh saya lakukan?” Setelah pasien setuju, mencuci tangan.",
+              "feedback": "Tepat. Maksud, tujuan, dan cara pemeriksaan dijelaskan, izin diminta, dan tangan dicuci sebelum pemeriksaan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s4",
+              "best": true
             }
           ]
         },
@@ -475,17 +475,6 @@
           "patient": "“E… F, P… T, O, Z… sampai yang ini masih jelas, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mencatat visus mata kanan (VOD) 6/6.",
-              "feedback": "Tepat. Dari jarak 6 meter pasien membaca baris yang seharusnya terbaca mata normal dari 6 meter, jadi visusnya 6/6 (normal).",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mencatat visus mata kanan 6/60 karena pasien mulai dari baris teratas.",
               "feedback": "Kurang tepat. Yang dicatat adalah baris terkecil yang masih terbaca, bukan baris tempat mulai membaca.",
@@ -504,6 +493,17 @@
                 "interpretasi": 1
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Mencatat visus mata kanan (VOD) 6/6.",
+              "feedback": "Tepat. Dari jarak 6 meter pasien membaca baris yang seharusnya terbaca mata normal dari 6 meter, jadi visusnya 6/6 (normal).",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -512,6 +512,17 @@
           "title": "Mata kiri",
           "narration": "Mata kanan selesai diperiksa.",
           "choices": [
+            {
+              "id": "b",
+              "text": "Menganggap mata kiri sama dengan mata kanan karena pasien tidak punya keluhan.",
+              "feedback": "Kurang tepat. Kedua mata harus diperiksa; perbedaan visus kanan–kiri sering tidak disadari pasien.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s7"
+            },
             {
               "id": "a",
               "text": "Meminta pasien membuka mata kiri dan menutup mata kanan tanpa menekan, lalu mengulang pembacaan dari baris atas. Pasien membaca sampai baris 6: visus mata kiri (VOS) 6/6.",
@@ -523,17 +534,6 @@
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menganggap mata kiri sama dengan mata kanan karena pasien tidak punya keluhan.",
-              "feedback": "Kurang tepat. Kedua mata harus diperiksa; perbedaan visus kanan–kiri sering tidak disadari pasien.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -596,17 +596,6 @@
           "patient": "“Bagaimana hasilnya, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Ketajaman penglihatan kedua mata Anda normal, 6/6, artinya Anda bisa membaca huruf sekecil yang dibaca mata normal dari jarak 6 meter. Gerakan kedua bola mata juga baik ke semua arah. Ada yang ingin ditanyakan?” Lalu mencuci tangan.",
-              "feedback": "Tepat. Hasil disampaikan per pemeriksaan dengan bahasa awam, pasien diberi kesempatan bertanya, dan tangan dicuci setelah pemeriksaan.",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“VOD VOS 6/6, gerak bola mata dalam batas normal.”",
               "feedback": "Kurang tepat. Istilah dan singkatan medis perlu dijelaskan dengan bahasa yang dipahami pasien.",
@@ -625,6 +614,17 @@
                 "interpretasi": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Ketajaman penglihatan kedua mata Anda normal, 6/6, artinya Anda bisa membaca huruf sekecil yang dibaca mata normal dari jarak 6 meter. Gerakan kedua bola mata juga baik ke semua arah. Ada yang ingin ditanyakan?” Lalu mencuci tangan.",
+              "feedback": "Tepat. Hasil disampaikan per pemeriksaan dengan bahasa awam, pasien diberi kesempatan bertanya, dan tangan dicuci setelah pemeriksaan.",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -642,17 +642,6 @@
           "narration": "Pasien masuk dengan kepala sedikit menoleh ke kiri.",
           "patient": "“Dok, sudah tiga hari ini penglihatan saya dobel. Saya jadi takut menyetir.”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Memberi salam, memastikan identitas, lalu berkata: “Baik, Pak. Coba ceritakan lebih lanjut tentang penglihatan dobelnya.”",
-              "feedback": "Tepat. Salam, identitas, lalu pertanyaan terbuka memberi pasien ruang menjelaskan keluhannya sendiri.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
             {
               "id": "b",
               "text": "“Wah, dobel itu bisa tanda stroke, Pak. Kita periksa cepat ya.”",
@@ -672,6 +661,17 @@
                 "urutan": 0
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam, memastikan identitas, lalu berkata: “Baik, Pak. Coba ceritakan lebih lanjut tentang penglihatan dobelnya.”",
+              "feedback": "Tepat. Salam, identitas, lalu pertanyaan terbuka memberi pasien ruang menjelaskan keluhannya sendiri.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -682,6 +682,16 @@
           "patient": "“Bayangannya jadi dua, berdampingan kiri-kanan. Paling parah kalau saya melihat ke kiri atau melihat jauh. Kalau satu mata saya tutup, dobelnya hilang.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyimpulkan bahwa pasien butuh kacamata baru dan tidak bertanya lebih lanjut.",
+              "feedback": "Kurang tepat. Penglihatan ganda yang hilang saat satu mata ditutup berasal dari ketidaksejajaran kedua mata, bukan sekadar masalah kacamata. Riwayat perlu digali lengkap.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Melengkapi riwayat: mata merah/nyeri, nyeri kepala, kelopak turun, kelemahan atau kesemutan anggota gerak, riwayat cedera kepala, penyakit dahulu, keluarga, obat rutin, dan pemakaian kacamata, lalu merangkum keluhan.",
               "feedback": "Tepat. Ciri penglihatan ganda (hilang bila satu mata ditutup, berdampingan, memburuk ke kiri) dilengkapi riwayat lain dan resume. Ini cukup untuk anamnesis tanpa menetapkan penyebab.",
@@ -691,16 +701,6 @@
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyimpulkan bahwa pasien butuh kacamata baru dan tidak bertanya lebih lanjut.",
-              "feedback": "Kurang tepat. Penglihatan ganda yang hilang saat satu mata ditutup berasal dari ketidaksejajaran kedua mata, bukan sekadar masalah kacamata. Riwayat perlu digali lengkap.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -762,17 +762,6 @@
           "narration": "Anda berdiri sekitar 1 meter di depan pasien dan mulai menggerakkan jari ke kiri. Kepala pasien ikut berputar ke kiri.",
           "choices": [
             {
-              "id": "a",
-              "text": "Berhenti, lalu berkata: “Pak, cukup matanya saja yang mengikuti jari saya, kepalanya tetap lurus ya,” sambil menahan dagu pasien dengan lembut, kemudian mengulang dari tengah.",
-              "feedback": "Tepat. Kepala harus diam agar keterbatasan gerak bola mata tidak tertutupi gerakan kepala (item 11). Pasien dengan gangguan gerak mata sering tanpa sadar menengok untuk menghindari bayangan ganda.",
-              "scores": {
-                "komunikasi": 2,
-                "teknik": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Membiarkan saja karena pasien tetap bisa melihat jari.",
               "feedback": "Kurang tepat. Bila kepala ikut menengok, mata tidak perlu melirik penuh sehingga keterbatasannya tidak terlihat.",
@@ -791,6 +780,17 @@
                 "teknik": 2
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Berhenti, lalu berkata: “Pak, cukup matanya saja yang mengikuti jari saya, kepalanya tetap lurus ya,” sambil menahan dagu pasien dengan lembut, kemudian mengulang dari tengah.",
+              "feedback": "Tepat. Kepala harus diam agar keterbatasan gerak bola mata tidak tertutupi gerakan kepala (item 11). Pasien dengan gangguan gerak mata sering tanpa sadar menengok untuk menghindari bayangan ganda.",
+              "scores": {
+                "komunikasi": 2,
+                "teknik": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -839,6 +839,15 @@
           "narration": "Anda menilai otot dan saraf yang berperan pada gerakan yang terganggu.",
           "choices": [
             {
+              "id": "b",
+              "text": "Sesuai dengan gangguan N. IV kiri (oblikus superior).",
+              "feedback": "Kurang tepat. Oblikus superior (N. IV) menurunkan mata saat menghadap ke dalam; gangguannya khas menimbulkan bayangan ganda atas–bawah yang memburuk saat melirik ke bawah-dalam, bukan bayangan berdampingan saat melirik ke luar.",
+              "scores": {
+                "interpretasi": 0
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Keterbatasan abduksi mata kiri sesuai dengan gangguan otot rektus lateral kiri atau saraf yang mempersarafinya (N. VI kiri); penyebabnya belum dapat ditentukan dan perlu pemeriksaan lanjutan.",
               "feedback": "Tepat. Rektus lateral (N. VI) menggerakkan mata ke luar. Anda mengenali pola temuan tanpa menetapkan penyebab yang belum terbukti.",
@@ -847,15 +856,6 @@
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Sesuai dengan gangguan N. IV kiri (oblikus superior).",
-              "feedback": "Kurang tepat. Oblikus superior (N. IV) menurunkan mata saat menghadap ke dalam; gangguannya khas menimbulkan bayangan ganda atas–bawah yang memburuk saat melirik ke bawah-dalam, bukan bayangan berdampingan saat melirik ke luar.",
-              "scores": {
-                "interpretasi": 0
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -875,6 +875,17 @@
           "patient": "“Kalau dekat begini malah tidak dobel, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Melewatkan konvergensi karena kelainan sudah ditemukan pada pola H.",
+              "feedback": "Kurang tepat. Semua item checklist tetap dikerjakan walaupun sudah ada temuan abnormal.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Meminta pasien terus melapor bila jari tampak kabur, membayang, atau ganda sampai dekat hidung, lalu mencatat konvergensi baik.",
               "feedback": "Tepat. Konvergensi tetap diperiksa sesuai item 15–17. Gerak ke dalam memakai rektus medial (N. III), sehingga dapat tetap baik meski abduksi mata kiri terbatas.",
@@ -885,17 +896,6 @@
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Melewatkan konvergensi karena kelainan sudah ditemukan pada pola H.",
-              "feedback": "Kurang tepat. Semua item checklist tetap dikerjakan walaupun sudah ada temuan abnormal.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -917,17 +917,6 @@
           "patient": "“Jadi mata saya kenapa, Dok? Berbahaya tidak?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Ketajaman penglihatan kedua mata Bapak baik. Yang terganggu adalah gerakan mata kiri ke arah luar, sehingga kedua mata tidak sejajar saat melirik ke kiri dan bayangan jadi dua. Ini berkaitan dengan otot atau saraf penggerak mata kiri dan penyebabnya perlu dicari dengan pemeriksaan lanjutan. Saya akan membuat rujukan ke dokter spesialis. Sementara ini sebaiknya Bapak tidak menyetir dulu, dan segera ke IGD bila muncul nyeri kepala hebat, kelemahan anggota gerak, atau bicara pelo.” Lalu memberi kesempatan bertanya dan mencuci tangan.",
-              "feedback": "Tepat. Hasil visus dan gerak bola mata disampaikan dalam bahasa awam, tanpa menetapkan penyebab, dengan rujukan dan tanda bahaya yang jelas. Ini sesuai dengan item edukasi dan profesionalisme (mengetahui keterbatasan dan merujuk).",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Tidak apa-apa, Pak, nanti hilang sendiri. Istirahat saja.”",
               "feedback": "Kurang tepat. Penglihatan ganda baru dengan keterbatasan gerak bola mata perlu pemeriksaan lanjutan. Menenangkan tanpa dasar dan tanpa rujukan dapat menunda penanganan.",
@@ -946,6 +935,17 @@
                 "interpretasi": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Ketajaman penglihatan kedua mata Bapak baik. Yang terganggu adalah gerakan mata kiri ke arah luar, sehingga kedua mata tidak sejajar saat melirik ke kiri dan bayangan jadi dua. Ini berkaitan dengan otot atau saraf penggerak mata kiri dan penyebabnya perlu dicari dengan pemeriksaan lanjutan. Saya akan membuat rujukan ke dokter spesialis. Sementara ini sebaiknya Bapak tidak menyetir dulu, dan segera ke IGD bila muncul nyeri kepala hebat, kelemahan anggota gerak, atau bicara pelo.” Lalu memberi kesempatan bertanya dan mencuci tangan.",
+              "feedback": "Tepat. Hasil visus dan gerak bola mata disampaikan dalam bahasa awam, tanpa menetapkan penyebab, dengan rujukan dan tanda bahaya yang jelas. Ini sesuai dengan item edukasi dan profesionalisme (mengetahui keterbatasan dan merujuk).",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

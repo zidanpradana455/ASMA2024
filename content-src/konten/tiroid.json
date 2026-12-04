@@ -356,17 +356,6 @@
           "patient": "“Saya belum merasa ada benjolan, Dok, tapi ibu saya baru ketahuan ada gondok. Saya jadi takut.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menanyakan apakah pernah merasa ada benjolan atau rasa mengganjal, sejak kapan, nyeri atau tidak, gejala penyerta (sulit menelan, serak, berdebar, perubahan berat badan, mudah lelah), riwayat pengobatan, lalu pola makan dan garam beryodium, riwayat keluarga, dan gaya hidup.",
-              "feedback": "Tepat. Anamnesis mencakup keluhan dan gejala penyerta (item 2) serta faktor risiko, riwayat keluarga, dan gaya hidup (item 3).",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s3",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung menenangkan pasien bahwa gondok tidak menurun, jadi tidak perlu ditanya lebih lanjut.",
               "feedback": "Kurang tepat. Menenangkan pasien tanpa data tidak tepat, dan pernyataannya keliru: penyakit tiroid bisa ditemukan pada beberapa anggota keluarga, sehingga riwayat keluarga justru salah satu hal yang harus digali.",
@@ -385,6 +374,17 @@
                 "urutan": 1
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Menanyakan apakah pernah merasa ada benjolan atau rasa mengganjal, sejak kapan, nyeri atau tidak, gejala penyerta (sulit menelan, serak, berdebar, perubahan berat badan, mudah lelah), riwayat pengobatan, lalu pola makan dan garam beryodium, riwayat keluarga, dan gaya hidup.",
+              "feedback": "Tepat. Anamnesis mencakup keluhan dan gejala penyerta (item 2) serta faktor risiko, riwayat keluarga, dan gaya hidup (item 3).",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -394,6 +394,17 @@
           "narration": "Pasien tidak merasakan benjolan, tidak ada sulit menelan, berdebar, atau perubahan berat badan, memakai garam beryodium, dan tidak merokok.",
           "patient": "“Itu saja, Dok. Jadi leher saya mau diperiksa?”",
           "choices": [
+            {
+              "id": "b",
+              "text": "Mencuci tangan lalu langsung memeriksa leher sambil pasien tetap duduk di kursi berkerudung.",
+              "feedback": "Kurang tepat. Resume dan persetujuan terlewat, dan leher tidak dibebaskan sehingga inspeksi tidak bisa dinilai dengan baik.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s4"
+            },
             {
               "id": "a",
               "text": "Merangkum hasil anamnesis dan menanyakan apakah ada tambahan, menjelaskan bahwa leher akan diamati, diraba dari belakang, dan bila perlu diukur serta didengarkan dengan stetoskop, lalu meminta izin, meminta pasien duduk di bed dengan leher, supraklavikula, dan belakang telinga terbuka, lalu mencuci tangan dengan alcuta.",
@@ -405,17 +416,6 @@
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mencuci tangan lalu langsung memeriksa leher sambil pasien tetap duduk di kursi berkerudung.",
-              "feedback": "Kurang tepat. Resume dan persetujuan terlewat, dan leher tidak dibebaskan sehingga inspeksi tidak bisa dinilai dengan baik.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1,
-                "teknik": 0
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -479,18 +479,6 @@
           "patient": "“Sekarang diraba ya, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menghangatkan tangan, berdiri di belakang pasien, meminta kepala sedikit menunduk dan rileks, meletakkan jari telunjuk tepat di bawah kartilago krikoid dan meraba ismus saat pasien menelan, lalu menggeser trakea untuk meraba lobus kanan dan kiri bergantian sambil pasien menelan dan menanyakan nyeri.",
-              "feedback": "Tepat. Ini teknik palpasi dari belakang sesuai item 10: jari di bawah krikoid, dinilai saat istirahat dan menelan, kedua lobus dibandingkan, dan nyeri ditanyakan.",
-              "scores": {
-                "teknik": 2,
-                "urutan": 2,
-                "komunikasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meraba dari depan dengan ibu jari menekan kuat di atas kartilago tiroid.",
               "feedback": "Kurang tepat. Checklist menilai palpasi dari belakang, letak jari seharusnya di bawah kartilago krikoid, dan tekanan kuat membuat pasien tidak nyaman.",
@@ -511,6 +499,18 @@
                 "komunikasi": 1
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Menghangatkan tangan, berdiri di belakang pasien, meminta kepala sedikit menunduk dan rileks, meletakkan jari telunjuk tepat di bawah kartilago krikoid dan meraba ismus saat pasien menelan, lalu menggeser trakea untuk meraba lobus kanan dan kiri bergantian sambil pasien menelan dan menanyakan nyeri.",
+              "feedback": "Tepat. Ini teknik palpasi dari belakang sesuai item 10: jari di bawah krikoid, dinilai saat istirahat dan menelan, kedua lobus dibandingkan, dan nyeri ditanyakan.",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2,
+                "komunikasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -559,6 +559,17 @@
           "patient": "“Jadi bagaimana, Dok? Saya ada gondok atau tidak?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Mengatakan “Tiroid tidak teraba, ismus normal, tidak ada nodul” lalu mempersilakan pasien pulang.",
+              "feedback": "Kurang tepat. Istilah medis sulit dipahami pasien, tidak ada kesimpulan yang jelas, dan edukasi tidak diberikan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1,
+                "urutan": 1
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "Mencuci tangan, lalu menjelaskan: “Leher Ibu tampak simetris, tidak ada benjolan atau tanda radang, dan kelenjar gondok tidak membesar maupun nyeri. Jadi dari pemeriksaan ini kelenjar gondok Ibu normal.” Lalu memberi edukasi CERDIK, memakai garam beryodium secukupnya, dan kembali bila muncul benjolan, sulit menelan, atau suara serak.",
               "feedback": "Tepat. Cuci tangan setelah pemeriksaan (item 7), hasil dan kesimpulan disampaikan dengan bahasa awam (item 12), dan edukasi sederhana diberikan (item 13).",
@@ -569,17 +580,6 @@
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengatakan “Tiroid tidak teraba, ismus normal, tidak ada nodul” lalu mempersilakan pasien pulang.",
-              "feedback": "Kurang tepat. Istilah medis sulit dipahami pasien, tidak ada kesimpulan yang jelas, dan edukasi tidak diberikan.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 1,
-                "urutan": 1
-              },
-              "next": null
             },
             {
               "id": "c",
@@ -609,17 +609,6 @@
           "patient": "“Dok, ada benjolan di leher kanan saya. Tidak sakit, tapi saya khawatir.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menanyakan sejak kapan benjolan disadari, apakah membesar, letak dan jumlahnya, nyeri atau tidak, gejala penyerta (sulit menelan, suara serak, sesak, demam, berdebar, berat badan turun, mudah lelah), pengobatan yang sudah dicoba, hal yang memperberat atau memperingan, lalu pola makan dan garam beryodium, keluhan serupa di keluarga, dan gaya hidup.",
-              "feedback": "Tepat. Karakteristik benjolan, gejala penyerta, riwayat pengobatan, dan faktor memperberat/memperingan (item 2) serta faktor risiko dan gaya hidup (item 3) digali secara sistematis.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung mengatakan benjolan tidak nyeri biasanya bukan masalah, lalu memulai pemeriksaan.",
               "feedback": "Kurang tepat. Kesimpulan terlalu dini dan anamnesis terlewat; sifat benjolan dan gejala penyerta harus digali lebih dulu.",
@@ -638,6 +627,17 @@
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Menanyakan sejak kapan benjolan disadari, apakah membesar, letak dan jumlahnya, nyeri atau tidak, gejala penyerta (sulit menelan, suara serak, sesak, demam, berdebar, berat badan turun, mudah lelah), pengobatan yang sudah dicoba, hal yang memperberat atau memperingan, lalu pola makan dan garam beryodium, keluhan serupa di keluarga, dan gaya hidup.",
+              "feedback": "Tepat. Karakteristik benjolan, gejala penyerta, riwayat pengobatan, dan faktor memperberat/memperingan (item 2) serta faktor risiko dan gaya hidup (item 3) digali secara sistematis.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -690,6 +690,17 @@
           "patient": "“Kelihatan ya, Dok, benjolannya?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyimpulkan bahwa benjolan adalah kelenjar getah bening yang membesar karena letaknya di samping.",
+              "feedback": "Kurang tepat. Benjolan yang ikut bergerak saat menelan dan letaknya di bawah krikoid di samping garis tengah lebih mengarah ke tiroid. Jangan menyimpulkan sebelum palpasi.",
+              "scores": {
+                "teknik": 1,
+                "interpretasi": 0,
+                "komunikasi": 1
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Mencatat: leher tidak simetris karena tonjolan di sisi kanan bawah krikoid, ikut bergerak naik saat menelan, tidak ada tanda radang, dan tidak tampak pulsasi abnormal; lalu menjawab pasien dengan tenang bahwa benjolan akan diraba untuk dinilai lebih jelas.",
               "feedback": "Tepat. Keempat aspek inspeksi item 9 dinilai. Benjolan di leher depan yang ikut naik saat menelan mengarah ke jaringan tiroid.",
@@ -700,17 +711,6 @@
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyimpulkan bahwa benjolan adalah kelenjar getah bening yang membesar karena letaknya di samping.",
-              "feedback": "Kurang tepat. Benjolan yang ikut bergerak saat menelan dan letaknya di bawah krikoid di samping garis tengah lebih mengarah ke tiroid. Jangan menyimpulkan sebelum palpasi.",
-              "scores": {
-                "teknik": 1,
-                "interpretasi": 0,
-                "komunikasi": 1
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -732,6 +732,17 @@
           "patient": "“Pelan-pelan ya, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Hanya meraba benjolan di sisi kanan dengan menekan kuat, tanpa meraba ismus dan lobus kiri.",
+              "feedback": "Kurang tepat. Seluruh kelenjar (ismus dan kedua lobus) harus diraba dan dibandingkan, dengan tekanan lembut.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1,
+                "komunikasi": 0
+              },
+              "next": "s5"
+            },
+            {
               "id": "a",
               "text": "Meletakkan jari telunjuk di bawah kartilago krikoid dan meraba ismus saat pasien menelan, menggeser trakea ke kiri dan meraba lobus kiri, lalu menggeser trakea ke kanan dan meraba lobus kanan, masing-masing sambil pasien menelan; menanyakan nyeri dan menilai ukuran, bentuk, konsistensi, permukaan, batas, nyeri, dan mobilitas benjolan.",
               "feedback": "Tepat. Kedua lobus diperiksa dengan teknik dari belakang, sisi yang dikeluhkan juga dibandingkan dengan sisi lain, dan semua karakteristik item 10 dinilai.",
@@ -742,17 +753,6 @@
               },
               "next": "s5",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Hanya meraba benjolan di sisi kanan dengan menekan kuat, tanpa meraba ismus dan lobus kiri.",
-              "feedback": "Kurang tepat. Seluruh kelenjar (ismus dan kedua lobus) harus diraba dan dibandingkan, dengan tekanan lembut.",
-              "scores": {
-                "teknik": 0,
-                "urutan": 1,
-                "komunikasi": 0
-              },
-              "next": "s5"
             },
             {
               "id": "c",
@@ -774,18 +774,6 @@
           "patient": "“Masih ada yang diperiksa lagi, Dok?”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menjelaskan kepada pasien bahwa benjolan akan diukur dan didengarkan; mengukur benjolan dengan pita ukur (sekitar 2 × 2 cm), menghangatkan stetoskop, lalu dengan sisi bell mendengarkan lobus kanan dan lobus kiri bergantian sambil pasien menahan napas sebentar. Tidak terdengar bruit.",
-              "feedback": "Tepat. Sesuai item 11: bila ada pembesaran, ukur dengan pita ukur dan auskultasi kedua lobus untuk mencari bruit.",
-              "scores": {
-                "teknik": 2,
-                "urutan": 2,
-                "komunikasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mendengarkan lobus kanan saja dengan stetoskop dingin, tanpa mengukur benjolan.",
               "feedback": "Kurang tepat. Pengukuran dengan pita ukur terlewat, auskultasi harus pada kedua lobus, dan stetoskop dihangatkan dulu.",
@@ -806,6 +794,18 @@
                 "komunikasi": 1
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Menjelaskan kepada pasien bahwa benjolan akan diukur dan didengarkan; mengukur benjolan dengan pita ukur (sekitar 2 × 2 cm), menghangatkan stetoskop, lalu dengan sisi bell mendengarkan lobus kanan dan lobus kiri bergantian sambil pasien menahan napas sebentar. Tidak terdengar bruit.",
+              "feedback": "Tepat. Sesuai item 11: bila ada pembesaran, ukur dengan pita ukur dan auskultasi kedua lobus untuk mencari bruit.",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2,
+                "komunikasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -854,18 +854,6 @@
           "patient": "“Dok, benjolan saya ini bahaya atau tidak?”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Bapak, ada satu benjolan kira-kira 2 cm di kelenjar gondok sebelah kanan. Benjolannya tidak nyeri, ikut bergerak saat menelan, dan tidak ada tanda radang. Dari pemeriksaan ini saja belum bisa dipastikan penyebabnya, jadi Bapak perlu pemeriksaan lanjutan dan konsultasi ke dokter spesialis.” Lalu memberi edukasi CERDIK, garam beryodium secukupnya, dan meminta pasien segera kembali bila benjolan cepat membesar, sulit menelan, sesak, atau suara serak.",
-              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam (item 12), tidak menakut-nakuti atau meremehkan, disertai edukasi (item 13) dan saran rujukan/konsultasi sebagai bentuk mengetahui keterbatasan (item 14).",
-              "scores": {
-                "komunikasi": 2,
-                "interpretasi": 2,
-                "urutan": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Tenang saja, Pak, benjolan yang tidak sakit pasti jinak. Tidak perlu diperiksa lagi.”",
               "feedback": "Kurang tepat. Tidak nyeri tidak berarti pasti jinak; meremehkan temuan bisa menunda evaluasi yang diperlukan.",
@@ -886,6 +874,18 @@
                 "urutan": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "“Bapak, ada satu benjolan kira-kira 2 cm di kelenjar gondok sebelah kanan. Benjolannya tidak nyeri, ikut bergerak saat menelan, dan tidak ada tanda radang. Dari pemeriksaan ini saja belum bisa dipastikan penyebabnya, jadi Bapak perlu pemeriksaan lanjutan dan konsultasi ke dokter spesialis.” Lalu memberi edukasi CERDIK, garam beryodium secukupnya, dan meminta pasien segera kembali bila benjolan cepat membesar, sulit menelan, sesak, atau suara serak.",
+              "feedback": "Tepat. Hasil disampaikan dengan bahasa awam (item 12), tidak menakut-nakuti atau meremehkan, disertai edukasi (item 13) dan saran rujukan/konsultasi sebagai bentuk mengetahui keterbatasan (item 14).",
+              "scores": {
+                "komunikasi": 2,
+                "interpretasi": 2,
+                "urutan": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

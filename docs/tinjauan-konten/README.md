@@ -1,7 +1,7 @@
 # Tinjauan konten latihan
 
-Konten pretest, materi, dan simulasi di `content-src/konten/` untuk 18 skill OSCE Fase I (sebagian dipakai juga
-oleh OSCE KKD 1). Skill lain tampil sebagai "Coming soon" di situs. Ditulis AI, lalu dicek AI terpisah terhadap checklist
+Konten pretest, materi, dan simulasi di `content-src/konten/` untuk 31 skill OSCE Fase I (sebagian dipakai juga
+oleh OSCE KKD 1). Skill baru OSCE KKD 1 masih "Coming soon" di situs. Ditulis AI, lalu dicek AI terpisah terhadap checklist
 resmi dan sumber yang bisa dibaca. Konten ini murni untuk latihan, jadi tidak perlu ditinjau dosen/asisten.
 
 | Skill | Perubahan oleh peninjau | Catatan |
@@ -19,6 +19,7 @@ resmi dan sumber yang bisa dibaca. Konten ini murni untuk latihan, jadi tidak pe
 | Telinga | 1 redaksi | Simulasi serumen: kesimpulan dibuat tidak terlalu pasti |
 | Hidung, tenggorok, tanda meningeal, visus & gerak bola mata | Tidak ada | Cocok dengan checklist 2024 |
 | Visus & Amsler grid, visus & buta warna, visus & lapang pandang | Redaksi | Notasi persepsi cahaya disamakan (1/∞) |
+| GCS, motorik & refleks, dermatologi, fisik anak, antropometri pediatri, laktasi, vaksinasi dewasa & anak, baby delivery, pap smear, ANC, penjahitan, infus | Belum dicek terpisah | Ditulis 4 Desember 2026 dari checklist 2024 dan 2021; slide 2024 tidak terbaca |
 
 ## Keterbatasan sumber
 

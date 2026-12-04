@@ -305,17 +305,6 @@ const content: SkillContent = {
           "patient": "“Selamat pagi, Dok. Saya perlu surat keterangan sehat mata untuk magang.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memberi salam, memperkenalkan diri, mengonfirmasi nama dan usia, lalu bertanya terbuka: “Boleh diceritakan keperluannya dan apakah ada keluhan pada mata?” Dilanjutkan menanyakan pemakaian kacamata, riwayat penyakit atau operasi mata, gangguan warna di keluarga, dan obat yang rutin diminum, lalu membuat resume.",
-              "feedback": "Tepat. Item 1 dan 2 checklist terpenuhi: salam, identitas, pertanyaan terbuka, eksplorasi kebutuhan dan riwayat, serta resume.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung meminta pasien duduk di depan Snellen chart karena ia tidak punya keluhan.",
               "feedback": "Kurang tepat. Pasien tanpa keluhan tetap perlu disapa, dikonfirmasi identitasnya, dan dianamnesis singkat (kacamata, riwayat mata, keluarga, obat). Bagian ini dinilai.",
@@ -334,6 +323,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam, memperkenalkan diri, mengonfirmasi nama dan usia, lalu bertanya terbuka: “Boleh diceritakan keperluannya dan apakah ada keluhan pada mata?” Dilanjutkan menanyakan pemakaian kacamata, riwayat penyakit atau operasi mata, gangguan warna di keluarga, dan obat yang rutin diminum, lalu membuat resume.",
+              "feedback": "Tepat. Item 1 dan 2 checklist terpenuhi: salam, identitas, pertanyaan terbuka, eksplorasi kebutuhan dan riwayat, serta resume.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -344,6 +344,16 @@ const content: SkillContent = {
           "patient": "“Jadi nanti saya diperiksa apa saja, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Nanti lihat saja, ya,” lalu langsung ke Snellen chart tanpa cuci tangan.",
+              "feedback": "Kurang tepat. Informed consent dan cuci tangan sebelum pemeriksaan adalah item checklist tersendiri.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "“Saya akan memeriksa ketajaman penglihatan tiap mata dengan membaca huruf di papan dari jarak 6 meter, lalu kemampuan membedakan warna dengan buku bergambar titik-titik. Pemeriksaannya tidak sakit. Apakah Anda bersedia?” Setelah pasien setuju, Anda mencuci tangan.",
               "feedback": "Tepat. Maksud, tujuan, dan tindakan dijelaskan dengan bahasa awam, izin diminta, dan cuci tangan dilakukan sebelum pemeriksaan.",
@@ -353,16 +363,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Nanti lihat saja, ya,” lalu langsung ke Snellen chart tanpa cuci tangan.",
-              "feedback": "Kurang tepat. Informed consent dan cuci tangan sebelum pemeriksaan adalah item checklist tersendiri.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -422,17 +422,6 @@ const content: SkillContent = {
           "patient": "“Hurufnya agak kecil-kecil, Dok…”",
           "choices": [
             {
-              "id": "a",
-              "text": "“Coba matanya dibuka biasa saja dan memandang santai ke depan, tidak perlu dipicingkan. Saya tunjuk satu per satu mulai dari baris paling atas, ya.”",
-              "feedback": "Tepat. Memicing membuat hasil tampak lebih baik dari sebenarnya. Pembacaan dimulai dari baris teratas lalu turun, satu per satu (item 7 dan 8).",
-              "scores": {
-                "teknik": 2,
-                "urutan": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Membiarkannya memicing karena yang penting hurufnya terbaca.",
               "feedback": "Kurang tepat. Visus yang didapat dengan memicing bukan visus sebenarnya. Minta pasien memandang santai tanpa memicing.",
@@ -451,6 +440,17 @@ const content: SkillContent = {
                 "urutan": 0
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "“Coba matanya dibuka biasa saja dan memandang santai ke depan, tidak perlu dipicingkan. Saya tunjuk satu per satu mulai dari baris paling atas, ya.”",
+              "feedback": "Tepat. Memicing membuat hasil tampak lebih baik dari sebenarnya. Pembacaan dimulai dari baris teratas lalu turun, satu per satu (item 7 dan 8).",
+              "scores": {
+                "teknik": 2,
+                "urutan": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -500,6 +500,16 @@ const content: SkillContent = {
           "patient": "“Sekarang lihat buku ini, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Membuka buku di dekat jendela yang terkena sinar matahari, sekitar 20 cm dari wajah pasien, dan membiarkannya mengamati tiap halaman selama yang ia mau.",
+              "feedback": "Kurang tepat. Sinar matahari langsung mengubah tampilan warna, jarak terlalu dekat, dan waktu yang lama mengurangi ketepatan skrining. Pakai cahaya terang tanpa sinar langsung, jarak sekitar 75 cm, sekitar 3 detik per plate.",
+              "scores": {
+                "teknik": 0,
+                "urutan": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Memposisikan pasien di bawah cahaya terang tanpa sinar matahari langsung, meminta ia menutup mata kiri tanpa menekan, memegang buku sekitar 75 cm di depannya tegak lurus arah pandang, dan meminta ia menyebutkan angka yang terlihat dalam sekitar 3 detik per halaman. Jawaban dicatat, lalu prosedur diulang untuk mata kiri.",
               "feedback": "Tepat. Pencahayaan, jarak, waktu, dan urutan per mata (kanan lalu kiri) sesuai checklist dan petunjuk buku. Pasien membaca semua plate dengan benar di kedua mata.",
@@ -509,16 +519,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Membuka buku di dekat jendela yang terkena sinar matahari, sekitar 20 cm dari wajah pasien, dan membiarkannya mengamati tiap halaman selama yang ia mau.",
-              "feedback": "Kurang tepat. Sinar matahari langsung mengubah tampilan warna, jarak terlalu dekat, dan waktu yang lama mengurangi ketepatan skrining. Pakai cahaya terang tanpa sinar langsung, jarak sekitar 75 cm, sekitar 3 detik per plate.",
-              "scores": {
-                "teknik": 0,
-                "urutan": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -539,6 +539,16 @@ const content: SkillContent = {
           "patient": "“Bagaimana hasilnya, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“VOD dan VOS 6/6, Ishihara normal.” Lalu mempersilakan pasien keluar.",
+              "feedback": "Kurang tepat. Istilah teknis tidak dipahami pasien, tidak ada edukasi atau kesempatan bertanya, dan cuci tangan setelah pemeriksaan terlewat.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "“Hasilnya baik. Ketajaman penglihatan mata kanan dan kiri normal, dan kemampuan membedakan warna juga normal di kedua mata. Untuk menjaga mata, istirahatkan mata secara berkala saat lama menatap layar dan periksa lagi bila nanti ada keluhan. Ada yang ingin ditanyakan?” Lalu mencuci tangan.",
               "feedback": "Tepat. Hasil visus dan buta warna disampaikan dengan bahasa awam, ada edukasi sederhana, kesempatan bertanya, dan cuci tangan setelah pemeriksaan.",
@@ -548,16 +558,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“VOD dan VOS 6/6, Ishihara normal.” Lalu mempersilakan pasien keluar.",
-              "feedback": "Kurang tepat. Istilah teknis tidak dipahami pasien, tidak ada edukasi atau kesempatan bertanya, dan cuci tangan setelah pemeriksaan terlewat.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 1
-              },
-              "next": null
             },
             {
               "id": "c",
@@ -625,6 +625,16 @@ const content: SkillContent = {
           "patient": "“Tesnya lama, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Sebentar saja,” lalu langsung memulai tanpa menjelaskan dan tanpa cuci tangan.",
+              "feedback": "Kurang tepat. Penjelasan tindakan, permintaan izin, dan cuci tangan sebelum pemeriksaan masing-masing dinilai.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "“Tidak lama. Saya akan memeriksa ketajaman penglihatan tiap mata dengan membaca huruf di papan, lalu kemampuan membedakan warna dengan buku bergambar titik-titik. Tidak ada yang sakit. Boleh saya mulai?” Setelah pasien setuju, Anda mencuci tangan.",
               "feedback": "Tepat. Informed consent lengkap dengan bahasa awam dan cuci tangan sebelum pemeriksaan.",
@@ -634,16 +644,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Sebentar saja,” lalu langsung memulai tanpa menjelaskan dan tanpa cuci tangan.",
-              "feedback": "Kurang tepat. Penjelasan tindakan, permintaan izin, dan cuci tangan sebelum pemeriksaan masing-masing dinilai.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -664,6 +664,16 @@ const content: SkillContent = {
           "patient": "“Begini, Dok? Biar nggak kelihatan sama sekali.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Membiarkannya karena mata kiri memang harus tertutup rapat.",
+              "feedback": "Kurang tepat. Tekanan pada bola mata membuat mata kiri kabur sementara sehingga visusnya tampak lebih buruk saat diperiksa. Minta pasien menutup tanpa menekan.",
+              "scores": {
+                "teknik": 0,
+                "komunikasi": 1
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "“Cukup ditutup dengan telapak tangan yang dicekungkan, jangan ditekan, supaya mata kirinya tidak kabur waktu nanti diperiksa. Pandang santai ke depan, ya.” Lalu menunjuk huruf satu per satu dari baris teratas.",
               "feedback": "Tepat. Penekanan dikoreksi dengan sopan, pasien diingatkan memandang santai, dan pembacaan dimulai dari baris teratas. Mata kanan membaca baris 6 dengan benar.",
@@ -673,16 +683,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Membiarkannya karena mata kiri memang harus tertutup rapat.",
-              "feedback": "Kurang tepat. Tekanan pada bola mata membuat mata kiri kabur sementara sehingga visusnya tampak lebih buruk saat diperiksa. Minta pasien menutup tanpa menekan.",
-              "scores": {
-                "teknik": 0,
-                "komunikasi": 1
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -703,17 +703,6 @@ const content: SkillContent = {
           "patient": "“Huruf yang kecil di bawah sudah tidak kebaca, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Mencatat VOD 6/6 dan VOS 6/6, lalu melanjutkan ke tes buta warna.",
-              "feedback": "Tepat. Visus dicatat per mata dengan notasi yang benar. Karena visus 6/6, tidak diperlukan pinhole atau hitung jari. Visus yang baik juga penting untuk menafsirkan tes Ishihara.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menulis “penglihatan baik” saja tanpa angka dan tanpa membedakan mata kanan dan kiri.",
               "feedback": "Kurang tepat. Hasil visus harus ditulis dengan notasi per mata (VOD/VOS) agar dapat dibandingkan dan ditindaklanjuti.",
@@ -732,6 +721,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Mencatat VOD 6/6 dan VOS 6/6, lalu melanjutkan ke tes buta warna.",
+              "feedback": "Tepat. Visus dicatat per mata dengan notasi yang benar. Karena visus 6/6, tidak diperlukan pinhole atau hitung jari. Visus yang baik juga penting untuk menafsirkan tes Ishihara.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -781,17 +781,6 @@ const content: SkillContent = {
           "patient": "“Yang ini… nggak ada angkanya, Dok. Cuma titik-titik.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Tetap bersikap netral tanpa memberi petunjuk atau membenarkan jawaban, melanjutkan seluruh plate dengan waktu yang sama, dan mencatat jawaban tiap plate (benar, salah, atau tidak terlihat).",
-              "feedback": "Tepat. Tes skrining hanya bermakna bila dilakukan lengkap dan tanpa petunjuk. Catatan per plate diperlukan untuk menilai hasil sesuai kriteria buku.",
-              "scores": {
-                "teknik": 2,
-                "komunikasi": 2
-              },
-              "next": "s7",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "“Coba lihat lagi, Mas. Ada angkanya, kok, di sini,” sambil menunjuk bentuk angkanya dan mengulang halaman itu sampai terjawab.",
               "feedback": "Kurang tepat. Memberi petunjuk dan mengulang sampai benar membuat hasil tidak sahih. Catat jawaban pertama pasien dan lanjutkan ke plate berikutnya.",
@@ -810,6 +799,17 @@ const content: SkillContent = {
                 "komunikasi": 0
               },
               "next": "s7"
+            },
+            {
+              "id": "a",
+              "text": "Tetap bersikap netral tanpa memberi petunjuk atau membenarkan jawaban, melanjutkan seluruh plate dengan waktu yang sama, dan mencatat jawaban tiap plate (benar, salah, atau tidak terlihat).",
+              "feedback": "Tepat. Tes skrining hanya bermakna bila dilakukan lengkap dan tanpa petunjuk. Catatan per plate diperlukan untuk menilai hasil sesuai kriteria buku.",
+              "scores": {
+                "teknik": 2,
+                "komunikasi": 2
+              },
+              "next": "s7",
+              "best": true
             }
           ]
         },
@@ -820,6 +820,16 @@ const content: SkillContent = {
           "patient": "“Itu artinya gimana, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menyimpulkan buta warna total karena ada plate yang sama sekali tidak terlihat.",
+              "feedback": "Kurang tepat. Pasien masih membaca plate contoh dan sebagian plate lain, sehingga tidak sesuai dengan buta warna total. Ishihara juga tidak dirancang untuk menyimpulkan hal itu.",
+              "scores": {
+                "interpretasi": 0,
+                "teknik": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Menyimpulkan: visus 6/6 kedua mata; pada Ishihara beberapa plate salah dibaca atau tidak terlihat di kedua mata dengan pola serupa, sedangkan plate contoh terbaca. Hasil ini sesuai dengan gangguan penglihatan warna merah-hijau; jenis dan derajatnya perlu dipastikan dengan pemeriksaan lanjutan.",
               "feedback": "Tepat. Visus yang baik dan plate contoh yang terbaca menunjukkan hasil dapat diandalkan. Pola simetris di kedua mata dengan riwayat sejak kecil dan riwayat keluarga cocok dengan gangguan bawaan, tetapi pemeriksaan skrining tidak menentukan jenis atau derajatnya.",
@@ -829,16 +839,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menyimpulkan buta warna total karena ada plate yang sama sekali tidak terlihat.",
-              "feedback": "Kurang tepat. Pasien masih membaca plate contoh dan sebagian plate lain, sehingga tidak sesuai dengan buta warna total. Ishihara juga tidak dirancang untuk menyimpulkan hal itu.",
-              "scores": {
-                "interpretasi": 0,
-                "teknik": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",

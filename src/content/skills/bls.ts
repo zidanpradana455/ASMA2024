@@ -301,6 +301,16 @@ const content: SkillContent = {
           "patient": "“Tolong, Mas! Bapak ini tiba-tiba jatuh!”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung berlutut dan mulai menekan dada korban.",
+              "feedback": "Terlalu cepat. Kompresi belum boleh dimulai sebelum keamanan, respons, serta napas dan nadi dinilai. Perkenalan diri dan cek keamanan juga hilang dari penilaian.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0
+              },
+              "next": "s2"
+            },
+            {
               "id": "a",
               "text": "Memperkenalkan diri kepada orang sekitar, menyatakan bahwa Anda mampu melakukan Bantuan Hidup Dasar, sambil mengamati dan menyatakan lingkungan aman untuk korban dan penolong.",
               "feedback": "Tepat. Item 1 dan 2 checklist: perkenalan diri dengan menyatakan kemampuan BHD, lalu memastikan keamanan lingkungan sebelum menyentuh korban.",
@@ -310,16 +320,6 @@ const content: SkillContent = {
               },
               "next": "s2",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung berlutut dan mulai menekan dada korban.",
-              "feedback": "Terlalu cepat. Kompresi belum boleh dimulai sebelum keamanan, respons, serta napas dan nadi dinilai. Perkenalan diri dan cek keamanan juga hilang dari penilaian.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0
-              },
-              "next": "s2"
             },
             {
               "id": "c",
@@ -339,6 +339,17 @@ const content: SkillContent = {
           "narration": "Anda berlutut di samping korban.",
           "choices": [
             {
+              "id": "b",
+              "text": "Mengguncang kepala korban dengan kuat sambil memanggilnya.",
+              "feedback": "Kurang tepat. Mengguncang kepala atau leher dapat memperberat cedera leher. Tepuk bahu dengan lembut sambil memanggil keras, lalu panggil bantuan.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 1,
+                "teknik": 0
+              },
+              "next": "s3"
+            },
+            {
               "id": "a",
               "text": "Menepuk kedua bahu korban dengan lembut sambil memanggil keras, “Pak! Pak! Bangun, Pak!”, lalu karena tidak ada respons berseru, “Tolong! Ada orang tidak sadar!”",
               "feedback": "Tepat. Item 3 dan 4: menepuk bahu dengan lembut sambil memanggil keras, lalu segera memanggil bantuan orang sekitar.",
@@ -349,17 +360,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengguncang kepala korban dengan kuat sambil memanggilnya.",
-              "feedback": "Kurang tepat. Mengguncang kepala atau leher dapat memperberat cedera leher. Tepuk bahu dengan lembut sambil memanggil keras, lalu panggil bantuan.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 1,
-                "teknik": 0
-              },
-              "next": "s3"
             },
             {
               "id": "c",
@@ -379,18 +379,6 @@ const content: SkillContent = {
           "title": "Menilai napas dan nadi",
           "narration": "Korban tidak berespons. Dua orang mendekat untuk membantu.",
           "choices": [
-            {
-              "id": "a",
-              "text": "Melihat dada dan perut sambil bersamaan meraba arteri karotis di sisi terdekat, sambil menghitung, selesai dalam kurang dari 10 detik.",
-              "feedback": "Tepat. Item 5: napas (apnea/gasping) dan nadi karotis dinilai simultan dalam kurang dari 10 detik. Hasilnya: dada tidak bergerak dan nadi karotis tidak teraba.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s4",
-              "best": true
-            },
             {
               "id": "b",
               "text": "Menilai napas dengan look–listen–feel selama 10 detik, lalu meraba nadi radialis selama 10 detik berikutnya.",
@@ -412,6 +400,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s4"
+            },
+            {
+              "id": "a",
+              "text": "Melihat dada dan perut sambil bersamaan meraba arteri karotis di sisi terdekat, sambil menghitung, selesai dalam kurang dari 10 detik.",
+              "feedback": "Tepat. Item 5: napas (apnea/gasping) dan nadi karotis dinilai simultan dalam kurang dari 10 detik. Hasilnya: dada tidak bergerak dan nadi karotis tidak teraba.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s4",
+              "best": true
             }
           ]
         },
@@ -460,17 +460,6 @@ const content: SkillContent = {
           "narration": "Bantuan sedang dihubungi. Anda memulai RJP.",
           "choices": [
             {
-              "id": "a",
-              "text": "Meletakkan pangkal telapak tangan di setengah bawah sternum dengan kedua tangan interlocking, lengan lurus tegak lurus tubuh korban, menekan 100–120 kali per menit sedalam 5–6 cm sambil menghitung keras dan membiarkan dada recoil sempurna.",
-              "feedback": "Tepat. Semua komponen item 7 terpenuhi: posisi tangan, lengan tegak lurus, kecepatan, kedalaman, recoil sempurna, dan ritme terjaga.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meletakkan tangan di atas prosesus xifoideus dan menekan dengan siku ditekuk sekitar 80 kali per menit.",
               "feedback": "Kurang tepat. Posisi terlalu rendah berisiko mencederai organ, siku ditekuk membuat kompresi dangkal dan cepat lelah, dan kecepatannya terlalu lambat. Tangan di setengah bawah sternum, lengan lurus, 100–120 kali per menit.",
@@ -489,6 +478,17 @@ const content: SkillContent = {
                 "teknik": 1
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Meletakkan pangkal telapak tangan di setengah bawah sternum dengan kedua tangan interlocking, lengan lurus tegak lurus tubuh korban, menekan 100–120 kali per menit sedalam 5–6 cm sambil menghitung keras dan membiarkan dada recoil sempurna.",
+              "feedback": "Tepat. Semua komponen item 7 terpenuhi: posisi tangan, lengan tegak lurus, kecepatan, kedalaman, recoil sempurna, dan ritme terjaga.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -497,6 +497,17 @@ const content: SkillContent = {
           "title": "Bantuan napas dan siklus 30:2",
           "narration": "Tiga puluh kompresi selesai. Di samping Anda tersedia masker resusitasi.",
           "choices": [
+            {
+              "id": "b",
+              "text": "Meniup sekuat-kuatnya tanpa menengadahkan kepala, karena dada tidak mengembang meniup lagi beberapa kali sebelum kembali kompresi.",
+              "feedback": "Kurang tepat. Tanpa head-tilt chin-lift jalan napas tertutup lidah, tiupan kuat masuk ke lambung, dan pengulangan memperpanjang interupsi. Buka jalan napas dulu, berikan 2 napas efektif, lalu segera kompresi.",
+              "scores": {
+                "urutan": 1,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s7"
+            },
             {
               "id": "a",
               "text": "Memeriksa mulut dari benda asing, melakukan head-tilt chin-lift, memberikan 2 napas mouth to mask masing-masing sekitar 1 detik sambil melihat dada mengembang, lalu segera kembali kompresi dan melanjutkan sampai 5 siklus 30:2.",
@@ -508,17 +519,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meniup sekuat-kuatnya tanpa menengadahkan kepala, karena dada tidak mengembang meniup lagi beberapa kali sebelum kembali kompresi.",
-              "feedback": "Kurang tepat. Tanpa head-tilt chin-lift jalan napas tertutup lidah, tiupan kuat masuk ke lambung, dan pengulangan memperpanjang interupsi. Buka jalan napas dulu, berikan 2 napas efektif, lalu segera kompresi.",
-              "scores": {
-                "urutan": 1,
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -581,18 +581,6 @@ const content: SkillContent = {
           "patient": "“Saya sudah telepon 119, Mas. Katanya ambulans akan datang.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memastikan bahwa ambulans sudah dalam perjalanan, memeriksa respons, napas, dan nadi korban setiap 2 menit, lalu menyerahkan korban kepada tim ahli dengan laporan singkat waktu roboh, lama RJP, dan kondisi terakhir.",
-              "feedback": "Tepat. Item 14–15 dan perilaku profesional: memastikan tim ahli dalam perjalanan, memantau tiap 2 menit karena henti jantung bisa berulang, dan serah terima yang jelas.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Meninggalkan korban kepada orang di sekitar karena korban sudah bernapas.",
               "feedback": "Kurang tepat. Korban masih belum sadar dan bisa kembali henti jantung. Tetap bersama korban, periksa tiap 2 menit sampai tim ahli datang.",
@@ -613,6 +601,18 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "Memastikan bahwa ambulans sudah dalam perjalanan, memeriksa respons, napas, dan nadi korban setiap 2 menit, lalu menyerahkan korban kepada tim ahli dengan laporan singkat waktu roboh, lama RJP, dan kondisi terakhir.",
+              "feedback": "Tepat. Item 14–15 dan perilaku profesional: memastikan tim ahli dalam perjalanan, memantau tiap 2 menit karena henti jantung bisa berulang, dan serah terima yang jelas.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }
@@ -630,18 +630,6 @@ const content: SkillContent = {
           "narration": "Korban tergeletak di jalur kendaraan parkir. Sebuah mobil pelan-pelan mendekat.",
           "patient": "“Dok, ibu ini tiba-tiba ambruk!”",
           "choices": [
-            {
-              "id": "a",
-              "text": "Memperkenalkan diri dan menyatakan mampu melakukan BHD, meminta satpam menghentikan kendaraan, lalu bersama-sama memindahkan korban ke trotoar yang datar dan keras.",
-              "feedback": "Tepat. Lingkungan tidak aman sehingga bahaya diatasi lebih dulu (item 2), dan perkenalan diri tetap dilakukan (item 1). RJP di jalur kendaraan membahayakan korban dan penolong.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "interpretasi": 2
-              },
-              "next": "s2",
-              "best": true
-            },
             {
               "id": "b",
               "text": "Langsung memeriksa korban di jalur kendaraan karena waktu sangat berharga.",
@@ -663,6 +651,18 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memperkenalkan diri dan menyatakan mampu melakukan BHD, meminta satpam menghentikan kendaraan, lalu bersama-sama memindahkan korban ke trotoar yang datar dan keras.",
+              "feedback": "Tepat. Lingkungan tidak aman sehingga bahaya diatasi lebih dulu (item 2), dan perkenalan diri tetap dilakukan (item 1). RJP di jalur kendaraan membahayakan korban dan penolong.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "interpretasi": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -671,6 +671,17 @@ const content: SkillContent = {
           "title": "Respons dan panggilan bantuan",
           "narration": "Korban kini terbaring telentang di trotoar.",
           "choices": [
+            {
+              "id": "b",
+              "text": "Langsung meraba nadi karotis tanpa memeriksa respons.",
+              "feedback": "Kurang tepat. Respons dinilai lebih dulu; korban yang berespons tidak memerlukan RJP. Tepuk bahu sambil memanggil keras, lalu panggil bantuan.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 0,
+                "teknik": 1
+              },
+              "next": "s3"
+            },
             {
               "id": "a",
               "text": "Menepuk bahu korban dengan lembut sambil memanggil keras, “Bu! Bu! Bangun, Bu!”, lalu berseru meminta bantuan orang sekitar.",
@@ -682,17 +693,6 @@ const content: SkillContent = {
               },
               "next": "s3",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung meraba nadi karotis tanpa memeriksa respons.",
-              "feedback": "Kurang tepat. Respons dinilai lebih dulu; korban yang berespons tidak memerlukan RJP. Tepuk bahu sambil memanggil keras, lalu panggil bantuan.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 0,
-                "teknik": 1
-              },
-              "next": "s3"
             }
           ]
         },
@@ -744,17 +744,6 @@ const content: SkillContent = {
           "narration": "Anda melakukan RJP 30:2. Seorang mahasiswa lain yang terlatih BLS datang menawarkan bantuan.",
           "choices": [
             {
-              "id": "a",
-              "text": "Melanjutkan kompresi 100–120 kali per menit sedalam 5–6 cm dengan recoil sempurna, memberi 2 napas setiap 30 kompresi dengan jeda singkat, dan meminta penolong kedua bersiap menggantikan kompresi sekitar 2 menit kemudian.",
-              "feedback": "Tepat. Kualitas kompresi dijaga (item 7–9) dan pergantian pengompresi sekitar tiap 2 menit mencegah kompresi melemah karena lelah.",
-              "scores": {
-                "urutan": 2,
-                "teknik": 2
-              },
-              "next": "s5",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Berhenti kompresi untuk menjelaskan kronologi kepada penolong kedua.",
               "feedback": "Kurang tepat. Interupsi harus minimal. Informasi singkat bisa disampaikan sambil tetap menekan dada.",
@@ -773,6 +762,17 @@ const content: SkillContent = {
                 "teknik": 0
               },
               "next": "s5"
+            },
+            {
+              "id": "a",
+              "text": "Melanjutkan kompresi 100–120 kali per menit sedalam 5–6 cm dengan recoil sempurna, memberi 2 napas setiap 30 kompresi dengan jeda singkat, dan meminta penolong kedua bersiap menggantikan kompresi sekitar 2 menit kemudian.",
+              "feedback": "Tepat. Kualitas kompresi dijaga (item 7–9) dan pergantian pengompresi sekitar tiap 2 menit mencegah kompresi melemah karena lelah.",
+              "scores": {
+                "urutan": 2,
+                "teknik": 2
+              },
+              "next": "s5",
+              "best": true
             }
           ]
         },
@@ -821,6 +821,17 @@ const content: SkillContent = {
           "narration": "AED berbunyi: “Menganalisis irama jantung. Jangan sentuh pasien.” Beberapa detik kemudian: “Shock dianjurkan. Menjauh dari pasien.” Satpam masih memegang tangan korban.",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung menekan tombol shock karena AED sudah menganjurkannya.",
+              "feedback": "Berbahaya. Satpam masih memegang korban dan bisa ikut tersengat. Umumkan agar semua menjauh dan pastikan secara visual sebelum shock.",
+              "scores": {
+                "komunikasi": 0,
+                "teknik": 0,
+                "interpretasi": 1
+              },
+              "next": "s7"
+            },
+            {
               "id": "a",
               "text": "Berseru, “Semua menjauh dari korban!”, memastikan dengan melihat bahwa tidak ada yang menyentuh korban termasuk satpam, lalu menekan tombol shock.",
               "feedback": "Tepat. Saat analisis dan shock tidak boleh ada yang menyentuh korban; penolong wajib memastikan secara visual sebelum menekan tombol shock.",
@@ -831,17 +842,6 @@ const content: SkillContent = {
               },
               "next": "s7",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung menekan tombol shock karena AED sudah menganjurkannya.",
-              "feedback": "Berbahaya. Satpam masih memegang korban dan bisa ikut tersengat. Umumkan agar semua menjauh dan pastikan secara visual sebelum shock.",
-              "scores": {
-                "komunikasi": 0,
-                "teknik": 0,
-                "interpretasi": 1
-              },
-              "next": "s7"
             },
             {
               "id": "c",
@@ -862,6 +862,17 @@ const content: SkillContent = {
           "narration": "Shock telah diberikan. AED berbunyi: “Shock diberikan. Mulai RJP.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Meraba nadi karotis dan menilai napas selama 10 detik sebelum memutuskan.",
+              "feedback": "Kurang tepat. Setelah shock, kompresi dilanjutkan segera tanpa cek nadi; evaluasi dilakukan saat AED menganalisis ulang.",
+              "scores": {
+                "urutan": 0,
+                "teknik": 1,
+                "interpretasi": 1
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Segera melanjutkan RJP dimulai dari kompresi dada, tanpa meraba nadi lebih dulu, sampai AED meminta analisis ulang sekitar 2 menit kemudian.",
               "feedback": "Tepat. Langkah terakhir item 12: segera lanjutkan kompresi setelah shock. Jantung jarang langsung memompa efektif sesaat setelah shock, sehingga kompresi tetap dibutuhkan.",
@@ -872,17 +883,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Meraba nadi karotis dan menilai napas selama 10 detik sebelum memutuskan.",
-              "feedback": "Kurang tepat. Setelah shock, kompresi dilanjutkan segera tanpa cek nadi; evaluasi dilakukan saat AED menganalisis ulang.",
-              "scores": {
-                "urutan": 0,
-                "teknik": 1,
-                "interpretasi": 1
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -902,18 +902,6 @@ const content: SkillContent = {
           "title": "Evaluasi dan menunggu tim ahli",
           "narration": "Sekitar 2 menit kemudian AED kembali menganalisis. Saat Anda menilai respons, napas, dan nadi karotis (kurang dari 10 detik), korban masih tidak berespons, napas tidak normal, dan nadi tidak teraba. AED menyatakan shock tidak dianjurkan.",
           "choices": [
-            {
-              "id": "a",
-              "text": "Segera melanjutkan RJP 30:2 bergantian dengan penolong kedua, mengikuti perintah AED, memastikan bahwa tim ahli sudah dalam perjalanan, lalu menyerahkan korban dengan laporan waktu roboh, lama RJP, dan jumlah shock saat tim tiba.",
-              "feedback": "Tepat. Shock tidak dianjurkan tidak berarti korban pulih; kompresi segera dilanjutkan (item 12), BHD diteruskan sampai tim ahli datang (item 11 dan 14), dan serah terima disampaikan dengan jelas.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2,
-                "interpretasi": 2
-              },
-              "next": null,
-              "best": true
-            },
             {
               "id": "b",
               "text": "Menghentikan RJP karena AED menyatakan shock tidak dianjurkan.",
@@ -935,6 +923,18 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": null
+            },
+            {
+              "id": "a",
+              "text": "Segera melanjutkan RJP 30:2 bergantian dengan penolong kedua, mengikuti perintah AED, memastikan bahwa tim ahli sudah dalam perjalanan, lalu menyerahkan korban dengan laporan waktu roboh, lama RJP, dan jumlah shock saat tim tiba.",
+              "feedback": "Tepat. Shock tidak dianjurkan tidak berarti korban pulih; kompresi segera dilanjutkan (item 12), BHD diteruskan sampai tim ahli datang (item 11 dan 14), dan serah terima disampaikan dengan jelas.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2,
+                "interpretasi": 2
+              },
+              "next": null,
+              "best": true
             }
           ]
         }

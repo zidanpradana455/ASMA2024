@@ -333,17 +333,6 @@ const content: SkillContent = {
           "patient": "“Kepala saya pusing seperti diikat, Dok, sudah dua hari ini, apalagi kalau kurang tidur.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menggali onset (mendadak atau perlahan), durasi, lokasi dan sifat nyeri, berat ringannya, faktor yang memperberat/memperingan, gejala penyerta, dan obat yang sudah diminum.",
-              "feedback": "Tepat. Ini mencakup unsur item 2: onset, durasi, karakteristik, gejala penyerta, dan riwayat pengobatan.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s3",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Hanya menanyakan apakah nyerinya di depan atau di belakang kepala.",
               "feedback": "Kurang lengkap. Lokasi hanya satu bagian karakteristik; onset, durasi, gejala penyerta, dan riwayat pengobatan juga dinilai.",
@@ -362,6 +351,17 @@ const content: SkillContent = {
                 "urutan": 0
               },
               "next": "s3"
+            },
+            {
+              "id": "a",
+              "text": "Menggali onset (mendadak atau perlahan), durasi, lokasi dan sifat nyeri, berat ringannya, faktor yang memperberat/memperingan, gejala penyerta, dan obat yang sudah diminum.",
+              "feedback": "Tepat. Ini mencakup unsur item 2: onset, durasi, karakteristik, gejala penyerta, dan riwayat pengobatan.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s3",
+              "best": true
             }
           ]
         },
@@ -372,6 +372,16 @@ const content: SkillContent = {
           "patient": "“Selain pusing, saya tidak merasa apa-apa lagi, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Menerima jawaban pasien dan langsung pindah ke pemeriksaan fisik.",
+              "feedback": "Kurang tepat. “Tidak ada apa-apa lagi” belum menggantikan pertanyaan spesifik yang diminta checklist, dan resume belum dibuat.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 0
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Menanyakan mual, muntah, pandangan dobel/kabur, wajah perot, kelemahan sesisi, kejang, dan pusing berputar; lalu riwayat infeksi telinga/sinus/gigi, kontak tuberkulosis, trauma kepala, dan penyakit lain; kemudian membuat resume singkat.",
               "feedback": "Tepat. Gejala penyerta yang diminta item 3, riwayat penyakit dahulu (item 4), dan resume (item 1) tercakup. Semua dijawab tidak ada.",
@@ -381,16 +391,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Menerima jawaban pasien dan langsung pindah ke pemeriksaan fisik.",
-              "feedback": "Kurang tepat. “Tidak ada apa-apa lagi” belum menggantikan pertanyaan spesifik yang diminta checklist, dan resume belum dibuat.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 0
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -453,17 +453,6 @@ const content: SkillContent = {
           "patient": "“Silakan, Dok.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memfleksikan kepala pasif ke arah dada sambil mengamati kedua tungkai: dagu menyentuh dada tanpa tahanan dan tungkai tetap lurus. Mencatat kaku kuduk negatif dan Brudzinski neck sign negatif.",
-              "feedback": "Tepat. Kaku kuduk dinilai dari tahanan leher, Brudzinski neck sign dari gerakan tungkai saat leher difleksikan. Keduanya normal.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Memfleksikan leher dan hanya memperhatikan leher, lalu mencatat Brudzinski neck sign negatif.",
               "feedback": "Kurang tepat. Brudzinski neck sign dinilai dari tungkai; tanpa mengamati tungkai, hasilnya tidak dapat dinilai.",
@@ -482,6 +471,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Memfleksikan kepala pasif ke arah dada sambil mengamati kedua tungkai: dagu menyentuh dada tanpa tahanan dan tungkai tetap lurus. Mencatat kaku kuduk negatif dan Brudzinski neck sign negatif.",
+              "feedback": "Tepat. Kaku kuduk dinilai dari tahanan leher, Brudzinski neck sign dari gerakan tungkai saat leher difleksikan. Keduanya normal.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -534,6 +534,17 @@ const content: SkillContent = {
           "patient": "“Tidak sakit, kan, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "Memulai dari tungkai lurus di tempat tidur dan mengangkatnya setinggi mungkin.",
+              "feedback": "Kurang tepat. Itu bukan Kernig. Kernig dimulai dari panggul dan lutut fleksi 90°, kemudian lutut diluruskan.",
+              "scores": {
+                "komunikasi": 1,
+                "teknik": 0,
+                "interpretasi": 0
+              },
+              "next": "s8"
+            },
+            {
               "id": "a",
               "text": "Menjelaskan bahwa Anda akan bergerak perlahan, memfleksikan panggul dan lutut kanan 90°, lalu meluruskan lutut pasif; diulang di kiri. Lutut lurus melewati 135° tanpa tahanan atau nyeri: Kernig negatif kanan dan kiri.",
               "feedback": "Tepat. Posisi awal panggul dan lutut 90°, ekstensi lutut pasif, patokan 135°, dan dibandingkan kedua sisi.",
@@ -544,17 +555,6 @@ const content: SkillContent = {
               },
               "next": "s8",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Memulai dari tungkai lurus di tempat tidur dan mengangkatnya setinggi mungkin.",
-              "feedback": "Kurang tepat. Itu bukan Kernig. Kernig dimulai dari panggul dan lutut fleksi 90°, kemudian lutut diluruskan.",
-              "scores": {
-                "komunikasi": 1,
-                "teknik": 0,
-                "interpretasi": 0
-              },
-              "next": "s8"
             },
             {
               "id": "c",
@@ -576,6 +576,16 @@ const content: SkillContent = {
           "patient": "“Jadi bagaimana, Dok?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Kaku kuduk negatif, Brudzinski I dan II negatif, Kernig negatif.”",
+              "feedback": "Kurang tepat. Istilah medis tanpa penjelasan sulit dipahami pasien, dan edukasi belum diberikan.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "Mencuci tangan, lalu menjelaskan, “Leher dan kaki Ibu bisa saya gerakkan dengan bebas tanpa tahanan, jadi tidak ditemukan tanda iritasi selaput otak.” Menyarankan cukup istirahat dan tidur, menjelaskan tanda bahaya (demam tinggi, nyeri kepala makin hebat, muntah berulang, leher kaku, kejang, kelemahan sesisi) yang perlu segera diperiksakan, dan memberi kesempatan bertanya.",
               "feedback": "Tepat. Hasil disampaikan dengan bahasa awam (item 10), edukasi sederhana dan tanda bahaya diberikan (item 11), dan cuci tangan setelah pemeriksaan (item 5).",
@@ -585,16 +595,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Kaku kuduk negatif, Brudzinski I dan II negatif, Kernig negatif.”",
-              "feedback": "Kurang tepat. Istilah medis tanpa penjelasan sulit dipahami pasien, dan edukasi belum diberikan.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 1
-              },
-              "next": null
             },
             {
               "id": "c",
@@ -623,17 +623,6 @@ const content: SkillContent = {
           "patient": "“Kepala saya sakit sekali, Dok…”",
           "choices": [
             {
-              "id": "a",
-              "text": "Memberi salam dan memperkenalkan diri dengan singkat, mengonfirmasi identitas, menunjukkan empati, lalu bertanya, “Bisa diceritakan sejak kapan sakitnya, Mas?”",
-              "feedback": "Tepat. Pasien tidak gawat secara jalan napas atau kesadaran, sehingga salam, identitas, dan pertanyaan terbuka tetap dilakukan dengan ringkas dan empatik.",
-              "scores": {
-                "komunikasi": 2,
-                "urutan": 2
-              },
-              "next": "s2",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Langsung memfleksikan leher pasien karena curiga ada iritasi selaput otak.",
               "feedback": "Kurang tepat. Anamnesis dan persiapan (termasuk izin dan memastikan tidak ada cedera leher) dilakukan sebelum pemeriksaan.",
@@ -652,6 +641,17 @@ const content: SkillContent = {
                 "urutan": 1
               },
               "next": "s2"
+            },
+            {
+              "id": "a",
+              "text": "Memberi salam dan memperkenalkan diri dengan singkat, mengonfirmasi identitas, menunjukkan empati, lalu bertanya, “Bisa diceritakan sejak kapan sakitnya, Mas?”",
+              "feedback": "Tepat. Pasien tidak gawat secara jalan napas atau kesadaran, sehingga salam, identitas, dan pertanyaan terbuka tetap dilakukan dengan ringkas dan empatik.",
+              "scores": {
+                "komunikasi": 2,
+                "urutan": 2
+              },
+              "next": "s2",
+              "best": true
             }
           ]
         },
@@ -701,6 +701,16 @@ const content: SkillContent = {
           "patient": "“Iya, Dok, kemarin telinga saya sempat sakit.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Mengabaikan cerita telinga karena dianggap tidak berhubungan dengan nyeri kepala.",
+              "feedback": "Kurang tepat. Infeksi di sekitar kepala, seperti telinga, termasuk faktor risiko yang relevan dan perlu digali.",
+              "scores": {
+                "komunikasi": 0,
+                "urutan": 1
+              },
+              "next": "s4"
+            },
+            {
               "id": "a",
               "text": "Menggali riwayat infeksi telinga/sinus/gigi, kontak atau riwayat tuberkulosis, kondisi yang menurunkan daya tahan tubuh, dan trauma kepala atau leher; lalu membuat resume dan meminta pasien mengoreksinya.",
               "feedback": "Tepat. Item 4 meminta faktor risiko infeksi dan penyakit yang relevan. Infeksi telinga yang baru dialami adalah informasi penting untuk dilaporkan. Trauma disangkal.",
@@ -710,16 +720,6 @@ const content: SkillContent = {
               },
               "next": "s4",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Mengabaikan cerita telinga karena dianggap tidak berhubungan dengan nyeri kepala.",
-              "feedback": "Kurang tepat. Infeksi di sekitar kepala, seperti telinga, termasuk faktor risiko yang relevan dan perlu digali.",
-              "scores": {
-                "komunikasi": 0,
-                "urutan": 1
-              },
-              "next": "s4"
             },
             {
               "id": "c",
@@ -740,6 +740,17 @@ const content: SkillContent = {
           "patient": "“Leher saya juga terasa pegal, Dok.”",
           "choices": [
             {
+              "id": "b",
+              "text": "Langsung memeriksa dengan bantal tetap terpasang agar pasien tidak bertambah pegal.",
+              "feedback": "Kurang tepat. Bantal membuat fleksi leher tidak dapat dinilai, dan cuci tangan serta izin terlewat.",
+              "scores": {
+                "komunikasi": 1,
+                "urutan": 0,
+                "teknik": 0
+              },
+              "next": "s5"
+            },
+            {
               "id": "a",
               "text": "Mencuci tangan, menjelaskan pemeriksaan dan meminta izin, memastikan kembali tidak ada riwayat jatuh atau cedera leher, lalu melepas bantal dengan hati-hati dan memposisikan pasien telentang.",
               "feedback": "Tepat. Sebelum memfleksikan leher, kecurigaan cedera servikal harus disingkirkan. Cuci tangan, izin, dan posisi sudah benar.",
@@ -750,17 +761,6 @@ const content: SkillContent = {
               },
               "next": "s5",
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "Langsung memeriksa dengan bantal tetap terpasang agar pasien tidak bertambah pegal.",
-              "feedback": "Kurang tepat. Bantal membuat fleksi leher tidak dapat dinilai, dan cuci tangan serta izin terlewat.",
-              "scores": {
-                "komunikasi": 1,
-                "urutan": 0,
-                "teknik": 0
-              },
-              "next": "s5"
             },
             {
               "id": "c",
@@ -782,17 +782,6 @@ const content: SkillContent = {
           "patient": "“Aduh, Dok, tengkuk saya tertarik.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menghentikan fleksi, tidak memaksa, dan mencatat kaku kuduk positif (dagu–dada sekitar tiga jari).",
-              "feedback": "Tepat. Tahanan saat fleksi pasif dengan rotasi yang relatif bebas sesuai dengan kaku kuduk karena iritasi meningen. Jangan memaksa leher.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s6",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Menekan kepala lebih kuat sampai dagu menyentuh dada agar yakin.",
               "feedback": "Kurang tepat. Memaksa fleksi menyakiti pasien dan berbahaya. Tahanan itu sendiri sudah merupakan temuan.",
@@ -811,6 +800,17 @@ const content: SkillContent = {
                 "interpretasi": 0
               },
               "next": "s6"
+            },
+            {
+              "id": "a",
+              "text": "Menghentikan fleksi, tidak memaksa, dan mencatat kaku kuduk positif (dagu–dada sekitar tiga jari).",
+              "feedback": "Tepat. Tahanan saat fleksi pasif dengan rotasi yang relatif bebas sesuai dengan kaku kuduk karena iritasi meningen. Jangan memaksa leher.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s6",
+              "best": true
             }
           ]
         },
@@ -863,17 +863,6 @@ const content: SkillContent = {
           "patient": "“Sakit, Dok, tidak bisa lurus.”",
           "choices": [
             {
-              "id": "a",
-              "text": "Menghentikan ekstensi saat ada tahanan, mencatat Kernig sign positif kanan dan kiri, dan merapikan posisi pasien.",
-              "feedback": "Tepat. Tahanan dan nyeri sebelum 135° pada kedua sisi adalah Kernig positif. Pemeriksaan dihentikan saat pasien kesakitan.",
-              "scores": {
-                "teknik": 2,
-                "interpretasi": 2
-              },
-              "next": "s8",
-              "best": true
-            },
-            {
               "id": "b",
               "text": "Mencatat “Lasègue positif” karena pasien nyeri di tungkai.",
               "feedback": "Kurang tepat. Manuver yang dilakukan (panggul dan lutut 90°, lalu ekstensi lutut) adalah Kernig, bukan Lasègue.",
@@ -892,6 +881,17 @@ const content: SkillContent = {
                 "interpretasi": 1
               },
               "next": "s8"
+            },
+            {
+              "id": "a",
+              "text": "Menghentikan ekstensi saat ada tahanan, mencatat Kernig sign positif kanan dan kiri, dan merapikan posisi pasien.",
+              "feedback": "Tepat. Tahanan dan nyeri sebelum 135° pada kedua sisi adalah Kernig positif. Pemeriksaan dihentikan saat pasien kesakitan.",
+              "scores": {
+                "teknik": 2,
+                "interpretasi": 2
+              },
+              "next": "s8",
+              "best": true
             }
           ]
         },
@@ -902,6 +902,16 @@ const content: SkillContent = {
           "patient": "“Saya kenapa, Dok? Bisa pulang?”",
           "choices": [
             {
+              "id": "b",
+              "text": "“Mas kena meningitis bakteri, harus disuntik antibiotik sekarang.”",
+              "feedback": "Kurang tepat. Pemeriksaan fisik saja tidak cukup untuk diagnosis pasti, dan keputusan terapi tidak termasuk checklist. Sampaikan temuan dan perlunya pemeriksaan lanjutan segera.",
+              "scores": {
+                "komunikasi": 0,
+                "interpretasi": 1
+              },
+              "next": null
+            },
+            {
               "id": "a",
               "text": "“Mas, leher Mas terasa kaku saat saya tekuk dan lutut sulit diluruskan karena nyeri. Bersama demam dan muntahnya, ini bisa menandakan ada iritasi pada selaput pelindung otak. Mas perlu diperiksa lebih lanjut oleh dokter sesegera mungkin, jadi sebaiknya tidak pulang dulu. Saya akan melaporkan ke dokter sekarang. Ada yang ingin ditanyakan?”",
               "feedback": "Tepat. Temuan disampaikan dengan bahasa awam, perlunya evaluasi lanjutan segera dijelaskan tanpa diagnosis pasti atau terapi, dan Anda mengetahui keterbatasan dengan melapor/konsultasi (item 10–12).",
@@ -911,16 +921,6 @@ const content: SkillContent = {
               },
               "next": null,
               "best": true
-            },
-            {
-              "id": "b",
-              "text": "“Mas kena meningitis bakteri, harus disuntik antibiotik sekarang.”",
-              "feedback": "Kurang tepat. Pemeriksaan fisik saja tidak cukup untuk diagnosis pasti, dan keputusan terapi tidak termasuk checklist. Sampaikan temuan dan perlunya pemeriksaan lanjutan segera.",
-              "scores": {
-                "komunikasi": 0,
-                "interpretasi": 1
-              },
-              "next": null
             },
             {
               "id": "c",

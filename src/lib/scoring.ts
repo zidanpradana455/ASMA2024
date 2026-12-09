@@ -83,6 +83,14 @@ export function bellAt(totalSec: number, leftSec: number, warnAt: number, starte
   if (leftSec <= warnAt) return 2;
   return 1;
 }
+/** Rekaman suara pengumuman untuk tiap bel (di public/audio/bel). Bel 2 hanya bila ambangnya tepat 3 menit. */
+export function bellClip(bell: BellState, warnAt: number): string | null {
+  if (bell === 1) return '/audio/bel/mulai.mp3';
+  if (bell === 2) return warnAt === 180 ? '/audio/bel/sisa-3-menit.mp3' : null;
+  if (bell === 3) return '/audio/bel/habis.mp3';
+  return null;
+}
+export const BELL_CLIPS = ['/audio/bel/mulai.mp3', '/audio/bel/sisa-3-menit.mp3', '/audio/bel/habis.mp3'];
 export const mmss = (s: number) => {
   const v = Math.max(0, Math.ceil(s));
   return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;

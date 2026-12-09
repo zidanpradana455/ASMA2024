@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
-import {bellAt, descriptorFor, gradeFor, itemLevels, mmss, peerSummaryText, quizScore, rubricScore, simulationProblems, simulationResult} from '../src/lib/scoring';
+import {bellAt, bellClip, descriptorFor, gradeFor, itemLevels, mmss, peerSummaryText, quizScore, rubricScore, simulationProblems, simulationResult} from '../src/lib/scoring';
 import {parseProgress, skillCompletion} from '../src/lib/progress';
 import type {Rubric, ScoringFormat, Simulation} from '../src/data/osce/types';
 import demo from '../src/content/demo';
@@ -98,4 +98,12 @@ test('manifest konten cocok dengan file di src/content/skills', async () => {
     for (const q of content.pretest || []) assert.ok(q.answer >= 0 && q.answer < q.options.length, `${id}/${q.id}: kunci jawaban valid`);
     for (const s of content.simulasi || []) assert.deepEqual(simulationProblems(s), [], `${id}/${s.id}`);
   }
+});
+
+test('bellClip: suara pengumuman tiap bel', () => {
+  assert.equal(bellClip(0, 180), null);
+  assert.equal(bellClip(1, 180), '/audio/bel/mulai.mp3');
+  assert.equal(bellClip(2, 180), '/audio/bel/sisa-3-menit.mp3');
+  assert.equal(bellClip(2, 120), null, 'ambang selain 3 menit memakai bunyi bel biasa');
+  assert.equal(bellClip(3, 180), '/audio/bel/habis.mp3');
 });

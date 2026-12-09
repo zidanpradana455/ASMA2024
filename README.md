@@ -1,4 +1,4 @@
-# JSosCe
+# JoSCe
 
 Situs latihan OSCE dari JStudyC: pretest, materi, simulasi OSCE, dan rubrik peer simulation, dikelompokkan per kurikulum (Kurikulum 2021 untuk angkatan 2021–2025, Kurikulum 2026 untuk angkatan 2026). Dibuat dengan React, TypeScript, React Router, Vite, dan CSS.
 
@@ -24,7 +24,7 @@ npm run preview
 ## Rute
 
 ```text
-/                                            beranda + taman rumah kaca (three.js)
+/                                            landing page + taman rumah kaca saat fajar (three.js, mengikuti gulir)
 /kurikulum/2021 | /kurikulum/2026            dialihkan ke dashboard OSCE pertamanya
 /kurikulum/:tahun/sumber                     checklist, PPT, video digabung per topik (2021–2024, tanpa duplikat)
 /kurikulum/:tahun/:osce                      dashboard: daftar stase + topik
@@ -51,7 +51,7 @@ src/lib/scoring.ts         skor pretest, simulasi, rubrik, bel timer, ringkasan 
 src/lib/progress.ts        progres di localStorage (per skill) + riwayat peer (per stase)
 src/components/osce/       PretestRunner, MateriView, SimulasiRunner, PeerRubric, StationTimer
 src/pages/Latihan.tsx      dashboard, halaman latihan, sumber
-src/pages/Home.tsx         beranda
+src/pages/Home.tsx         beranda (landing page, gerakan gulir)
 src/pages/Materials.tsx    arsip per angkatan
 docs/                      bahan konten (mis. daftar alat per stase)
 tests/                     tes data, rute, skor, dan kecocokan konten

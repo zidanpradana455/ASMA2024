@@ -1,6 +1,6 @@
 # Catatan rubrik resmi Mini OSCE Semester 4 (2026)
 
-Kejanggalan yang ditemukan saat menyalin 13 PDF FINAL. Teks di JSosCe mengikuti PDF apa adanya; daftar ini untuk ditinjau asisten/penyusun rubrik.
+Kejanggalan yang ditemukan saat menyalin 13 PDF FINAL. Teks di JoSCe mengikuti PDF apa adanya; daftar ini untuk ditinjau asisten/penyusun rubrik.
 
 ## Rubrik Abdomen Anak FINAL.pdf
 

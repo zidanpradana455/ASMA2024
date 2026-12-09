@@ -11,7 +11,7 @@ const routes = [
   {path: 'materi/index.html', title: 'Arsip per angkatan', description: 'Tautan asli checklist, PPT, studi kasus, dan video OSCE per angkatan Kedokteran 2020–2024.'},
   ...materialPages.map(p => ({path: `${materialPath(p).slice(1)}/index.html`, title: `${p.title} · Kedokteran ${p.cohort}`, description: `Sumber belajar ${p.title} untuk Kedokteran ${p.cohort}: checklist, PPT, studi kasus, dan video.`})),
   ...latihanRoutes(),
-  {path: '404.html', title: 'Halaman tidak ditemukan', description: 'Kembali ke beranda JSosCe untuk memilih kurikulum.'},
+  {path: '404.html', title: 'Halaman tidak ditemukan', description: 'Kembali ke beranda JoSCe untuk memilih kurikulum.'},
 ];
 
 function latihanRoutes() {
@@ -35,7 +35,7 @@ for (const r of routes) {
   const file = join('dist', r.path);
   mkdirSync(dirname(file), {recursive: true});
   writeFileSync(file, template
-    .replace(/<title>.*?<\/title>/, `<title>${escape(r.title)} — JSosCe</title>`)
+    .replace(/<title>.*?<\/title>/, `<title>${escape(r.title)} — JoSCe</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/?\s*>/, `<meta name="description" content="${escape(r.description)}"/>`));
 }
 console.log(`Created ${routes.length} static route entries with individual metadata.`);

@@ -30,7 +30,7 @@ function Header() {
 
 function Footer() {
   return <footer className="site-footer wrap">
-    <span>JSosCe, bagian dari JStudyC</span>
+    <span>JoSCe, bagian dari JStudyC</span>
     <a className="btn btn-sm" href={jstudyc}>Buka JStudyC<ArrowUpRight size={18} aria-hidden="true"/></a>
     <span>Saat ujian, ikuti checklist resmi.</span>
   </footer>;
@@ -39,7 +39,7 @@ function Footer() {
 function NotFound() {
   return <section className="not-found wrap">
     <h1>Halaman tidak ditemukan</h1>
-    <p>Alamat ini tidak ada di JSosCe.</p>
+    <p>Alamat ini tidak ada di JoSCe.</p>
     <Link className="btn btn-primary" to="/">Kembali ke beranda</Link>
   </section>;
 }

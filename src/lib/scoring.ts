@@ -95,7 +95,7 @@ export function peerSummaryText(o: {
   items: {name: string; score?: number; feedback?: string}[]; max: number;
 }) {
   const lines = [
-    `JSosCe — Hasil peer simulation`,
+    `JoSCe — Hasil peer simulation`,
     `${o.station} · ${o.rubric}${o.caseTitle ? ` · ${o.caseTitle}` : ''}`,
     `Penguji: ${o.examiner || '-'} | Peserta: ${o.candidate || '-'} | ${o.date}`,
     `Skor: ${o.score.got}/${o.score.max} (${o.score.pct}%)${o.global ? ` | Global rating: ${o.global}` : ''} | Waktu: ${o.elapsed}`,

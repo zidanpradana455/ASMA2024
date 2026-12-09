@@ -1,4 +1,4 @@
-// Model data JSosCe: kurikulum → OSCE → stase → skill.
+// Model data JoSCe: kurikulum → OSCE → stase → skill.
 // Konten (pretest, materi, simulasi, rubrik) disimpan per skill agar skill yang sama
 // cukup ditulis sekali dan dipakai di semua kurikulum yang memakainya.
 

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   JSosCe — Sirkuit OSCE (three.js)
+   JoSCe — Sirkuit OSCE (three.js)
    Denah blueprint: bilik-bilik stase dari garis di atas grid,
    satu "peserta" (cahaya) berkeliling dari stase ke stase.
    Waktu satu stase dipadatkan: 10 menit → beberapa detik,

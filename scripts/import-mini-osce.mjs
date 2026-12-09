@@ -1,4 +1,4 @@
-// Memindahkan Mini OSCE Semester 4 dari JStudyC ke konten skill JSosCe.
+// Memindahkan Mini OSCE Semester 4 dari JStudyC ke konten skill JoSCe.
 // Pakai: node scripts/import-mini-osce.mjs "<folder repo JStudyC>"
 // OSCE sudah dihapus dari JStudyC; pakai commit 449dee6 kalau perlu mengimpor ulang.
 // Item, bobot, dan deskriptor diambil dari rubrik resmi di content-src/mini-osce-2026/<id>.json
@@ -22,7 +22,7 @@ const {OSCE_DATA, OSCE_CASES, OSCE_COMPETENCY_DETAILS} = sandbox.window;
 let rev = 'unknown';
 try { rev = execFileSync('git', ['-C', repo, 'log', '-1', '--format=%h', '--', 'data/osce-rubrik.js', 'data/osce-cases.js', 'data/osce-competency-details.js', 'data/osce-competency-overrides.js'], {encoding: 'utf8'}).trim(); } catch { /* bukan repo git */ }
 
-// id rubrik JStudyC → id skill JSosCe
+// id rubrik JStudyC → id skill JoSCe
 const SKILL = {
   'abo-blood-grouping': 'abo-blood-grouping', 'apusan-darah': 'apusan-darah',
   'abdomen-anak': 'ipm-abdomen-anak', 'abdomen-dewasa': 'ipm-abdomen-dewasa', cardio: 'ipm-kardiologi',

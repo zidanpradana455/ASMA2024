@@ -48,11 +48,11 @@ export const skills: Skill[] = [
   {id: 'akses-intravena', title: 'Pemasangan jalur intravena', aliases: ['Pemasangan Jalur Intravena']},
   {id: 'lokomotor-pembalutan', title: 'Pemeriksaan lokomotor dasar, dressing & bandaging', aliases: ['Basic Locomotor Examination, Dressing, and Bandaging']},
 
-  // Bagian baru Kurikulum 2026 (belum ada checklist resmi)
-  {id: 'komunikasi-dasar', title: 'Komunikasi dasar & menjelaskan temuan', note: 'Item dari slide sosialisasi OSCE KKD 1; checklist resmi menyusul.'},
-  {id: 'data-gathering', title: 'Data gathering (anamnesis terarah)', note: 'Checklist resmi menyusul.'},
-  {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses', note: 'Checklist resmi menyusul.'},
-  {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar', note: 'Checklist resmi menyusul.'},
+  // Bagian baru Kurikulum 2026: dinilai di contoh checklist 2026 per stase; pretest, materi, dan simulasi menyusul
+  {id: 'komunikasi-dasar', title: 'Komunikasi dasar & menjelaskan temuan', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
+  {id: 'data-gathering', title: 'Data gathering (anamnesis terarah)', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
+  {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
+  {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
 
   // Mini OSCE Semester 4 (Kurikulum 2021) — konten dipindah dari JStudyC pada Tahap C
   {id: 'abo-blood-grouping', title: 'Pemeriksaan golongan darah ABO'},

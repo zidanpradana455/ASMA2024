@@ -1,0 +1,74 @@
+{
+  "station": 5,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 5.pdf",
+  "year": "2026",
+  "title": "Komunikasi Sederhana dan Interpretasi Radiologi Dasar",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Menggali keluhan pasien secara singkat.",
+    "Menentukan jenis pemeriksaan radiologi, regio, dan proyeksi foto yang diperlukan, lalu menyampaikannya kepada penguji.",
+    "Menginterpretasikan foto yang ditampilkan penguji dan menyampaikan hasilnya kepada penguji.",
+    "Menyampaikan hasil pemeriksaan radiologi kepada pasien."
+  ],
+  "notes": [
+    "Biasakan urutan baca yang sama setiap kali: identitas, kualitas foto, tulang (korteks dan densitas), sendi, lalu jaringan lunak, pada kedua proyeksi."
+  ],
+  "maxScore": 42,
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "3 butir · bobot blueprint 20%"},
+    {"no": 2, "title": "Penunjang (laboratorium / radiologi / EKG)", "note": "8 butir · bobot blueprint 55%"},
+    {"no": 3, "title": "Penalaran klinis & menyampaikan hasil", "note": "2 butir · bobot blueprint 15%"},
+    {"no": 4, "title": "Perilaku profesional, keselamatan & edukasi", "note": "1 butir · bobot blueprint 10%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: memberi salam, memperkenalkan diri, dan memastikan identitas pasien (nama lengkap dan tanggal lahir/usia)",
+      "descriptors": ["Tidak mengonfirmasi identitas pasien", "Salah satu tidak dilakukan (mis. identitas hanya nama panggilan)", "Ketiganya dilakukan, sikap kurang hangat atau terburu-buru", "Salam, perkenalan diri, konfirmasi nama lengkap + tanggal lahir/usia; sikap ramah, kontak mata"]},
+    {"no": "2", "component": 1, "text": "Mengeksplorasi keluhan secara singkat: mekanisme cedera, waktu kejadian, lokasi nyeri, kemampuan menggerakkan/menumpu, dan usaha yang telah dilakukan",
+      "descriptors": ["Tidak mengeksplorasi keluhan", "1–2 unsur", "3 unsur tereksplorasi", "≥ 4 unsur relevan tereksplorasi dengan pertanyaan terbuka lalu terarah"]},
+    {"no": "3", "component": 1, "critical": true, "text": "Menjelaskan alasan dan cara pemeriksaan foto rontgen dengan bahasa awam, menanggapi kekhawatiran pasien, dan meminta persetujuan",
+      "descriptors": ["Tidak menjelaskan / tidak meminta persetujuan", "Hanya memberi tahu akan difoto", "Persetujuan diminta, penjelasan kurang", "Alasan, cara singkat, dan persetujuan disampaikan dengan empati"]},
+    {"no": "4", "component": 2, "text": "Menentukan jenis pemeriksaan radiologi, regio, dan sisi yang sesuai dengan temuan klinis",
+      "descriptors": ["Tidak menentukan", "Jenis tidak tepat (mis. CT/MRI sebagai pilihan awal)", "Jenis tepat, regio/sisi kurang spesifik", "Jenis dan regio tepat termasuk sisi"]},
+    {"no": "5", "component": 2, "text": "Menentukan proyeksi foto yang diperlukan (AP dan lateral) berdasarkan prinsip “rule of two”",
+      "descriptors": ["Tidak menentukan / proyeksi salah", "Hanya satu proyeksi", "Dua proyeksi tepat tanpa alasan", "Dua proyeksi tegak lurus disebut tepat dengan alasan"]},
+    {"no": "6", "component": 2, "critical": true, "text": "Memeriksa identitas foto (nama, umur/tanggal lahir, tanggal pemeriksaan), marker sisi, dan proyeksi sebelum menilai gambar",
+      "descriptors": ["Tidak memeriksa identitas foto", "Hanya satu–dua unsur", "Ketiganya dicek setelah interpretasi", "Ketiganya dicek dan dicocokkan dengan pasien sebelum interpretasi"]},
+    {"no": "7", "component": 2, "critical": true, "text": "Menilai kualitas foto: seluruh tulang beserta sendi proksimal dan distal tercakup, eksposur cukup (trabekula dan jaringan lunak terlihat), posisi tidak terotasi",
+      "descriptors": ["Tidak menilai kualitas", "Satu aspek", "Dua dari tiga aspek", "Cakupan, eksposur, dan posisi dinilai"]},
+    {"no": "8", "component": 2, "text": "Menilai korteks dan kontur tulang secara berurutan dari proksimal ke distal (kontinuitas korteks, garis fraktur)",
+      "descriptors": ["Tidak menilai korteks", "Tidak sistematis", "Sistematis pada satu proyeksi saja", "Seluruh tulang ditelusuri sistematis pada kedua proyeksi"]},
+    {"no": "9", "component": 2, "text": "Menilai densitas tulang, pola trabekula, dan struktur sesuai usia (mis. lempeng epifisis sudah menutup atau masih terbuka)",
+      "descriptors": ["Tidak menilai", "Hanya menyebut “tulang baik”", "Densitas dan trabekula dinilai, struktur usia tidak disebut", "Densitas, trabekula, dan struktur sesuai usia dinilai tepat"]},
+    {"no": "10", "component": 2, "text": "Menilai sendi dan kesegarisan: celah sendi, permukaan sendi, alignment, dan ada/tidaknya dislokasi",
+      "descriptors": ["Tidak menilai sendi", "Hanya satu sendi", "Kedua sendi dinilai pada satu proyeksi", "Sendi proksimal dan distal dinilai pada kedua proyeksi"]},
+    {"no": "11", "component": 2, "text": "Menilai jaringan lunak: pembengkakan, benda asing radioopak, dan gambaran udara",
+      "descriptors": ["Tidak menilai jaringan lunak", "Satu unsur", "Dua unsur", "Ketiganya dinilai"]},
+    {"no": "12", "component": 3, "text": "Menyimpulkan hasil kepada penguji dengan deskripsi radiologis yang runtut (jenis, regio, sisi, proyeksi, temuan, kesan)",
+      "descriptors": ["Kesimpulan salah", "Deskripsi tidak lengkap atau ada istilah keliru", "Kesimpulan tepat, deskripsi kurang runtut", "Deskripsi runtut dan tepat, kesan disimpulkan dengan benar"]},
+    {"no": "13", "component": 3, "text": "Menyampaikan hasil pemeriksaan radiologi kepada pasien dengan bahasa awam dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "14", "component": 4, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]}
+  ],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya langsung membaca gambar tanpa memeriksa identitas foto, tidak menilai kualitas, atau tanpa persetujuan), interpretasi tidak sistematis, atau kesimpulan keliru.",
+    "2": "Penggalian keluhan cukup; jenis dan proyeksi foto tepat; identitas foto dicek tetapi kualitas hanya dinilai sebagian; interpretasi benar tetapi belum sistematis pada kedua proyeksi; penjelasan kepada pasien benar dengan beberapa istilah medis; semua langkah kritis dilakukan.",
+    "3": "Permintaan foto tepat beserta alasannya; identitas dan kualitas dicek; interpretasi sistematis pada kedua proyeksi; kesimpulan tepat dan disampaikan kepada pasien dengan bahasa awam. Kekurangan yang ada kecil.",
+    "4": "Seluruh langkah runtut, efisien, dan tepat; deskripsi radiologis rapi dengan istilah yang benar; penjelasan kepada pasien menenangkan dan mudah dipahami."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien (SKP 1)", "standard": "Mengonfirmasi minimal dua penanda identitas pasien (nama lengkap dan tanggal lahir atau usia) di awal pertemuan, sebelum menggali data, memeriksa, atau melakukan tindakan.", "why": "Mencegah salah pasien. Semua data, hasil, dan keputusan berikutnya bergantung pada identitas yang benar."},
+    {"no": "3", "area": "Komunikasi efektif (SKP 2)", "standard": "Menjelaskan alasan dan cara pemeriksaan foto rontgen dengan bahasa awam, menanggapi kekhawatiran pasien (misalnya tentang radiasi), dan meminta persetujuan.", "why": "Pasien berhak memahami pemeriksaan yang akan dijalaninya. Kekhawatiran yang tidak ditanggapi dapat membuat pasien menolak pemeriksaan yang sebenarnya diperlukan."},
+    {"no": "6", "area": "Identifikasi hasil penunjang", "standard": "Memeriksa identitas foto (nama, usia atau tanggal lahir, tanggal pemeriksaan), marker sisi (R/L), dan proyeksi, lalu mencocokkannya dengan pasien sebelum membaca gambar.", "why": "Mencegah salah pasien dan salah sisi. Interpretasi yang benar pada foto yang salah tetap merupakan kesalahan keselamatan pasien."},
+    {"no": "7", "area": "Kelayakan foto", "standard": "Menilai cakupan (seluruh tulang beserta sendi proksimal dan distal), eksposur (trabekula dan jaringan lunak terlihat), dan posisi (tidak terotasi) sebelum menyimpulkan.", "why": "Foto yang tidak mencakup kedua sendi atau eksposurnya tidak memadai dapat menyembunyikan fraktur atau dislokasi sehingga kesimpulan normal menjadi menyesatkan."},
+    {"no": "14", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien", "application": "Dua penanda identitas (nama lengkap dan tanggal lahir) dikonfirmasi sebelum pemeriksaan, lalu dicocokkan kembali dengan setiap dokumen yang dipakai."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "Identifikasi hasil penunjang", "application": "Identitas dan sisi pada foto dicocokkan dengan pasien sebelum menyimpulkan, untuk mencegah salah pasien dan salah sisi."},
+    {"principle": "Proteksi radiasi", "application": "Hanya meminta proyeksi yang diperlukan. Pada perempuan usia subur, tanyakan kemungkinan hamil sebelum pemeriksaan."}
+  ],
+  "practice": {"label": "Regio dilatih", "options": ["Ekstremitas atas", "Ekstremitas bawah"]}
+}

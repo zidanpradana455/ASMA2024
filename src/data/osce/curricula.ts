@@ -1,4 +1,4 @@
-import type {Curriculum, ScoringFormat, Station} from './types';
+import type {Curriculum, ScoringFormat, Station, StationChecklistRef} from './types';
 
 const st = (n: number, title: string, icon: string, skills: (string | {skill: string; scope?: string})[], extra: Partial<Station> = {}): Station => ({
   id: `stase-${String(n).padStart(2, '0')}`,
@@ -7,6 +7,9 @@ const st = (n: number, title: string, icon: string, skills: (string | {skill: st
   skills: skills.map(s => (typeof s === 'string' ? {skill: s} : s)),
   ...extra,
 });
+
+// Contoh checklist OSCE Semester 1 2026: PDF asli di public/checklist/osce-kkd-1, salinannya di content-src/osce-kkd-1.
+const kkd = (n: number, title: string): StationChecklistRef => ({pdf: `/checklist/osce-kkd-1/stase-${String(n).padStart(2, '0')}.pdf`, title: `Contoh checklist OSCE Semester 1 2026 · Station ${n}: ${title}`});
 
 const checklistFormat: ScoringFormat = {
   id: 'checklist', min: 0, max: 3,
@@ -19,9 +22,12 @@ const checklistFormat: ScoringFormat = {
 };
 const ktsFormat: ScoringFormat = {
   id: 'kts', min: 0, max: 3,
-  labels: {0: 'Tidak dilakukan, salah, atau tidak aman', 1: 'Kelengkapan atau teknik belum terpenuhi', 2: 'Kelengkapan & teknik terpenuhi, urutan belum', 3: 'Kelengkapan, teknik, dan urutan terpenuhi'},
-  globalRating: {label: 'Global rating', options: ['1', '2', '3', '4', '5'].map(v => ({value: v, label: v}))},
-  description: 'Tiap item 0–3 berdasarkan kelengkapan (K), teknik (T), dan urutan (S); penguji memberi global rating 1–5. Sumber: sosialisasi OSCE KKD 1.',
+  labels: {0: 'Tidak dilakukan, salah, atau membahayakan', 1: 'Kelengkapan (K) atau teknik (T) belum terpenuhi', 2: 'K dan T terpenuhi, sistematika (S) kurang', 3: 'K, T, dan S terpenuhi'},
+  globalRating: {label: 'Global rating', options: [
+    {value: '1', label: '1 · Gagal'}, {value: '2', label: '2 · Borderline'},
+    {value: '3', label: '3 · Lulus'}, {value: '4', label: '4 · Superior'},
+  ]},
+  description: 'Tiap butir 0–3 berdasarkan kelengkapan (K), teknik (T), dan sistematika (S); nilai = total skor ÷ skor maksimum × 100%. Skor 0 pada langkah kritis (▲) dilaporkan kepada koordinator ujian. Penguji memberi global rating 1–4 yang terpisah dari total skor. Sumber: contoh checklist OSCE Semester 1 2026.',
 };
 const miniOsceFormat: ScoringFormat = {
   id: 'mini-osce', min: 0, max: 3,
@@ -75,24 +81,24 @@ export const curricula: Curriculum[] = [
   },
   {
     id: 'k2026', year: '2026', slug: '2026', cohorts: 'Angkatan 2026',
-    status: 'Checklist menyusul',
-    note: 'Stase yang materinya sama memakai checklist Kurikulum 2021 sampai checklist resmi tersedia.',
+    status: 'Contoh checklist 2026 tersedia',
+    note: 'Peer memakai contoh checklist OSCE Semester 1 2026 per stase. Pretest, materi, dan simulasi memakai konten skill yang sama dengan Kurikulum 2021.',
     osces: [
       {
-        id: 'osce-kkd-1', title: 'OSCE KKD 1', semester: 'Akhir semester 1 (Blok I.1–I.3)',
+        id: 'osce-kkd-1', title: 'OSCE KKD 1', semester: 'Akhir semester 1 (Blok I.1–I.3)', checklistYear: '2026',
         minutesPerStation: 10, warnAtSecondsLeft: 180, readingSeconds: 30, format: ktsFormat,
         summary: '8 stase × 10 menit + 2 stase istirahat, perpindahan 30 detik, total 105 menit. 15 skill dari Blok I.1–I.3.',
         // Urutan stase istirahat di sirkuit belum diketahui; posisinya hanya untuk tampilan.
         stations: [
-          st(1, 'Komunikasi + jantung/paru', 'thorax', ['jantung', 'paru', 'komunikasi-dasar'], {newParts: ['Rapport & menjelaskan temuan'], sourceStation: 2}),
-          st(2, 'Data gathering + abdomen', 'thorax', ['abdomen', 'data-gathering'], {newParts: ['Anamnesis terarah'], sourceStation: 2}),
-          st(3, 'Tanda vital + antropometri', 'anthropometry', ['tanda-vital', 'antropometri'], {newParts: ['SpO₂ dan lingkar pinggang (dicek terhadap checklist lama)'], sourceStation: 1}),
-          st(4, 'Komunikasi + pemeriksaan feses', 'genitourinary', ['pemeriksaan-feses', 'komunikasi-dasar'], {newParts: ['Seluruh stase baru']}),
+          st(1, 'Komunikasi + jantung/paru', 'thorax', ['jantung', 'paru', 'komunikasi-dasar'], {newParts: ['Rapport & menjelaskan temuan'], sourceStation: 2, checklist: kkd(1, 'Komunikasi dan pemeriksaan jantung atau paru normal')}),
+          st(2, 'Data gathering + abdomen', 'thorax', ['abdomen', 'data-gathering'], {newParts: ['Anamnesis terarah dan gaya hidup'], sourceStation: 2, checklist: kkd(2, 'Komunikasi (penggalian data) dan pemeriksaan abdomen normal')}),
+          st(3, 'Tanda vital + antropometri', 'anthropometry', ['tanda-vital', 'antropometri'], {newParts: ['Lingkar pinggang dan blanko antropometri'], sourceStation: 1, checklist: kkd(3, 'Tanda vital dan antropometri status gizi')}),
+          st(4, 'Komunikasi + pemeriksaan feses', 'genitourinary', ['pemeriksaan-feses', 'komunikasi-dasar'], {newParts: ['Seluruh stase baru'], checklist: kkd(4, 'Komunikasi sederhana dan pemeriksaan feses rutin')}),
           {id: 'istirahat-1', no: 'R1', title: 'Stase istirahat', icon: 'rest', skills: [], rest: true},
-          st(5, 'Komunikasi + radiologi dasar', 'thorax', ['radiologi-dasar', 'komunikasi-dasar'], {newParts: ['Seluruh stase baru']}),
-          st(6, 'Komunikasi + lokomotor', 'locomotor', [{skill: 'lokomotor-pembalutan', scope: 'Bagian pemeriksaan lokomotor saja, tanpa dressing & bandaging'}, 'komunikasi-dasar'], {newParts: ['Saran ke pasien'], sourceStation: 14}),
-          st(7, 'EKG 12 sadapan + EKG normal', 'ecg', ['ekg'], {sourceStation: 9}),
-          st(8, 'BLS + AED', 'bls', ['bls'], {newParts: ['AED (dicek terhadap checklist lama)'], sourceStation: 11}),
+          st(5, 'Komunikasi + radiologi dasar', 'thorax', ['radiologi-dasar', 'komunikasi-dasar'], {newParts: ['Seluruh stase baru'], checklist: kkd(5, 'Komunikasi sederhana dan interpretasi radiologi dasar')}),
+          st(6, 'Komunikasi + lokomotor', 'locomotor', [{skill: 'lokomotor-pembalutan', scope: 'Bagian pemeriksaan lokomotor saja, tanpa dressing & bandaging'}, 'komunikasi-dasar'], {newParts: ['Saran ke pasien'], sourceStation: 14, checklist: kkd(6, 'Komunikasi sederhana dan pemeriksaan muskuloskeletal (lokomotor dasar)')}),
+          st(7, 'EKG 12 sadapan + EKG normal', 'ecg', ['ekg'], {sourceStation: 9, checklist: kkd(7, 'Perekaman EKG 12 sadapan dan interpretasi EKG normal')}),
+          st(8, 'BLS + AED', 'bls', ['bls'], {newParts: ['AED'], sourceStation: 11, checklist: kkd(8, 'Bantuan hidup dasar (BHD) dengan AED')}),
           {id: 'istirahat-2', no: 'R2', title: 'Stase istirahat', icon: 'rest', skills: [], rest: true},
         ],
       },

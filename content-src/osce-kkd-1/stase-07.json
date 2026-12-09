@@ -1,0 +1,82 @@
+{
+  "station": 7,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 7.pdf",
+  "year": "2026",
+  "title": "Perekaman EKG 12 Sadapan dan Interpretasi EKG Normal",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Melakukan persiapan pemeriksaan EKG pada pasien secara profesional (keluhan tidak perlu digali).",
+    "Melakukan perekaman EKG 12 sadapan secara sistematis.",
+    "Menginterpretasikan lembar EKG yang diberikan penguji dan menyampaikan hasilnya kepada penguji.",
+    "Menyampaikan hasil pemeriksaan secara umum kepada pasien."
+  ],
+  "notes": [
+    "Lembar EKG yang diinterpretasikan adalah lembar dari penguji, bukan hasil rekaman Anda. Gunakan urutan baca yang sama setiap kali: kelayakan lembar, irama, laju, aksis, interval, morfologi, lalu kesan."
+  ],
+  "maxScore": 54,
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "1 butir · bobot blueprint 5%"},
+    {"no": 2, "title": "Prosedur", "note": "6 butir · bobot blueprint 35%"},
+    {"no": 3, "title": "Penunjang (laboratorium / radiologi / EKG)", "note": "6 butir · bobot blueprint 35%"},
+    {"no": 4, "title": "Penalaran klinis & menyampaikan hasil", "note": "3 butir · bobot blueprint 15%"},
+    {"no": 5, "title": "Perilaku profesional, keselamatan & edukasi", "note": "2 butir · bobot blueprint 10%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: salam, perkenalan, identifikasi pasien (nama lengkap dan tanggal lahir/usia), menjelaskan tujuan dan prosedur EKG (tidak nyeri, tidak menyetrum), meminta persetujuan",
+      "descriptors": ["Tidak mengidentifikasi pasien ATAU tidak meminta persetujuan", "Salah satu unsur tidak dilakukan", "Lengkap, penjelasan kurang menenangkan", "Semua unsur dengan bahasa awam sebelum menyentuh pasien"]},
+    {"no": "2", "component": 2, "text": "Menyiapkan pasien: melepas benda logam (jam, ikat pinggang, ponsel), membuka dada, berbaring telentang rileks, tidak menyentuh dinding/tepi tempat tidur; privasi dijaga",
+      "descriptors": ["Tidak menyiapkan pasien", "Dua unsur atau lebih terlewat", "Satu unsur terlewat", "Semua unsur dan privasi terjaga"]},
+    {"no": "3", "component": 2, "critical": true, "text": "Memeriksa mesin EKG: sumber listrik/baterai, kabel pasien terpasang, kertas, kalibrasi 10 mm/mV dan kecepatan 25 mm/detik",
+      "descriptors": ["Tidak memeriksa mesin", "Hanya menyalakan mesin", "Mesin dicek, kalibrasi atau kecepatan tidak dicek", "Semua dicek dan kalibrasi/kecepatan disebut"]},
+    {"no": "4", "component": 2, "text": "Membersihkan kulit dan elektroda dengan alkohol, memberi gel, memasang elektroda ekstremitas sesuai warna (RA merah, LA kuning, RL hitam, LL hijau)",
+      "descriptors": ["Dua atau lebih tertukar / tidak memasang", "Satu elektroda ekstremitas tertukar", "Elektroda benar, persiapan kulit kurang", "Kulit dan elektroda dibersihkan, gel cukup, keempat elektroda benar"]},
+    {"no": "5", "component": 2, "critical": true, "text": "Memasang elektroda prekordial V1–V6 pada lokasi anatomis yang tepat (menghitung sela iga dari angulus sterni)",
+      "descriptors": ["Tidak memasang / V1–V2 di SIC II", "Dua atau lebih posisi salah", "Satu posisi bergeser ≤ 1 sela iga", "Keenam posisi tepat dengan palpasi landmark"]},
+    {"no": "6", "component": 2, "text": "Merekam EKG: meminta pasien tenang dan tidak berbicara, menilai artefak dan garis dasar, mengulang bila perlu",
+      "descriptors": ["Tidak merekam", "Merekam saat pasien bergerak/berbicara", "Merekam dengan instruksi, kualitas tidak dinilai", "Instruksi diberikan, kualitas rekaman dinilai sebelum mencetak"]},
+    {"no": "7", "component": 2, "critical": true, "text": "Menulis identitas pasien, tanggal, dan jam pada hasil; melepas elektroda, membersihkan gel, mempersilakan pasien berpakaian",
+      "descriptors": ["Tidak menulis identitas", "Identitas tidak lengkap", "Identitas ditulis, sisa gel tidak dibersihkan", "Identitas lengkap di lembar EKG, pasien dibersihkan dan dibantu"]},
+    {"no": "8", "component": 3, "text": "Memeriksa validitas lembar EKG yang diberikan penguji: identitas, kalibrasi, kecepatan kertas, 12 sadapan lengkap",
+      "descriptors": ["Langsung membaca tanpa memeriksa", "Satu–dua unsur", "Tiga unsur", "Keempatnya diperiksa sebelum interpretasi"]},
+    {"no": "9", "component": 3, "text": "Menentukan irama (gelombang P mendahului setiap QRS, P positif di II dan negatif di aVR, interval R–R teratur)",
+      "descriptors": ["Tidak menentukan irama", "Irama keliru disebut", "Irama benar tanpa menyebut kriteria", "Kriteria irama sinus disebut dan dinilai di sadapan yang tepat"]},
+    {"no": "10", "component": 3, "text": "Menghitung laju jantung dengan metode yang sesuai (300 ÷ kotak besar atau 1500 ÷ kotak kecil antara dua R)",
+      "descriptors": ["Tidak menghitung", "Hasil di luar rentang", "Hasil dalam rentang, metode tidak dijelaskan", "Metode tepat, hasil dalam rentang kunci"]},
+    {"no": "11", "component": 3, "text": "Menentukan aksis jantung (sadapan I dan aVF)",
+      "descriptors": ["Tidak menentukan", "Aksis salah", "Aksis benar tanpa alasan", "Aksis benar dengan alasan defleksi I dan aVF"]},
+    {"no": "12", "component": 3, "text": "Mengukur interval PR, lebar QRS, dan interval QT",
+      "descriptors": ["Tidak mengukur", "Satu interval", "Dua interval", "Ketiganya diukur dan dibandingkan dengan nilai normal"]},
+    {"no": "13", "component": 3, "text": "Menilai morfologi gelombang P, kompleks QRS, segmen ST, dan gelombang T",
+      "descriptors": ["Tidak menilai", "Satu–dua komponen", "Tiga komponen", "Keempatnya dinilai sistematis"]},
+    {"no": "14", "component": 4, "text": "Menyimpulkan hasil EKG kepada penguji secara sistematis (irama, laju, aksis, interval, morfologi, kesan)",
+      "descriptors": ["Kesimpulan salah", "Kesimpulan tidak lengkap atau ada kekeliruan", "Kesan benar, urutan tidak sistematis", "Runtut, lengkap, kesan tepat"]},
+    {"no": "15", "component": 4, "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan bahasa awam dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "16", "component": 4, "text": "Menjawab pertanyaan pasien dan menyarankan tindak lanjut yang sesuai dengan tujuan pemeriksaan atau keluhan pasien",
+      "descriptors": ["Tidak menjawab", "Jawaban tidak tepat", "Jawaban tepat tanpa tanda bahaya", "Jawaban tepat, menenangkan, dengan tanda bahaya yang perlu diwaspadai"]},
+    {"no": "17", "component": 5, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]},
+    {"no": "18", "component": 5, "text": "Menjaga keselamatan dan kenyamanan pasien: privasi dada, keamanan listrik (pasien tidak menyentuh logam), merapikan kabel",
+      "descriptors": ["Membahayakan pasien", "Beberapa kali kurang memperhatikan", "Satu kelalaian kecil", "Seluruh aspek terjaga sepanjang prosedur"]}
+  ],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya kalibrasi tidak dicek, elektroda prekordial jauh dari posisi seharusnya, atau identitas tidak ditulis), interpretasi tidak sistematis, atau kesimpulan keliru.",
+    "2": "Perekaman lengkap dengan satu elektroda prekordial bergeser tidak lebih dari satu sela iga; kalibrasi dicek; irama dan laju benar tetapi aksis atau interval tidak lengkap; kesimpulan benar; semua langkah kritis dilakukan.",
+    "3": "Pemasangan elektroda tepat dan perekaman bersih; interpretasi lengkap dan runtut; hasil disampaikan dengan bahasa awam disertai saran tindak lanjut. Kekurangan yang ada kecil.",
+    "4": "Prosedur cepat, rapi, dan aman; interpretasi lengkap dengan istilah yang benar; jawaban atas pertanyaan pasien tepat dan menenangkan."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien dan persetujuan (SKP 1 dan 2)", "standard": "Mengonfirmasi nama lengkap dan tanggal lahir, menjelaskan bahwa EKG tidak nyeri dan tidak menyetrum, lalu meminta persetujuan sebelum menyentuh pasien.", "why": "Rekaman EKG akan dipakai sebagai dasar keputusan klinis, sehingga harus dipastikan berasal dari pasien yang benar. Pasien yang tenang juga menghasilkan rekaman yang lebih bersih."},
+    {"no": "3", "area": "Keselamatan alat dan validitas rekaman", "standard": "Memeriksa sumber listrik atau baterai, kabel pasien, kertas, kalibrasi 10 mm/mV, dan kecepatan 25 mm/detik sebelum merekam.", "why": "Kalibrasi atau kecepatan kertas yang salah mengubah tinggi gelombang dan semua pengukuran waktu sehingga EKG normal dapat terbaca abnormal, atau sebaliknya."},
+    {"no": "5", "area": "Ketepatan posisi elektroda prekordial", "standard": "Memasang V1–V6 pada lokasi anatomis yang tepat dengan menghitung sela iga dari angulus sterni.", "why": "Elektroda yang bergeser satu sela iga saja sudah dapat mengubah morfologi QRS dan gelombang T sehingga meniru kelainan yang sebenarnya tidak ada."},
+    {"no": "7", "area": "Identifikasi hasil (SKP 1)", "standard": "Menulis nama, tanggal lahir atau usia, tanggal, dan jam perekaman pada lembar EKG sebelum lembar diserahkan.", "why": "Lembar EKG tanpa identitas mudah tertukar dan tidak dapat dipakai sebagai dokumen medis maupun pembanding pada pemeriksaan berikutnya."},
+    {"no": "17", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien", "application": "Dua penanda identitas (nama lengkap dan tanggal lahir) dikonfirmasi sebelum pemeriksaan, lalu dicocokkan kembali dengan setiap dokumen yang dipakai."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "Keselamatan alat dan listrik", "application": "Mesin EKG terkalibrasi, kabel tertata aman, pasien tidak menyentuh logam atau dinding selama perekaman, dan identitas tercantum pada hasil."},
+    {"principle": "Privasi dan kenyamanan", "application": "Dada dibuka seperlunya, tirai ditutup, dan sisa gel dibersihkan sebelum pasien berpakaian kembali."}
+  ]
+}

@@ -92,7 +92,7 @@ export const mmss = (s: number) => {
 export function peerSummaryText(o: {
   station: string; rubric: string; caseTitle?: string; examiner: string; candidate: string; date: string;
   score: ReturnType<typeof rubricScore>; global?: string; elapsed: string; notes: string;
-  items: {name: string; score?: number; feedback?: string}[]; max: number;
+  items: {no?: string; name: string; score?: number; feedback?: string}[]; max: number;
 }) {
   const lines = [
     `JoSCe — Hasil peer simulation`,
@@ -101,7 +101,7 @@ export function peerSummaryText(o: {
     `Skor: ${o.score.got}/${o.score.max} (${o.score.pct}%)${o.global ? ` | Global rating: ${o.global}` : ''} | Waktu: ${o.elapsed}`,
     ...(o.score.criticalFails.length ? [`Critical item belum terpenuhi: ${o.score.criticalFails.join('; ')}`] : []),
     '',
-    ...o.items.flatMap((it, i) => [`${i + 1}. ${it.name}: ${it.score ?? '-'}/${o.max}`, ...(it.feedback?.trim() ? [`   Feedback: ${it.feedback.trim()}`] : [])]),
+    ...o.items.flatMap((it, i) => [`${it.no ?? i + 1}. ${it.name}: ${it.score ?? '-'}/${o.max}`, ...(it.feedback?.trim() ? [`   Feedback: ${it.feedback.trim()}`] : [])]),
     ...(o.notes.trim() ? ['', `Catatan: ${o.notes.trim()}`] : []),
   ];
   return lines.join('\n');

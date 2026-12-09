@@ -1,0 +1,72 @@
+{
+  "station": 4,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 4.pdf",
+  "year": "2026",
+  "title": "Komunikasi Sederhana dan Pemeriksaan Feses Rutin",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Menjelaskan kepada pasien cara menampung sampel feses yang benar, termasuk memperhatikan bentuk feses saat BAB.",
+    "Memeriksa kelayakan spesimen dan melakukan pemeriksaan makroskopis pada sampel feses.",
+    "Melaporkan hasil pemeriksaan makroskopis kepada penguji.",
+    "Menyampaikan hasil pemeriksaan kepada pasien."
+  ],
+  "notes": [
+    "Bentuk feses tidak dinilai dari isi wadah karena bentuknya sudah berubah. Bentuk ditanyakan kepada pasien, lalu dicocokkan dengan skala Bristol."
+  ],
+  "maxScore": 45,
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "4 butir · bobot blueprint 25%"},
+    {"no": 2, "title": "Penunjang (laboratorium / radiologi / EKG)", "note": "7 butir · bobot blueprint 45%"},
+    {"no": 3, "title": "Penalaran klinis & menyampaikan hasil", "note": "2 butir · bobot blueprint 15%"},
+    {"no": 4, "title": "Perilaku profesional, keselamatan & edukasi", "note": "2 butir · bobot blueprint 15%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: memberi salam, memperkenalkan diri, dan memastikan identitas pasien (nama lengkap dan tanggal lahir/usia)",
+      "descriptors": ["Tidak mengonfirmasi identitas pasien", "Salah satu tidak dilakukan (mis. identitas hanya nama panggilan)", "Ketiganya dilakukan, sikap kurang hangat atau terburu-buru", "Salam, perkenalan diri, konfirmasi nama lengkap + tanggal lahir/usia; sikap ramah, kontak mata"]},
+    {"no": "2", "component": 1, "text": "Menjelaskan cara menampung sampel feses: berkemih lebih dulu, alas plastik/koran di kloset, sendok/spatula bersih, mengisi ± 1/3 wadah berulir, menutup rapat, menulis tanggal dan jam BAB, mencuci tangan, segera mengantar ke laboratorium",
+      "descriptors": ["Tidak menjelaskan", "≤ 3 unsur atau ada informasi keliru (mis. boleh tercampur urin)", "4–5 unsur", "≥ 6 unsur, runtut, bahasa awam"]},
+    {"no": "3", "component": 1, "text": "Meminta pasien memperhatikan dan mengingat bentuk feses saat BAB, sebelum diambil ke wadah, agar dapat dicocokkan dengan skala Bristol",
+      "descriptors": ["Tidak menyampaikan", "Meminta mengingat bentuk feses tanpa menjelaskan alasannya", "Meminta mengingat bentuk feses dan menjelaskan alasannya, tanpa menunjukkan gambar", "Menjelaskan alasannya (bentuk tidak terlihat lagi setelah feses masuk wadah) dan menunjukkan gambar skala Bristol"]},
+    {"no": "4", "component": 1, "text": "Memastikan pemahaman pasien (meminta pasien mengulang langkah penting) dan menanggapi pertanyaan atau rasa canggungnya",
+      "descriptors": ["Tidak memastikan pemahaman", "Hanya bertanya “sudah jelas?”", "Pertanyaan dijawab tanpa teach-back", "Teach-back dilakukan dan pertanyaan dijawab dengan empati"]},
+    {"no": "5", "component": 2, "critical": true, "text": "Menerapkan kewaspadaan standar: memakai sarung tangan, bekerja di atas underpad, tidak menyentuh wajah/alat tulis dengan sarung tangan terkontaminasi",
+      "descriptors": ["Membuka wadah tanpa sarung tangan", "Area kerja tidak dilindungi underpad", "APD benar, sekali menyentuh benda bersih dengan sarung tangan", "APD terpasang sebelum membuka wadah, area kerja terlindungi, tidak ada kontaminasi silang"]},
+    {"no": "6", "component": 2, "text": "Memeriksa kelayakan spesimen: label (nama, tanggal lahir/usia, tanggal–jam koleksi dan tiba di laboratorium), wadah bersih bertutup ulir, tidak bocor dan tidak pecah, volume minimal ± 1/3 wadah",
+      "descriptors": ["Tidak memeriksa label/wadah", "Hanya membaca nama", "Label dicek, satu unsur terlewat", "Semua unsur label dicocokkan dengan identitas pasien, wadah dan volume dinilai"]},
+    {"no": "7", "component": 2, "text": "Menilai warna spesimen secara visual dan menyebutkan maknanya (fisiologis, mis. pengaruh makanan, atau patologis)",
+      "descriptors": ["Tidak menilai warna", "Warna disebut kurang tepat", "Warna disebut tepat, makna tidak dijelaskan", "Warna disebut tepat dan maknanya dijelaskan"]},
+    {"no": "8", "component": 2, "text": "Menilai bau spesimen dengan mengibaskan udara ke arah hidung tanpa masker (tidak menghirup langsung dari wadah) dan menyebutkan apakah bau fisiologis (skatol, indol, H₂S) atau tidak",
+      "descriptors": ["Tidak menilai / menghirup langsung dari wadah", "Bau disebut tanpa mengibaskan udara (hanya menduga)", "Dikibaskan dengan benar, istilah kurang tepat", "Dikibaskan dengan benar dan bau dilaporkan dengan istilah tepat"]},
+    {"no": "9", "component": 2, "text": "Menilai konsistensi dengan lidi aplikator dan menggolongkannya: keras, padat, lunak, lembek/berair, atau cair",
+      "descriptors": ["Tidak menilai", "Konsistensi hanya dilihat tanpa lidi", "Lidi ditusukkan, golongan konsistensi meleset satu tingkat", "Lidi ditusukkan, perilaku lidi diamati (tertahan, miring, jatuh), golongan konsistensi tepat"]},
+    {"no": "10", "component": 2, "text": "Menilai bentuk feses dengan menanyakan bentuk saat BAB kepada pasien (dibantu gambar feses saat BAB) dan mencocokkannya dengan skala Bristol",
+      "descriptors": ["Tidak menilai bentuk", "Menentukan bentuk hanya dari isi wadah tanpa menanyakan pasien", "Menanyakan dan mencocokkan, tipe Bristol meleset satu tingkat", "Menanyakan kepada pasien, mencocokkan dengan skala Bristol, tipe tepat"]},
+    {"no": "11", "component": 2, "text": "Mengamati ada/tidaknya darah, lendir, dan potongan/tubuh cacing secara visual (spesimen dibelah/disisir dengan lidi)",
+      "descriptors": ["Tidak mengamati", "Hanya satu–dua", "Ketiganya disebut, hanya permukaan", "Ketiganya diamati dengan menyisir spesimen"]},
+    {"no": "12", "component": 3, "text": "Melaporkan hasil makroskopis kepada penguji secara runtut dengan istilah yang tepat (kelayakan spesimen, warna, bau, konsistensi, bentuk, darah, lendir, cacing)",
+      "descriptors": ["Tidak melaporkan / kesimpulan salah", "Laporan tidak lengkap atau ada kekeliruan", "Tepat, satu unsur terlewat", "Seluruh unsur dilaporkan runtut dan tepat, termasuk temuan yang tidak ada (negatif)"]},
+    {"no": "13", "component": 3, "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan bahasa awam dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "14", "component": 4, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]},
+    {"no": "15", "component": 4, "text": "Menangani limbah dan alat secara aman: membuang lidi, sarung tangan, dan underpad ke sampah medis (infeksius), menutup rapat wadah spesimen, dan merapikan area kerja",
+      "descriptors": ["Limbah ditinggal terbuka / tumpahan tidak ditangani", "Limbah dibuang ke sampah non-medis", "Limbah benar, area kurang rapi", "Seluruh limbah ke sampah medis, wadah tertutup rapat, area rapi"]}
+  ],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya membuka wadah tanpa sarung tangan atau tidak menjaga kebersihan tangan), pemeriksaan makroskopis hanya sebagian, atau laporan berisi temuan yang keliru.",
+    "2": "Cara menampung sampel dijelaskan cukup lengkap tetapi tanpa teach-back; pasien diminta mengingat bentuk feses tanpa alasan yang jelas; APD dan label diperiksa; makroskopis lengkap dengan istilah kurang tepat; tipe Bristol meleset satu tingkat; laporan benar dengan satu unsur terlewat; semua langkah kritis dilakukan.",
+    "3": "Penjelasan runtut disertai teach-back; kelayakan spesimen dan seluruh unsur makroskopis dinilai dengan cara yang benar; laporan lengkap dengan istilah tepat. Kekurangan yang ada kecil.",
+    "4": "Penjelasan kepada pasien jelas dan peka terhadap rasa canggung pasien; kerja aseptik rapi; laporan lengkap, tepat, dan efisien; limbah ditangani tanpa diingatkan."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien (SKP 1)", "standard": "Mengonfirmasi minimal dua penanda identitas pasien (nama lengkap dan tanggal lahir atau usia) di awal pertemuan, sebelum menggali data, memeriksa, atau melakukan tindakan.", "why": "Mencegah salah pasien. Semua data, hasil, dan keputusan berikutnya bergantung pada identitas yang benar."},
+    {"no": "5", "area": "Kewaspadaan standar (keselamatan kerja laboratorium)", "standard": "Memakai sarung tangan sebelum membuka wadah, bekerja di atas underpad, dan tidak menyentuh wajah, alat tulis, atau benda bersih dengan sarung tangan yang terkontaminasi.", "why": "Feses adalah bahan biologis yang dapat mengandung kuman, telur cacing, dan virus. Kontaminasi silang membahayakan pemeriksa dan orang lain yang memakai area kerja."},
+    {"no": "14", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien dan spesimen", "application": "Identitas pada label wadah (nama, tanggal lahir atau usia, tanggal dan jam koleksi) dicocokkan dengan identitas pasien sebelum spesimen diperiksa (butir 6)."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "Keselamatan kerja laboratorium", "application": "Kewaspadaan standar, penanganan spesimen biologis, dan pembuangan lidi, sarung tangan, serta underpad ke tempat sampah medis (infeksius) (butir 15)."}
+  ]
+}

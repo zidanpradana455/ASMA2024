@@ -34,6 +34,16 @@ export type Station = {
   newParts?: string[];
   /** Nomor stase sumber materi di arsip OSCE Fase I (Kurikulum 2021). */
   sourceStation?: number;
+  /** Checklist milik stase ini (satu PDF per stase), bila sudah terbit. */
+  checklist?: StationChecklistRef;
+};
+
+/** Checklist per stase: PDF asli di public/ + salinan terstruktur di content-src/<osce>/<stase>.json. */
+export type StationChecklistRef = {
+  /** URL PDF asli, mis. "/checklist/osce-kkd-1/stase-01.pdf". */
+  pdf: string;
+  /** Judul di kepala PDF. */
+  title: string;
 };
 
 /** Skala penilaian rubrik. */
@@ -96,6 +106,8 @@ export type Simulation = {id: string; title: string; intro: string; start: strin
 
 export type RubricItem = {
   id: string;
+  /** Nomor tercetak di checklist (mis. "7A"), bila berbeda dari urutan tampil. */
+  no?: string;
   name: string;
   /** Kolom KOMPETENSI pada rubrik resmi (mis. "Pemeriksaan Lanjutan"). */
   competency?: string;
@@ -146,6 +158,14 @@ export type Rubric = {
   labels?: Record<number, string>;
   /** Catatan kaki rubrik (mis. syarat fail). */
   notes?: string[];
+  /** Gambaran penampilan per global rating (kunci = value opsi global rating). */
+  globalGuide?: Record<string, string>;
+  /** Prinsip keselamatan pasien yang tercetak di checklist. */
+  safety?: {principle: string; application: string}[];
+  /** Pilihan yang dicatat di lembar rekap latihan (mis. regio dilatih). */
+  practice?: {label: string; options: string[]};
+  /** URL PDF checklist asli. */
+  pdf?: string;
 };
 
 export type SkillContent = {

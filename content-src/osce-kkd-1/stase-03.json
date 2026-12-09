@@ -1,0 +1,72 @@
+{
+  "station": 3,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 3.pdf",
+  "year": "2026",
+  "title": "Tanda Vital dan Antropometri Status Gizi",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Mengukur tinggi badan, berat badan, dan lingkar pinggang. Hasil ditanyakan kepada penguji setelah pengukuran selesai.",
+    "Memeriksa tanda vital: tekanan darah pada lengan kanan, nadi, laju napas, dan suhu aksila. Hasil ditanyakan kepada penguji.",
+    "Menghitung indeks massa tubuh (IMT) dengan kalkulator, mengisi Blanko Pemeriksaan Antropometri, lalu menyerahkannya kepada penguji.",
+    "Menyampaikan hasil kepada pasien dan memberikan edukasi sederhana."
+  ],
+  "notes": [
+    "Setiap pengukuran antropometri diulang dua kali lalu dirata-rata. Lengan untuk tekanan darah dan sisi aksila untuk suhu mengikuti tugas pada lembar soal."
+  ],
+  "maxScore": 42,
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "1 butir · bobot blueprint 10%"},
+    {"no": 2, "title": "Pemeriksaan fisik", "note": "9 butir · bobot blueprint 65%"},
+    {"no": 3, "title": "Penalaran klinis & menyampaikan hasil", "note": "2 butir · bobot blueprint 10%"},
+    {"no": 4, "title": "Perilaku profesional, keselamatan & edukasi", "note": "2 butir · bobot blueprint 15%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: salam, perkenalan, identifikasi pasien (nama lengkap dan tanggal lahir), menjelaskan tujuan pemeriksaan, dan meminta persetujuan lisan",
+      "descriptors": ["Tidak mengidentifikasi pasien ATAU tidak meminta persetujuan", "Salah satu unsur tidak dilakukan", "Lengkap, penjelasan kurang jelas", "Kelima unsur dilakukan dengan bahasa awam sebelum menyentuh pasien"]},
+    {"no": "2", "component": 2, "text": "Menyiapkan alat dan pasien: memastikan timbangan menunjuk angka nol, stadiometer terpasang tegak, pita ukur tidak elastis; pasien melepas alas kaki, jaket, dan barang bawaan",
+      "descriptors": ["Langsung mengukur tanpa persiapan", "Hanya sebagian alat/persiapan", "Alat dicek, persiapan pasien kurang lengkap (atau sebaliknya)", "Ketiga alat dicek dan pasien disiapkan sebelum mengukur"]},
+    {"no": "3", "component": 2, "text": "Mengukur tinggi badan: tumit, bokong, punggung, dan oksiput menempel, pandangan lurus ke depan, penekan kepala di vertex, membaca skala setinggi mata, dua kali",
+      "descriptors": ["Tidak mengukur", "Posisi tubuh/kepala salah", "Posisi benar, hanya 1 kali", "Posisi benar, pembacaan tepat, 2 kali dan dirata-rata"]},
+    {"no": "4", "component": 2, "text": "Mengukur berat badan: pasien berdiri tegak di tengah timbangan, berat terbagi rata pada kedua kaki, membaca skala dari depan, dua kali",
+      "descriptors": ["Tidak mengukur", "Timbangan tidak nol / posisi salah", "Posisi benar, hanya 1 kali", "Posisi benar, 2 kali, dirata-rata"]},
+    {"no": "5", "component": 2, "text": "Mengukur lingkar pinggang: pada lingkar terkecil antara kosta XII dan krista iliaka, pita horizontal tanpa menekan kulit, dibaca pada akhir ekspirasi normal, dua kali",
+      "descriptors": ["Tidak mengukur", "Landmark salah (mis. setinggi umbilikus tanpa meraba)", "Landmark tepat, hanya 1 kali atau tidak memperhatikan fase napas", "Landmark diraba, pita horizontal, akhir ekspirasi, 2 kali"]},
+    {"no": "6", "component": 2, "critical": true, "text": "Menyiapkan pengukuran tekanan darah: pasien duduk bersandar ± 5 menit, lengan atas terbuka setinggi jantung, ukuran manset sesuai, tepi bawah manset 2–3 cm di atas fossa cubiti, pipa di atas a. brakialis",
+      "descriptors": ["Manset dipasang di atas lengan baju tebal / tidak memasang", "Ukuran/letak manset salah", "Manset benar, satu syarat posisi terlewat", "Semua syarat posisi dan pemasangan manset terpenuhi"]},
+    {"no": "7", "component": 2, "text": "Mengukur tekanan darah: menentukan sistolik palpatoir, memompa 30 mmHg di atasnya, menurunkan 2–3 mmHg/detik, membaca Korotkoff I dan V",
+      "descriptors": ["Tidak mengukur", "Penurunan terlalu cepat / pembacaan salah", "Tanpa palpatoir, auskultatori benar", "Palpatoir lalu auskultatori dengan kecepatan penurunan tepat"]},
+    {"no": "8", "component": 2, "text": "Menghitung nadi: membandingkan a. radialis kanan dan kiri secara bersamaan, lalu menghitung 30 detik × 2 (60 detik bila ireguler), menilai irama serta isi dan tegangan",
+      "descriptors": ["Tidak menghitung nadi", "< 15 detik atau tanpa jam", "Frekuensi dan irama dinilai, tetapi kanan–kiri tidak dibandingkan atau isi–tegangan tidak dinilai", "Kanan–kiri dibandingkan; frekuensi, irama, isi–tegangan dinilai dengan waktu tepat"]},
+    {"no": "9", "component": 2, "text": "Menghitung laju napas tanpa memberi tahu pasien (dilanjutkan setelah nadi), 30 detik × 2, menilai irama dan tipe pernapasan",
+      "descriptors": ["Tidak menghitung", "Waktu < 30 detik", "Waktu tepat, pasien diberi tahu", "Tanpa memberi tahu, waktu tepat, irama dan tipe dinilai"]},
+    {"no": "10", "component": 2, "text": "Mengukur suhu aksila: termometer dibersihkan dengan tisu dan alkohol 70% sebelum dan sesudah dipakai, aksila kering, ujung termometer di apeks aksila, lengan dirapatkan, menunggu bunyi tanda",
+      "descriptors": ["Tidak mengukur", "Posisi termometer salah", "Langkah benar, tetapi aksila tidak dikeringkan atau termometer tidak dibersihkan", "Seluruh langkah benar, termasuk membersihkan termometer sebelum dan sesudah dipakai"]},
+    {"no": "11", "component": 3, "critical": true, "text": "Menghitung IMT, mengklasifikasikan menurut kriteria Asia-Pasifik, menilai lingkar pinggang, dan mengisi Blanko Pemeriksaan Antropometri dengan lengkap",
+      "descriptors": ["Tidak menghitung / tidak mengisi blanko", "IMT salah hitung / satuan TB tidak dikonversi ke meter", "Perhitungan benar, satu interpretasi kurang tepat", "IMT benar (1 desimal), klasifikasi dan interpretasi lingkar pinggang tepat, blanko lengkap"]},
+    {"no": "12", "component": 3, "text": "Menyampaikan hasil pemeriksaan tanda vital dan status gizi kepada pasien dengan bahasa awam dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "13", "component": 4, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]},
+    {"no": "14", "component": 4, "text": "Memberikan edukasi sederhana sesuai pola CERDIK yang relevan dengan hasil pengukuran dan menjawab pertanyaan pasien",
+      "descriptors": ["Tidak memberikan edukasi", "Edukasi tidak relevan atau pertanyaan tidak dijawab", "Edukasi relevan tetapi umum, pertanyaan dijawab", "Edukasi relevan, singkat, bahasa awam; pertanyaan pasien dijawab tepat"]}
+  ],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya manset dipasang tidak sesuai syarat, IMT atau klasifikasi salah, atau tanpa persetujuan), banyak pengukuran dengan teknik salah, atau hasil yang dilaporkan tidak masuk akal.",
+    "2": "Seluruh pengukuran dilakukan dengan urutan benar, tetapi beberapa pengukuran tidak diulang dua kali atau landmark lingkar pinggang tidak diraba; tekanan darah diukur tanpa menentukan sistolik palpasi; IMT dan klasifikasi benar; semua langkah kritis dilakukan.",
+    "3": "Semua pengukuran dengan teknik baku dan diulang sesuai ketentuan; IMT, klasifikasi, dan blanko benar; hasil disampaikan dengan jelas. Kekurangan yang ada kecil.",
+    "4": "Seluruh langkah tepat, runtut, dan efisien dalam waktu; pasien nyaman; penjelasan hasil dan edukasi singkat, akurat, dan mudah dipahami."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien dan persetujuan (SKP 1 dan 2)", "standard": "Memberi salam, memperkenalkan diri, mengonfirmasi nama lengkap dan tanggal lahir, menjelaskan tujuan pemeriksaan, dan meminta persetujuan lisan sebelum menyentuh pasien.", "why": "Hasil pengukuran akan dicatat dan dipakai untuk menilai status gizi serta tekanan darah. Hasil yang tercatat pada pasien yang salah dapat berujung pada keputusan yang salah."},
+    {"no": "6", "area": "Ketepatan pengukuran tekanan darah", "standard": "Pasien duduk bersandar ± 5 menit, lengan atas terbuka dan disangga setinggi jantung, ukuran manset sesuai lingkar lengan, tepi bawah manset 2–3 cm di atas fossa cubiti, pipa manset tepat di atas a. brakialis.", "why": "Manset terlalu kecil, lengan tidak setinggi jantung, atau manset di atas lengan baju tebal menghasilkan angka yang keliru sehingga pasien dapat salah digolongkan normal atau hipertensi."},
+    {"no": "11", "area": "Ketepatan IMT dan dokumentasi", "standard": "Menghitung IMT dengan tinggi badan dalam meter, menuliskan hasil dengan satu desimal, mengklasifikasikannya menurut kriteria Asia-Pasifik, menilai lingkar pinggang, dan mengisi blanko dengan lengkap.", "why": "Kesalahan konversi satuan atau klasifikasi mengubah status gizi pasien dan isi edukasi. Blanko yang tidak lengkap tidak dapat dipakai sebagai catatan medis."},
+    {"no": "13", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien", "application": "Dua penanda identitas (nama lengkap dan tanggal lahir) dikonfirmasi sebelum pemeriksaan, lalu dicocokkan kembali dengan setiap dokumen yang dipakai."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "SKP 5: Kebersihan alat", "application": "Termometer dibersihkan dengan tisu dan alkohol 70% sebelum dan sesudah dipakai."},
+    {"principle": "SKP 6: Pengurangan risiko jatuh", "application": "Mendampingi pasien saat naik dan turun timbangan atau berdiri di stadiometer tanpa alas kaki."}
+  ]
+}

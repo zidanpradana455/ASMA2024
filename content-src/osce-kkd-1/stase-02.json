@@ -1,0 +1,75 @@
+{
+  "station": 2,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 2.pdf",
+  "year": "2026",
+  "title": "Komunikasi (Penggalian Data) dan Pemeriksaan Abdomen Normal",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Menggali keluhan dan kebiasaan sehari-hari pasien.",
+    "Melakukan pemeriksaan fisik abdomen. Hasil pemeriksaan ditanyakan kepada penguji setelah seluruh pemeriksaan selesai.",
+    "Menyampaikan hasil pemeriksaan dan memberikan edukasi sederhana tentang pola hidup sehat."
+  ],
+  "notes": [
+    "Pada pemeriksaan abdomen, auskultasi dilakukan sebelum perkusi dan palpasi agar bising usus tidak berubah akibat manipulasi dinding perut. Urutan ini termasuk langkah kritis."
+  ],
+  "maxScore": 48,
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "6 butir · bobot blueprint 40%"},
+    {"no": 2, "title": "Pemeriksaan fisik", "note": "6 butir · bobot blueprint 40%"},
+    {"no": 3, "title": "Penalaran klinis & menyampaikan hasil", "note": "1 butir · bobot blueprint 5%"},
+    {"no": 4, "title": "Perilaku profesional, keselamatan & edukasi", "note": "3 butir · bobot blueprint 15%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: memberi salam, memperkenalkan diri, dan memastikan identitas pasien (nama lengkap, tanggal lahir/usia, dan pekerjaan)",
+      "descriptors": ["Tidak mengonfirmasi identitas pasien", "Salah satu unsur tidak dilakukan (mis. pekerjaan tidak ditanyakan atau identitas hanya nama panggilan)", "Semua unsur dilakukan, sikap kurang hangat atau terburu-buru", "Salam, perkenalan diri, konfirmasi nama lengkap + tanggal lahir/usia, dan menanyakan pekerjaan; sikap ramah, kontak mata"]},
+    {"no": "2", "component": 1, "text": "Mengeksplorasi keluhan utama dengan pertanyaan terbuka dan mendengarkan aktif",
+      "descriptors": ["Tidak mengeksplorasi keluhan utama", "Langsung pertanyaan tertutup / sering memotong", "Pertanyaan terbuka, sesekali memotong pembicaraan", "Mulai dengan pertanyaan terbuka, memberi jeda, tidak memotong, parafrase"]},
+    {"no": "3", "component": 1, "text": "Mengeksplorasi riwayat penyakit sekarang secara terarah (onset, lokasi menurut kuadran, durasi, karakteristik, penjalaran, faktor memperberat dan memperingan, gejala penyerta seperti mual, muntah, atau perubahan BAB)",
+      "descriptors": ["Tidak mengeksplorasi riwayat penyakit sekarang", "≤ 3 unsur tereksplorasi", "4–5 unsur tereksplorasi, urutan melompat", "≥ 6 unsur tereksplorasi runtut, sesuai keluhan"]},
+    {"no": "4", "component": 1, "text": "Mengeksplorasi riwayat penyakit dahulu, riwayat keluarga, dan kebiasaan (penyakit serupa sebelumnya, riwayat keluarga, obat yang diminum)",
+      "descriptors": ["Tidak ditanyakan", "Hanya satu atau dua aspek", "Ketiganya ditanyakan, kurang mendalam", "Ketiga aspek tereksplorasi dan relevan dengan keluhan"]},
+    {"no": "5", "component": 1, "text": "Mengeksplorasi gaya hidup yang berkaitan dengan keluhan: pola dan waktu makan, jenis makanan/minuman, aktivitas fisik, tidur, stres, rokok/alkohol",
+      "descriptors": ["Tidak mengeksplorasi gaya hidup", "1–2 aspek", "3–4 aspek tereksplorasi", "≥ 5 aspek gaya hidup tereksplorasi dan dikaitkan dengan keluhan"]},
+    {"no": "6", "component": 1, "text": "Menanggapi kekhawatiran pasien dengan empati dan menyampaikan ringkasan keluhan untuk dikonfirmasi pasien",
+      "descriptors": ["Tidak ada tanggapan maupun ringkasan", "Ringkasan tidak lengkap / tidak dikonfirmasi", "Ringkasan lengkap tanpa tanggapan empati, atau sebaliknya", "Menyebut perasaan pasien, ringkasan lengkap, meminta konfirmasi"]},
+    {"no": "7", "component": 2, "critical": true, "text": "Menjelaskan tujuan dan langkah pemeriksaan, meminta persetujuan lisan, menjaga privasi, dan memosisikan pasien (pasien telentang, lutut ditekuk disangga bantal, perut terbuka dari prosesus xifoideus hingga simfisis, pemeriksa di sisi kanan)",
+      "descriptors": ["Memeriksa tanpa meminta persetujuan", "Langsung memeriksa dengan penjelasan minimal", "Persetujuan diminta, penjelasan atau privasi kurang", "Penjelasan dengan bahasa awam, persetujuan diminta sebelum menyentuh, privasi dan posisi tepat"]},
+    {"no": "8", "component": 2, "text": "Inspeksi abdomen: bentuk/kontur, simetri, kulit, gerakan dinding perut, pulsasi (pandangan dari samping setinggi perut)",
+      "descriptors": ["Tidak melakukan inspeksi", "Hanya sebagian unsur", "Unsur lengkap, posisi pandang kurang tepat", "Seluruh unsur dinilai, termasuk pandangan tangensial"]},
+    {"no": "9", "component": 2, "critical": true, "text": "Auskultasi bising usus sebelum perkusi dan palpasi (urutan I–A–P–P), minimal satu titik selama ± 1 menit",
+      "descriptors": ["Tidak auskultasi", "Auskultasi setelah perkusi/palpasi", "Urutan benar, tetapi auskultasi kurang dari 1 menit atau frekuensi tidak dihitung", "Auskultasi setelah inspeksi dan sebelum perkusi/palpasi, ± 1 menit, frekuensi dihitung"]},
+    {"no": "10", "component": 2, "text": "Perkusi seluruh abdomen secara sistematis (4 kuadran atau 9 regio)",
+      "descriptors": ["Tidak melakukan perkusi", "Hanya sebagian kuadran", "Seluruh kuadran, urutan melompat", "Seluruh kuadran/regio, sistematis, teknik ketukan tepat"]},
+    {"no": "11", "component": 2, "text": "Perkusi batas hepar (liver span di linea midklavikula kanan) dan ruang Traube untuk lien",
+      "descriptors": ["Tidak melakukan", "Hanya memperkirakan tanpa mengukur", "Hepar diukur, Traube terlewat (atau sebaliknya)", "Batas atas–bawah hepar ditentukan dan diukur; Traube diperkusi"]},
+    {"no": "12", "component": 2, "text": "Palpasi superfisial dan dalam di keempat kuadran, dimulai jauh dari area keluhan, sambil mengamati wajah pasien",
+      "descriptors": ["Tidak melakukan palpasi", "Hanya superfisial ATAU hanya dalam", "Keduanya dilakukan, urutan area kurang tepat atau tidak mengamati wajah", "Superfisial lalu dalam, 4 kuadran, mulai dari area tidak nyeri, mengamati ekspresi"]},
+    {"no": "13", "component": 3, "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan bahasa awam, mengaitkannya dengan keluhan, dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "14", "component": 4, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]},
+    {"no": "15", "component": 4, "text": "Memberikan edukasi sederhana sesuai pola CERDIK yang relevan dengan keluhan dan kebiasaan pasien, serta menjawab pertanyaan pasien",
+      "descriptors": ["Tidak memberikan edukasi", "Edukasi tidak relevan atau pertanyaan tidak dijawab", "Edukasi relevan tetapi umum, pertanyaan dijawab", "Edukasi relevan, singkat, bahasa awam; pertanyaan pasien dijawab tepat"]},
+    {"no": "16", "component": 4, "text": "Menunjukkan perilaku profesional dan keselamatan pasien (menghangatkan tangan dan stetoskop, menutup kembali perut, membantu pasien bangun)",
+      "descriptors": ["Tindakan membahayakan atau tidak sopan", "Beberapa kali kurang memperhatikan kenyamanan/keamanan", "Sebagian besar baik, ada satu kelalaian kecil", "Sopan, hati-hati, memperhatikan kenyamanan sepanjang station"]}
+  ],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya palpasi atau perkusi sebelum auskultasi, atau memeriksa tanpa persetujuan), penggalian gaya hidup hampir tidak dilakukan, atau hasil yang disampaikan keliru.",
+    "2": "Keluhan utama dan sebagian besar riwayat tergali, tetapi penggalian gaya hidup masih dangkal; urutan inspeksi, auskultasi, perkusi, palpasi benar walau teknik perkusi atau palpasi belum rapi; edukasi masih umum dan belum dikaitkan dengan kebiasaan pasien; semua langkah kritis dilakukan.",
+    "3": "Keluhan dan gaya hidup tergali runtut; pemeriksaan abdomen lengkap dengan teknik benar; edukasi dikaitkan dengan kebiasaan pasien. Kekurangan yang ada kecil.",
+    "4": "Penggalian data tajam dan efisien, pemeriksaan rapi dan runtut, pasien nyaman sepanjang pemeriksaan, edukasi spesifik dan mudah dipraktikkan pasien."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien (SKP 1)", "standard": "Mengonfirmasi minimal dua penanda identitas pasien (nama lengkap dan tanggal lahir atau usia) di awal pertemuan, sebelum menggali data, memeriksa, atau melakukan tindakan.", "why": "Mencegah salah pasien. Semua data, hasil, dan keputusan berikutnya bergantung pada identitas yang benar."},
+    {"no": "7", "area": "Komunikasi efektif dan privasi (SKP 2)", "standard": "Menjelaskan tujuan dan langkah pemeriksaan dengan bahasa awam, meminta persetujuan lisan sebelum menyentuh pasien, menutup tirai, dan membuka bagian tubuh seperlunya.", "why": "Persetujuan adalah hak pasien. Memeriksa tanpa persetujuan melanggar etika, sedangkan pasien yang memahami prosedur akan lebih tenang dan kooperatif."},
+    {"no": "9", "area": "Urutan pemeriksaan abdomen (I–A–P–P)", "standard": "Mengauskultasi bising usus setelah inspeksi dan sebelum perkusi atau palpasi, minimal satu titik selama ± 1 menit, dan menghitung frekuensinya.", "why": "Ketukan dan tekanan pada dinding perut dapat mengubah gerak usus sehingga bising usus yang terdengar tidak lagi mencerminkan keadaan sebenarnya."},
+    {"no": "14", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien", "application": "Dua penanda identitas (nama lengkap dan tanggal lahir) dikonfirmasi sebelum pemeriksaan, lalu dicocokkan kembali dengan setiap dokumen yang dipakai."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "SKP 6: Pengurangan risiko jatuh", "application": "Membantu pasien naik dan turun tempat periksa, saat berpindah posisi, dan saat bangun setelah berbaring; pastikan pasien tidak pusing sebelum berdiri."},
+    {"principle": "Kenyamanan pasien", "application": "Menghangatkan tangan dan stetoskop, memulai palpasi dari daerah yang tidak nyeri, serta mengamati wajah pasien selama pemeriksaan."}
+  ]
+}

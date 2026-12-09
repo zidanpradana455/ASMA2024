@@ -1,0 +1,76 @@
+{
+  "station": 6,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 6.pdf",
+  "year": "2026",
+  "title": "Komunikasi Sederhana dan Pemeriksaan Muskuloskeletal (Lokomotor Dasar)",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Menggali keluhan pasien secara singkat.",
+    "Melakukan pemeriksaan lokomotor (look–feel–move) pada regio yang diminta (misalnya sendi bahu dan siku, sendi panggul dan lutut, atau tulang belakang lumbal dan sendi panggul), termasuk pengukuran luas gerak sendi. Hasil ditanyakan kepada penguji setelah pemeriksaan selesai.",
+    "Menyampaikan hasil pemeriksaan kepada pasien dan memberikan edukasi sederhana."
+  ],
+  "notes": [
+    "Selalu bandingkan sisi kanan dan kiri, mulai dari sisi yang tidak dikeluhkan, dan hentikan gerak pasif begitu pasien merasa nyeri."
+  ],
+  "maxScore": 45,
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "3 butir · bobot blueprint 20%"},
+    {"no": 2, "title": "Pemeriksaan fisik", "note": "9 butir · bobot blueprint 60%"},
+    {"no": 3, "title": "Penalaran klinis & menyampaikan hasil", "note": "1 butir · bobot blueprint 5%"},
+    {"no": 4, "title": "Perilaku profesional, keselamatan & edukasi", "note": "2 butir · bobot blueprint 15%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: memberi salam, memperkenalkan diri, dan memastikan identitas pasien (nama lengkap dan tanggal lahir/usia)",
+      "descriptors": ["Tidak mengonfirmasi identitas pasien", "Salah satu tidak dilakukan (mis. identitas hanya nama panggilan)", "Ketiganya dilakukan, sikap kurang hangat atau terburu-buru", "Salam, perkenalan diri, konfirmasi nama lengkap + tanggal lahir/usia; sikap ramah, kontak mata"]},
+    {"no": "2", "component": 1, "text": "Mengeksplorasi keluhan dan riwayat terkait (onset, lokasi, sifat keluhan, kaitan dengan aktivitas, bengkak atau keterbatasan gerak, riwayat cedera, keluhan sendi lain)",
+      "descriptors": ["Tidak mengeksplorasi keluhan", "1–2 unsur", "3–4 unsur", "≥ 5 unsur relevan tereksplorasi runtut"]},
+    {"no": "3", "component": 1, "text": "Menanggapi kekhawatiran pasien dengan empati dan menyampaikan ringkasan keluhan untuk dikonfirmasi pasien",
+      "descriptors": ["Tidak ada tanggapan maupun ringkasan", "Ringkasan tidak lengkap / tidak dikonfirmasi", "Ringkasan lengkap tanpa tanggapan empati, atau sebaliknya", "Menyebut perasaan pasien, ringkasan lengkap, meminta konfirmasi"]},
+    {"no": "4", "component": 2, "critical": true, "text": "Menjelaskan tujuan dan langkah pemeriksaan, meminta persetujuan lisan, menjaga privasi, dan memosisikan pasien sesuai regio yang diperiksa (regio terbuka seperlunya)",
+      "descriptors": ["Memeriksa tanpa meminta persetujuan", "Langsung memeriksa dengan penjelasan minimal", "Persetujuan diminta, penjelasan atau privasi kurang", "Penjelasan dengan bahasa awam, persetujuan diminta sebelum menyentuh, privasi dan posisi tepat"]},
+    {"no": "5", "component": 2, "critical": true, "text": "LOOK: inspeksi bilateral komparatif pada regio yang diperiksa: postur, simetri, kontur otot, deformitas, bengkak, atrofi, kulit",
+      "descriptors": ["Tidak melakukan inspeksi", "Hanya sisi yang dikeluhkan", "Bilateral, satu sudut pandang terlewat", "Kedua sisi dibandingkan dari depan, samping, dan belakang; semua unsur dinilai"]},
+    {"no": "6", "component": 2, "text": "FEEL: palpasi bilateral: suhu, nyeri tekan, dan penanda anatomis (landmark) pada regio yang diperiksa",
+      "descriptors": ["Tidak melakukan palpasi", "Hanya sisi yang dikeluhkan", "Bilateral, satu unsur terlewat", "Suhu, nyeri tekan, dan landmark dinilai kedua sisi sambil mengamati wajah pasien"]},
+    {"no": "7", "component": 2, "text": "MOVE aktif: seluruh arah gerak sendi pada regio yang diperiksa, kedua sisi",
+      "descriptors": ["Tidak menilai gerak aktif", "Hanya satu sisi / < separuh arah gerak", "Kedua sisi, satu arah gerak terlewat", "Semua arah gerak, kedua sisi, dimulai sisi yang tidak dikeluhkan"]},
+    {"no": "8", "component": 2, "critical": true, "text": "MOVE pasif (atau penilaian nyeri pada akhir gerak): sampai batas gerak dengan fiksasi yang tepat, kedua sisi",
+      "descriptors": ["Menimbulkan nyeri berlebihan atau tidak dilakukan", "Gerakan kasar / dipaksakan sesaat", "Perlahan, tanpa menanyakan nyeri", "Dilakukan perlahan, menanyakan nyeri, berhenti pada batas nyeri, mengamati wajah"]},
+    {"no": "9", "component": 2, "text": "Mengukur luas gerak sendi (goniometer atau alat ukur yang sesuai) pada gerak utama regio yang diperiksa, kedua sisi",
+      "descriptors": ["Tidak mengukur", "Peletakan alat salah", "Pengukuran benar, tidak dibandingkan sisi lain/nilai normal", "Posisi nol benar, alat diletakkan tepat, hasil dibaca dan dibandingkan dengan nilai normal"]},
+    {"no": "10", "component": 2, "text": "Memeriksa sendi lain yang terkait dengan regio tersebut, kedua sisi: look–feel–move",
+      "descriptors": ["Tidak memeriksa", "Satu komponen", "Dua dari tiga komponen", "Look–feel–move lengkap bilateral"]},
+    {"no": "11", "component": 2, "text": "Menilai kekuatan otot (manual muscle testing 0–5) kelompok otot utama pada regio yang diperiksa, kedua sisi",
+      "descriptors": ["Tidak menilai", "Hanya satu sisi", "Kedua sisi, tanpa tahanan memadai", "Melawan tahanan, kedua sisi, dinyatakan dalam skala 0–5"]},
+    {"no": "12", "component": 2, "text": "Mengukur panjang dan/atau lingkar ekstremitas yang sesuai dengan regio, dari titik tetap ke titik tetap, kedua sisi",
+      "descriptors": ["Tidak mengukur", "Hanya satu sisi", "Kedua sisi, salah satu titik acuan kurang tepat", "Titik tetap ke titik tetap, kedua sisi, hasil dibandingkan"]},
+    {"no": "13", "component": 3, "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan bahasa awam, mengaitkannya dengan keluhan, dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "14", "component": 4, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]},
+    {"no": "15", "component": 4, "text": "Memberikan edukasi sederhana sesuai pola CERDIK yang relevan dengan keluhan dan kebiasaan pasien, serta menjawab pertanyaan pasien",
+      "descriptors": ["Tidak memberikan edukasi", "Edukasi tidak relevan atau pertanyaan tidak dijawab", "Edukasi relevan tetapi umum, pertanyaan dijawab", "Edukasi relevan, singkat, bahasa awam; pertanyaan pasien dijawab tepat"]}
+  ],
+  "scoreNotes": ["Isi butir 5 sampai 12 menyesuaikan regio yang diminta pada lembar soal (bahu dan siku, panggul dan lutut, atau tulang belakang lumbal dan panggul)."],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya inspeksi hanya satu sisi, gerak pasif dipaksakan sampai pasien kesakitan, atau tanpa persetujuan), urutan look–feel–move tidak runtut, atau hasil keliru.",
+    "2": "Penggalian keluhan cukup; look–feel–move dilakukan bilateral tetapi pengukuran dengan goniometer belum tepat posisinya atau hanya sebagian arah gerak; gerak pasif perlahan tetapi tanpa menanyakan nyeri; hasil disampaikan benar dengan istilah medis; semua langkah kritis dilakukan.",
+    "3": "Look–feel–move lengkap dan bilateral dengan teknik benar; luas gerak sendi, kekuatan otot, dan panjang ekstremitas diukur dengan benar; hasil dan edukasi disampaikan dengan bahasa awam. Kekurangan yang ada kecil.",
+    "4": "Pemeriksaan runtut dan efisien dengan teknik rapi; pasien merasa aman saat digerakkan; edukasi spesifik sesuai aktivitas pasien."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien (SKP 1)", "standard": "Mengonfirmasi minimal dua penanda identitas pasien (nama lengkap dan tanggal lahir atau usia) di awal pertemuan, sebelum menggali data, memeriksa, atau melakukan tindakan.", "why": "Mencegah salah pasien. Semua data, hasil, dan keputusan berikutnya bergantung pada identitas yang benar."},
+    {"no": "4", "area": "Komunikasi efektif dan privasi (SKP 2)", "standard": "Menjelaskan tujuan dan langkah pemeriksaan dengan bahasa awam, meminta persetujuan lisan sebelum menyentuh pasien, menutup tirai, dan membuka bagian tubuh seperlunya.", "why": "Persetujuan adalah hak pasien. Memeriksa tanpa persetujuan melanggar etika, sedangkan pasien yang memahami prosedur akan lebih tenang dan kooperatif."},
+    {"no": "5", "area": "Pemeriksaan komparatif (look)", "standard": "Menginspeksi kedua sisi secara bersamaan dari depan, samping, dan belakang: postur, simetri, kontur otot, deformitas, bengkak, atrofi, dan kulit.", "why": "Kelainan muskuloskeletal sering hanya tampak bila dibandingkan dengan sisi sehat. Pemeriksaan satu sisi saja tidak dapat menunjukkan asimetri."},
+    {"no": "8", "area": "Tidak menimbulkan cedera (gerak pasif)", "standard": "Menggerakkan sendi secara perlahan sampai batas gerak dengan fiksasi yang tepat, menanyakan nyeri, mengamati wajah pasien, dan berhenti begitu pasien merasa nyeri.", "why": "Gerak pasif yang kasar atau dipaksakan dapat menimbulkan nyeri hebat bahkan cedera baru pada sendi dan jaringan di sekitarnya."},
+    {"no": "14", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien", "application": "Dua penanda identitas (nama lengkap dan tanggal lahir) dikonfirmasi sebelum pemeriksaan, lalu dicocokkan kembali dengan setiap dokumen yang dipakai."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "SKP 6: Pengurangan risiko jatuh", "application": "Membantu pasien naik dan turun tempat periksa, saat berpindah posisi, dan saat bangun setelah berbaring; pastikan pasien tidak pusing sebelum berdiri."},
+    {"principle": "Prinsip pemeriksaan lokomotor", "application": "Selalu bandingkan kanan dan kiri, mulai dari sisi yang tidak dikeluhkan, dan hentikan gerakan pada batas nyeri."}
+  ],
+  "practice": {"label": "Regio dilatih", "options": ["Bahu–siku", "Panggul–lutut", "Tulang belakang lumbal–panggul"]}
+}

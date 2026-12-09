@@ -79,7 +79,7 @@ test('glosarium berisi "nilai 0–3" dipecah menjadi deskriptor (Hidung)', async
   assert.deepEqual(Object.keys(i8.descriptors!).map(Number), [0, 2, 3], 'level tanpa deskriptor tidak dibuat-buat');
 });
 
-test('KKD 1 memakai checklist Fase I untuk skill yang sama (tanpa menulis ulang)', async () => {
+test('skill KKD 1 yang sama dengan Fase I tetap punya checklist Fase I (peer KKD 1 kini memakai checklist 2026 per stase)', async () => {
   const borrowed: string[] = [];
   for (const s of kkd.stations) for (const {skill} of s.skills) {
     const rs: Rubric[] = await fase1Rubrics(skill).catch(() => []);

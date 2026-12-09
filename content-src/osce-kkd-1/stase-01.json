@@ -1,0 +1,94 @@
+{
+  "station": 1,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 1.pdf",
+  "year": "2026",
+  "title": "Komunikasi dan Pemeriksaan Jantung atau Paru Normal",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Menggali keluhan pasien secara singkat.",
+    "Melakukan pemeriksaan fisik jantung, termasuk pengukuran tekanan vena jugularis, ATAU pemeriksaan fisik paru dada depan, sesuai tugas pada lembar soal. Hasil pemeriksaan ditanyakan kepada penguji setelah seluruh pemeriksaan selesai.",
+    "Menyampaikan hasil pemeriksaan kepada pasien dan memberikan edukasi sederhana."
+  ],
+  "notes": [
+    "Hanya satu pilihan pemeriksaan fisik (A atau B) yang diujikan, sesuai tugas pada lembar soal. Data yang tertulis \"tidak perlu dilakukan\" pada lembar soal tidak dinilai."
+  ],
+  "maxScore": 48,
+  "variants": [
+    {"id": "A", "skill": "jantung", "label": "Jantung", "heading": "Pilihan A: bila tugas meminta pemeriksaan jantung"},
+    {"id": "B", "skill": "paru", "label": "Paru dada depan", "heading": "Pilihan B: bila tugas meminta pemeriksaan paru dada depan"}
+  ],
+  "components": [
+    {"no": 1, "title": "Komunikasi & eksplorasi masalah", "note": "5 butir · bobot blueprint 35%"},
+    {"no": 2, "title": "Pemeriksaan fisik", "note": "7 butir · bobot blueprint 45%"},
+    {"no": 3, "title": "Penalaran klinis & menyampaikan hasil", "note": "1 butir · bobot blueprint 5%"},
+    {"no": 4, "title": "Perilaku profesional, keselamatan & edukasi", "note": "3 butir · bobot blueprint 15%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Membuka konsultasi: memberi salam, memperkenalkan diri, dan memastikan identitas pasien (nama lengkap, tanggal lahir/usia, dan pekerjaan)",
+      "descriptors": ["Tidak mengonfirmasi identitas pasien", "Salah satu unsur tidak dilakukan (mis. pekerjaan tidak ditanyakan atau identitas hanya nama panggilan)", "Semua unsur dilakukan, sikap kurang hangat atau terburu-buru", "Salam, perkenalan diri, konfirmasi nama lengkap + tanggal lahir/usia, dan menanyakan pekerjaan; sikap ramah, kontak mata"]},
+    {"no": "2", "component": 1, "text": "Mengeksplorasi keluhan utama dengan pertanyaan terbuka dan mendengarkan aktif",
+      "descriptors": ["Tidak mengeksplorasi keluhan utama", "Langsung pertanyaan tertutup / sering memotong", "Pertanyaan terbuka, sesekali memotong pembicaraan", "Mulai dengan pertanyaan terbuka, memberi jeda, tidak memotong, parafrase"]},
+    {"no": "3", "component": 1, "text": "Mengeksplorasi riwayat penyakit sekarang secara terarah (onset, lokasi, durasi, karakteristik, faktor pemicu/memperberat dan memperingan, gejala penyerta)",
+      "descriptors": ["Tidak mengeksplorasi riwayat penyakit sekarang", "≤ 3 unsur tereksplorasi", "4–5 unsur tereksplorasi, urutan melompat", "≥ 6 unsur tereksplorasi runtut, sesuai keluhan"]},
+    {"no": "4", "component": 1, "text": "Mengeksplorasi riwayat penyakit dahulu, riwayat keluarga, dan kebiasaan yang berkaitan dengan keluhan (mis. aktivitas fisik, pola makan, tidur, paparan di lingkungan)",
+      "descriptors": ["Tidak ditanyakan", "Hanya satu atau dua aspek", "Ketiganya ditanyakan, kurang mendalam", "Ketiga aspek tereksplorasi dan relevan dengan keluhan"]},
+    {"no": "5", "component": 1, "text": "Menanggapi kekhawatiran pasien dengan empati dan menyampaikan ringkasan keluhan untuk dikonfirmasi pasien",
+      "descriptors": ["Tidak ada tanggapan maupun ringkasan", "Ringkasan tidak lengkap / tidak dikonfirmasi", "Ringkasan lengkap tanpa tanggapan empati, atau sebaliknya", "Menyebut perasaan pasien, ringkasan lengkap, meminta konfirmasi"]},
+    {"no": "6", "component": 2, "critical": true, "text": "Menjelaskan tujuan dan langkah pemeriksaan, meminta persetujuan lisan, menjaga privasi, dan memosisikan pasien sesuai pemeriksaan (dada terbuka seperlunya, pemeriksa di sisi kanan)",
+      "descriptors": ["Memeriksa tanpa meminta persetujuan", "Langsung memeriksa dengan penjelasan minimal", "Persetujuan diminta, penjelasan atau privasi kurang", "Penjelasan dengan bahasa awam, persetujuan diminta sebelum menyentuh, privasi dan posisi tepat"]},
+    {"no": "7A", "component": 2, "variant": "A", "text": "Inspeksi prekordium: bentuk dada, simetri, ictus cordis, dan pulsasi lain (pencahayaan tangensial, pandangan setinggi dada)",
+      "descriptors": ["Tidak melakukan inspeksi", "Hanya sebagian unsur", "Unsur lengkap, posisi pandang kurang tepat", "Seluruh unsur dinilai dari depan dan samping setinggi dada"]},
+    {"no": "8A", "component": 2, "variant": "A", "text": "Palpasi prekordium: lokasi dan luas ictus cordis, thrill, serta heaving/lifting",
+      "descriptors": ["Tidak melakukan palpasi", "Hanya ictus cordis", "Ketiganya dinilai, teknik tangan kurang tepat", "Ictus dilokalisasi dengan ujung jari, thrill dan heaving dinilai dengan telapak/ulnar tangan"]},
+    {"no": "9A", "component": 2, "variant": "A", "text": "Perkusi batas jantung kanan, kiri, dan atas (pinggang jantung) dari daerah sonor ke redup",
+      "descriptors": ["Tidak melakukan perkusi", "Hanya satu–dua batas", "Ketiga batas, arah atau teknik kurang tepat", "Ketiga batas, arah perkusi benar, ketukan jari tengah tepat"]},
+    {"no": "10A", "component": 2, "variant": "A", "critical": true, "text": "Auskultasi pada 4 area katup (aorta, pulmonal, trikuspid, mitral) dengan diafragma dan bel stetoskop",
+      "descriptors": ["Tidak auskultasi / di atas pakaian", "< 4 area", "4 area, hanya diafragma ATAU urutan tidak runtut", "4 area, urutan sistematis setelah inspeksi–palpasi–perkusi, diafragma dan bel"]},
+    {"no": "11A", "component": 2, "variant": "A", "text": "Menentukan S1 dan S2 (sambil meraba a. karotis), irama, serta ada/tidaknya bising atau bunyi tambahan",
+      "descriptors": ["Tidak menilai", "Hanya mendengar tanpa menilai komponen", "Dinilai tanpa meraba karotis", "S1/S2 dipastikan dengan karotis, irama dan bising dinilai"]},
+    {"no": "12A", "component": 2, "variant": "A", "text": "Mengukur tekanan vena jugularis (JVP): posisi semi-Fowler 30–45°, mengidentifikasi pulsasi v. jugularis interna kanan, mengukur tinggi kolom dari angulus sterni",
+      "descriptors": ["Tidak melakukan", "Hanya mengamati leher tanpa mengukur", "Langkah benar, pengukuran kurang tepat", "Posisi 30–45°, kepala menoleh sedikit ke kiri, dua penggaris saling tegak lurus (membentuk sudut 90°), hasil dalam cmH₂O"]},
+    {"no": "7B", "component": 2, "variant": "B", "text": "Inspeksi statis (bentuk dada, simetri, kelainan kulit) dan dinamis (retraksi, simetri pengembangan dada, pola dan frekuensi napas)",
+      "descriptors": ["Tidak melakukan inspeksi", "Hanya statis ATAU hanya dinamis", "Keduanya dinilai, satu unsur terlewat", "Statis dan dinamis dinilai dari depan dan samping"]},
+    {"no": "8B", "component": 2, "variant": "B", "text": "Palpasi nyeri tekan dan pengembangan (ekspansi) dada kanan–kiri dengan kedua ibu jari di arkus kosta",
+      "descriptors": ["Tidak melakukan", "Hanya salah satu", "Keduanya dinilai, posisi tangan kurang simetris", "Nyeri tekan dan ekspansi, ibu jari simetris, pasien napas dalam"]},
+    {"no": "9B", "component": 2, "variant": "B", "text": "Palpasi fremitus taktil secara komparatif kanan–kiri (pasien menyebut “tujuh puluh tujuh”)",
+      "descriptors": ["Tidak melakukan", "Tidak komparatif", "Komparatif < 3 tingkat", "Komparatif ≥ 3 tingkat, telapak/ulnar tangan, berpindah sisi"]},
+    {"no": "10B", "component": 2, "variant": "B", "text": "Perkusi komparatif kanan–kiri dari supraklavikula ke bawah secara zig-zag",
+      "descriptors": ["Tidak melakukan perkusi", "Tidak komparatif / teknik salah", "Komparatif, beberapa titik terlewat", "Komparatif, zig-zag, interkostal, ketukan jari tengah tepat"]},
+    {"no": "11B", "component": 2, "variant": "B", "text": "Perkusi batas paru–hepar dan pergerakan (ekskursi) diafragma pada inspirasi dan ekspirasi dalam di linea midklavikula kanan",
+      "descriptors": ["Tidak melakukan", "Hanya batas paru–hepar", "Batas ditentukan, ekskursi diperkirakan tanpa mengukur", "Batas ditentukan dan ekskursi diukur dengan penggaris"]},
+    {"no": "12B", "component": 2, "variant": "B", "critical": true, "text": "Auskultasi komparatif kanan–kiri pada minimal 6 titik dada anterior, satu siklus inspirasi–ekspirasi penuh tiap titik",
+      "descriptors": ["Tidak auskultasi / di atas pakaian", "Tidak komparatif / siklus napas terpotong", "Komparatif < 6 titik", "Komparatif ≥ 6 titik, pasien napas melalui mulut, diafragma di kulit"]},
+    {"no": "13", "component": 3, "text": "Menyampaikan hasil pemeriksaan kepada pasien dengan bahasa awam, mengaitkannya dengan keluhan, dan memastikan pasien memahami",
+      "descriptors": ["Tidak menyampaikan hasil / menyampaikan kesimpulan yang salah", "Hasil tidak lengkap atau keliru sebagian", "Hasil benar, masih memakai istilah medis", "Hasil runtut, tanpa istilah teknis, memeriksa pemahaman pasien"]},
+    {"no": "14", "component": 4, "critical": true, "text": "Melakukan kebersihan tangan (hand rub 6 langkah WHO) sebelum dan sesudah kontak dengan pasien/spesimen",
+      "descriptors": ["Tidak melakukan", "Hanya sebelum ATAU hanya sesudah", "Sebelum dan sesudah, langkah kurang lengkap", "Sebelum dan sesudah, 6 langkah lengkap, ± 20–30 detik"]},
+    {"no": "15", "component": 4, "text": "Memberikan edukasi sederhana sesuai pola CERDIK yang relevan dengan keluhan dan kebiasaan pasien, serta menjawab pertanyaan pasien",
+      "descriptors": ["Tidak memberikan edukasi", "Edukasi tidak relevan atau pertanyaan tidak dijawab", "Edukasi relevan tetapi umum, pertanyaan dijawab", "Edukasi relevan, singkat, bahasa awam; pertanyaan pasien dijawab tepat"]},
+    {"no": "16", "component": 4, "text": "Menunjukkan perilaku profesional dan keselamatan pasien (menghangatkan stetoskop, menutup kembali dada pasien, membantu pasien bangun)",
+      "descriptors": ["Tindakan membahayakan atau tidak sopan", "Beberapa kali kurang memperhatikan kenyamanan/keamanan", "Sebagian besar baik, ada satu kelalaian kecil", "Sopan, hati-hati, memperhatikan kenyamanan sepanjang station"]}
+  ],
+  "scoreNotes": ["Pada pemeriksaan fisik hanya satu pilihan (A atau B) yang dinilai, sehingga jumlah butir tetap 16."],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya memeriksa tanpa persetujuan, tidak melakukan auskultasi, atau tidak menjaga kebersihan tangan), urutan pemeriksaan kacau, atau hasil yang disampaikan keliru.",
+    "2": "Keluhan tergali tetapi kurang runtut; inspeksi, palpasi, perkusi, dan auskultasi lengkap dengan beberapa teknik kurang tepat (misalnya auskultasi jantung tanpa bel atau perkusi tidak selalu di sela iga); hasil disampaikan benar tetapi masih memakai istilah medis; semua langkah kritis dilakukan.",
+    "3": "Keluhan tergali runtut dan relevan; pemeriksaan lengkap dengan teknik benar; hasil dan edukasi disampaikan dengan bahasa awam. Kekurangan yang ada kecil dan tidak mengubah hasil.",
+    "4": "Seluruh langkah lengkap, runtut, dan efisien; teknik rapi; empati tampak sepanjang station; edukasi benar-benar disesuaikan dengan kebiasaan pasien."
+  },
+  "critical": [
+    {"no": "1", "area": "Identifikasi pasien (SKP 1)", "standard": "Mengonfirmasi minimal dua penanda identitas pasien (nama lengkap dan tanggal lahir atau usia) di awal pertemuan, sebelum menggali data, memeriksa, atau melakukan tindakan.", "why": "Mencegah salah pasien. Semua data, hasil, dan keputusan berikutnya bergantung pada identitas yang benar."},
+    {"no": "6", "area": "Komunikasi efektif dan privasi (SKP 2)", "standard": "Menjelaskan tujuan dan langkah pemeriksaan dengan bahasa awam, meminta persetujuan lisan sebelum menyentuh pasien, menutup tirai, dan membuka bagian tubuh seperlunya.", "why": "Persetujuan adalah hak pasien. Memeriksa tanpa persetujuan melanggar etika, sedangkan pasien yang memahami prosedur akan lebih tenang dan kooperatif."},
+    {"no": "10A", "area": "Kelengkapan dan sistematika pemeriksaan jantung", "standard": "Mengauskultasi keempat area katup (aorta, pulmonal, trikuspid, mitral) dengan diafragma dan bel, stetoskop langsung di kulit, setelah inspeksi, palpasi, dan perkusi selesai.", "why": "Area yang tidak didengar tidak boleh dilaporkan normal. Auskultasi di atas pakaian meredam bunyi dan dapat menimbulkan bunyi gesek palsu."},
+    {"no": "12B", "area": "Kelengkapan dan sistematika pemeriksaan paru", "standard": "Mengauskultasi minimal 6 titik dada depan secara komparatif kanan–kiri, diafragma langsung di kulit, pasien bernapas melalui mulut, satu siklus inspirasi–ekspirasi penuh di setiap titik.", "why": "Kelainan suara napas sering hanya terdengar pada satu sisi atau satu fase napas. Tanpa perbandingan kanan–kiri, temuan asimetris mudah terlewat."},
+    {"no": "14", "area": "Pencegahan infeksi (SKP 5)", "standard": "Melakukan kebersihan tangan (hand rub 6 langkah WHO, ± 20–30 detik) sebelum dan sesudah kontak dengan pasien.", "why": "Tangan pemeriksa adalah jalur utama penularan infeksi terkait pelayanan kesehatan. Satu momen yang terlewat sudah cukup untuk memindahkan kuman ke pasien berikutnya."}
+  ],
+  "safety": [
+    {"principle": "SKP 1: Identifikasi pasien", "application": "Dua penanda identitas (nama lengkap dan tanggal lahir) dikonfirmasi sebelum pemeriksaan, lalu dicocokkan kembali dengan setiap dokumen yang dipakai."},
+    {"principle": "SKP 2: Komunikasi efektif", "application": "Penjelasan prosedur, persetujuan lisan, dan penyampaian hasil yang benar-benar dipahami pasien; pemahaman dipastikan dengan teach-back."},
+    {"principle": "SKP 5: Pengurangan risiko infeksi", "application": "Kebersihan tangan mengikuti lima momen WHO. Di station ini yang dinilai adalah momen sebelum dan sesudah kontak dengan pasien."},
+    {"principle": "SKP 6: Pengurangan risiko jatuh", "application": "Membantu pasien naik dan turun tempat periksa, saat berpindah posisi, dan saat bangun setelah berbaring; pastikan pasien tidak pusing sebelum berdiri."},
+    {"principle": "Kenyamanan dan martabat pasien", "application": "Menghangatkan stetoskop, menutup kembali dada setelah pemeriksaan, dan tidak membiarkan pasien terbuka lebih lama dari yang diperlukan."}
+  ],
+  "practice": {"label": "Varian dilatih", "options": ["Jantung", "Paru dada depan"]}
+}

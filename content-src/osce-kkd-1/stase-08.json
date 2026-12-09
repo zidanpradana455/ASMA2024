@@ -1,0 +1,71 @@
+{
+  "station": 8,
+  "pdf": "Contoh checklist OSCE Semester 1 - Station 8.pdf",
+  "year": "2026",
+  "title": "Bantuan Hidup Dasar (BHD) dengan AED",
+  "time": "10 menit (instruksi dibaca saat berpindah station, 30 detik); targetkan selesai dalam 9 menit",
+  "tasks": [
+    "Melakukan bantuan hidup dasar pada korban, termasuk penggunaan AED, serta penanganan selanjutnya sesuai kondisi korban sampai tim medis mengambil alih."
+  ],
+  "notes": [
+    "Kualitas kompresi dan jeda sesingkat mungkin adalah inti station ini. Jangan menghentikan kompresi untuk menyiapkan AED; berhentilah hanya saat AED menganalisis irama dan saat kejut diberikan. Station ini berlangsung di luar ruang periksa, sehingga kebersihan tangan tidak menjadi butir penilaian."
+  ],
+  "maxScore": 45,
+  "components": [
+    {"no": 1, "title": "Prosedur: penilaian awal dan aktivasi bantuan", "note": "3 butir · bagian dari komponen Prosedur (11 butir, bobot blueprint 70%)"},
+    {"no": 2, "title": "Pemeriksaan fisik: penilaian napas dan nadi", "note": "1 butir · bobot blueprint 5%"},
+    {"no": 3, "title": "Prosedur: RJP berkualitas dan penggunaan AED (2 siklus)", "note": "8 butir · bagian dari komponen Prosedur (11 butir, bobot blueprint 70%)"},
+    {"no": 4, "title": "Penalaran klinis & menyampaikan hasil", "note": "1 butir · bobot blueprint 10%"},
+    {"no": 5, "title": "Perilaku profesional, keselamatan & edukasi", "note": "2 butir · bobot blueprint 15%"}
+  ],
+  "items": [
+    {"no": "1", "component": 1, "critical": true, "text": "Memastikan keamanan penolong, korban, dan lingkungan sebelum mendekati korban",
+      "descriptors": ["Tidak menilai keamanan", "Hanya melihat sekilas tanpa menyatakan", "Menilai keamanan setelah mendekat", "Menilai bahaya sekitar dan menyatakan “aman” sebelum menyentuh korban"]},
+    {"no": "2", "component": 1, "text": "Memeriksa respons korban: menepuk bahu sambil memanggil dengan suara keras",
+      "descriptors": ["Tidak memeriksa respons", "Mengguncang kepala/leher", "Salah satu dilakukan dengan baik", "Tepuk kedua bahu dan memanggil keras"]},
+    {"no": "3", "component": 1, "text": "Mengaktifkan sistem gawat darurat: menunjuk orang tertentu untuk menelepon 119 dan mengambil AED",
+      "descriptors": ["Tidak meminta bantuan", "Hanya salah satu (119 atau AED)", "Menyebut 119 dan AED tanpa menunjuk orang spesifik", "Menunjuk orang spesifik, menyebut 119 dan AED, meminta konfirmasi"]},
+    {"no": "4", "component": 2, "text": "Menilai napas (tidak bernapas/gasping) dan meraba nadi karotis secara bersamaan selama 5–10 detik",
+      "descriptors": ["Tidak menilai napas dan nadi", "> 10 detik atau lokasi nadi salah", "Benar tetapi berurutan (tidak bersamaan)", "Bersamaan, 5–10 detik, lokasi karotis tepat"]},
+    {"no": "5", "component": 3, "text": "Memosisikan korban telentang di permukaan keras; tangan saling mengunci di setengah bawah sternum, lengan lurus, bahu tegak lurus di atas sternum",
+      "descriptors": ["Tidak memosisikan", "Letak tangan salah (mis. di prosesus xifoideus)", "Satu unsur kurang (mis. siku sedikit menekuk)", "Semua unsur posisi tepat"]},
+    {"no": "6", "component": 3, "critical": true, "text": "Melakukan kompresi berkualitas: kecepatan 100–120/menit, kedalaman 5–6 cm, recoil dada sempurna",
+      "descriptors": ["Kompresi tidak efektif / tidak dilakukan", "Satu parameter tercapai", "Dua parameter tercapai", "Ketiga parameter tercapai konsisten (umpan balik manikin ≥ 80% benar)"]},
+    {"no": "7", "component": 3, "text": "Membuka jalan napas (head tilt–chin lift), memberi 2 ventilasi dengan masker saku masing-masing ± 1 detik hingga dada terangkat; rasio 30:2 dengan interupsi < 10 detik",
+      "descriptors": ["Tidak memberi ventilasi dan tidak menyebut alasan", "Dada tidak terangkat / jalan napas tidak dibuka", "Ventilasi benar, interupsi 10–15 detik", "Jalan napas terbuka, dada terangkat, interupsi < 10 detik"]},
+    {"no": "8", "component": 3, "text": "Menyalakan AED segera setelah tersedia dan mengikuti perintah suara, sementara kompresi dada diteruskan selama persiapan",
+      "descriptors": ["Tidak menggunakan AED", "Terlambat menyalakan AED (> 1 siklus RJP setelah AED tersedia)", "AED dinyalakan, tetapi kompresi dada dihentikan > 10 detik selama persiapan AED", "AED segera dinyalakan, kompresi dada tetap dilanjutkan selama persiapan dan dihentikan hanya saat analisis irama dan pemberian kejut"]},
+    {"no": "9", "component": 3, "text": "Memasang pad AED pada dada yang terbuka dan kering: di bawah klavikula kanan di samping sternum dan di bawah ketiak kiri (apeks)",
+      "descriptors": ["Tidak memasang pad", "Pad tertukar tanpa disadari / ditempel di atas pakaian", "Posisi kurang tepat tetapi masih di area anterolateral", "Kedua pad tepat, dada diperiksa kering"]},
+    {"no": "10", "component": 3, "text": "Menjauhkan semua orang dari korban saat AED menganalisis irama (\"Jangan sentuh korban!\")",
+      "descriptors": ["Menyentuh korban saat analisis", "Instruksi terlambat", "Instruksi tanpa memastikan visual", "Instruksi tegas dan memastikan visual"]},
+    {"no": "11", "component": 3, "critical": true, "text": "Sebelum memberi kejut: menyerukan peringatan (“Semua menjauh!”), memastikan tidak ada yang menyentuh korban, lalu menekan tombol kejut",
+      "descriptors": ["Tidak memberikan kejut atau memberikan kejut saat korban masih disentuh", "Memberikan kejut tanpa peringatan dan tanpa memastikan semua orang menjauh", "Memberikan peringatan, tetapi tidak memastikan semua orang menjauh", "Memberikan peringatan, memastikan semua orang menjauh, lalu memberikan kejut"]},
+    {"no": "12", "component": 3, "text": "Segera melanjutkan RJP selama 2 menit (± 5 siklus 30:2) setelah kejut, lalu mengikuti analisis kedua AED",
+      "descriptors": ["Tidak melanjutkan RJP", "Memeriksa nadi dahulu sebelum RJP", "RJP dilanjutkan dengan jeda 5–10 detik", "RJP dimulai ≤ 5 detik setelah kejut, 2 menit, analisis kedua diikuti"]},
+    {"no": "13", "component": 4, "text": "Mengenali tanda kembalinya sirkulasi spontan (ROSC: korban bergerak, batuk, atau bernapas): menilai napas dan nadi ≤ 10 detik, lalu menempatkan korban pada posisi pulih dengan AED tetap terpasang dan memantau napas",
+      "descriptors": ["Tidak mengenali / melanjutkan kompresi pada korban yang bernapas normal", "Posisi pulih tidak benar / AED dilepas", "Penilaian dan posisi pulih benar, pemantauan tidak disebut", "Penilaian tepat, posisi pulih benar, AED tidak dilepas, pemantauan disebut"]},
+    {"no": "14", "component": 5, "text": "Memperkenalkan diri dan menyatakan kemampuan BHD kepada orang sekitar; memberi instruksi singkat dan jelas, memastikan dipahami (komunikasi closed-loop)",
+      "descriptors": ["Tidak berkomunikasi dengan orang sekitar", "Instruksi ragu/tidak spesifik", "Instruksi jelas tanpa konfirmasi", "Perkenalan, instruksi tegas, konfirmasi balik"]},
+    {"no": "15", "component": 5, "text": "Menunjukkan perilaku profesional dan keselamatan penolong: memakai masker saku, percaya diri, mengetahui batas kemampuan, serah terima singkat kepada tim medis yang datang",
+      "descriptors": ["Membahayakan diri/korban", "Tampak ragu dan tidak menyerahkan informasi", "Serah terima kurang lengkap", "Semua aspek, serah terima memuat waktu kejadian, jumlah kejut, kondisi terakhir"]}
+  ],
+  "globalRating": {
+    "1": "Ada langkah kritis yang terlewat (misalnya mendekati korban tanpa menilai keamanan, kompresi jauh di bawah standar, atau memberi kejut saat masih ada yang menyentuh korban), urutan algoritma BHD salah, atau AED tidak digunakan.",
+    "2": "Urutan BHD benar dan AED digunakan dengan aman, tetapi kualitas kompresi belum konsisten (misalnya kedalaman kurang pada sebagian kompresi) atau jeda kompresi 10–15 detik; posisi pulih benar tanpa menyebut pemantauan; semua langkah kritis dilakukan.",
+    "3": "Algoritma BHD dilakukan berurutan; kompresi berkualitas dengan jeda singkat; AED digunakan dengan benar dan aman; penilaian ulang dan serah terima tepat. Kekurangan yang ada kecil.",
+    "4": "Kompresi konsisten berkualitas tinggi dengan jeda minimal; kepemimpinan dan komunikasi closed-loop meyakinkan; serah terima lengkap dan ringkas."
+  },
+  "criticalNote": "Pada station BHD, satu critical item yang terlewat atau dilakukan tidak aman sudah cukup membuat penampilan dinilai tidak aman, meskipun butir lain dikerjakan dengan baik.",
+  "critical": [
+    {"no": "1", "area": "Keselamatan penolong dan lingkungan (prinsip 3A)", "standard": "Menilai dan menyatakan keamanan diri, lingkungan, dan korban sebelum mendekati serta menyentuh korban.", "why": "Penolong yang ikut menjadi korban (misalnya tersengat listrik atau tertabrak) tidak dapat menolong siapa pun dan menambah jumlah korban."},
+    {"no": "6", "area": "Kualitas kompresi dada", "standard": "Kompresi di setengah bawah sternum dengan kecepatan 100–120 kali per menit, kedalaman 5–6 cm, recoil dada sempurna, dan jeda sesingkat mungkin.", "why": "Kompresi yang terlalu dangkal, terlalu lambat, atau sering terputus tidak menghasilkan aliran darah yang cukup ke otak dan jantung. Kualitas kompresi adalah penentu utama keberhasilan RJP."},
+    {"no": "11", "area": "Keselamatan penggunaan AED", "standard": "Sebelum menekan tombol kejut, menyerukan peringatan (\"Semua menjauh!\"), memastikan secara visual tidak ada yang menyentuh korban, lalu menekan tombol.", "why": "Arus kejut dapat mengalir ke siapa pun yang menyentuh korban dan menyebabkan henti jantung pada penolong atau orang di sekitar."}
+  ],
+  "safety": [
+    {"principle": "Prinsip 3A", "application": "Aman diri, aman lingkungan, aman korban, dinyatakan sebelum menyentuh korban."},
+    {"principle": "Komunikasi efektif gawat darurat", "application": "Instruksi singkat dan jelas kepada orang tertentu, lalu meminta konfirmasi balik (komunikasi closed-loop)."},
+    {"principle": "Keselamatan penggunaan alat", "application": "Tidak ada yang menyentuh korban saat AED menganalisis irama (butir 10) dan saat kejut diberikan (butir 11)."},
+    {"principle": "Pengurangan risiko infeksi", "application": "Memakai masker saku atau APD lain saat memberi ventilasi. Kebersihan tangan tidak dinilai karena station berlangsung di luar ruang periksa."}
+  ]
+}

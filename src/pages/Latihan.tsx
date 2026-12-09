@@ -17,13 +17,17 @@ import {PretestRunner} from '../components/osce/PretestRunner';
 import {MateriView} from '../components/osce/MateriView';
 import {SimulasiRunner} from '../components/osce/SimulasiRunner';
 import {PeerRubric, type RubricOption} from '../components/osce/PeerRubric';
+import {PdfButton} from '../components/osce/PdfViewer';
+import {loadStationRubrics} from '../content/station-checklists';
+import type {StationRubric} from '../lib/station-checklist';
 
 type StepMode = Exclude<Mode, 'sumber'>;
 const stepModes: {m: StepMode; text: string}[] = [
   {m: 'pretest', text: '10 soal'}, {m: 'materi', text: 'Baca langkah'}, {m: 'simulasi', text: 'Kasus sendiri'}, {m: 'peer', text: 'Diuji teman'},
 ];
 const isDemo = (params: URLSearchParams) => import.meta.env.DEV && params.get('demo') === '1';
-const available = (skill: string, m: StepMode) => !!manifest[skill]?.[m === 'peer' ? 'rubrics' : m];
+// Stase yang punya checklist sendiri: peer tersedia untuk semua topiknya, walau topik itu belum punya konten.
+const available = (skill: string, m: StepMode, s?: Station) => (m === 'peer' && !!s?.checklist) || !!manifest[skill]?.[m === 'peer' ? 'rubrics' : m];
 const topicsOf = (s: Station) => s.skills.filter(x => !getSkill(x.skill).umbrella);
 const lowerFirst = (t: string) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 const shortTitle = (o: Osce) => o.title.replace(/^OSCE /, '').replace(/ Semester \d$/, '');
@@ -74,9 +78,9 @@ function Dashboard({c, o, s}: {c: Curriculum; o: Osce; s?: Station}) {
         {topicsOf(cur).map(({skill, scope}, t) => <div className="topik" key={skill}>
           <h3>{getSkill(skill).title}</h3>
           {scope && <p className="soft">{scope}</p>}
-          {!manifest[skill] ? <p className="soft">Menyusul, menunggu checklist resmi.</p>
+          {!manifest[skill] && !cur.checklist ? <p className="soft">Menyusul, menunggu checklist resmi.</p>
             : <ul>{stepModes.map(({m, text}, n) => {
-              if (!available(skill, m)) return <li key={m} className="belum"><strong>{modeLabels[m]}</strong>Menyusul</li>;
+              if (!available(skill, m, cur)) return <li key={m} className="belum"><strong>{modeLabels[m]}</strong>Menyusul</li>;
               const hasil = resultText(m, progress[skill]), [nama, width, bottom] = bungaTombol[(stations.indexOf(cur) + t) % bungaTombol.length][n];
               return <li key={m} className="mekar">
                 <div className="tombol-bunga" aria-hidden="true"><Bunga nama={nama} style={{right: -4, bottom, width}}/></div>
@@ -84,7 +88,10 @@ function Dashboard({c, o, s}: {c: Curriculum; o: Osce; s?: Station}) {
               </li>;
             })}</ul>}
         </div>)}
-        <Link className="text-link" to={stationPath(c, o, cur, 'sumber')}>Checklist dan sumber stase ini</Link>
+        <div className="dash-links">
+          {cur.checklist && <PdfButton url={cur.checklist.pdf} title={cur.checklist.title} className="text-link dash-pdf">Contoh checklist {o.checklistYear} (PDF)</PdfButton>}
+          <Link className="text-link" to={stationPath(c, o, cur, 'sumber')}>Checklist dan sumber stase ini</Link>
+        </div>
       </section>
     </div>
   </div>;
@@ -108,6 +115,18 @@ function useStationContents(skills: string[]) {
   return state.key === key ? state.list : null;
 }
 
+function useStationRubrics(o: Osce, s: Station, on: boolean) {
+  const [state, setState] = useState<{key: string; list: StationRubric[] | null}>({key: '', list: null});
+  const key = on && s.checklist ? `${o.id}/${s.id}` : '';
+  useEffect(() => {
+    let live = true;
+    if (!key) return;
+    loadStationRubrics(o, s).then(list => { if (live) setState({key, list}); }).catch(() => { if (live) setState({key, list: null}); });
+    return () => { live = false; };
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return {loading: !!key && state.key !== key, list: state.key === key ? state.list : null};
+}
+
 function StationHeader({c, o, s, title, children}: {c: Curriculum; o: Osce; s: Station; title: string; children?: React.ReactNode}) {
   return <header className="lt-head">
     <Link className="kembali" to={stationPath(c, o, s)}><ArrowLeft size={20} aria-hidden="true"/>Stase {Number(s.no)}: {s.title}</Link>
@@ -120,13 +139,15 @@ function ModePage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode: St
   const demo = isDemo(params);
   const topics = topicsOf(s);
   const skillParam = params.get('skill');
-  const current = topics.find(x => x.skill === skillParam) || topics.find(x => available(x.skill, mode)) || topics[0];
+  const current = topics.find(x => x.skill === skillParam) || topics.find(x => available(x.skill, mode, s)) || topics[0];
   const skill = getSkill(current.skill);
   const contentKey = demo ? '__demo' : current.skill;
   const {content, loading} = useSkillContent(mode !== 'peer' ? contentKey : undefined);
-  const all = useStationContents(mode === 'peer' ? (demo ? ['__demo'] : s.skills.map(x => x.skill)) : []);
+  // Stase dengan checklist sendiri memakai checklist itu; stase lain memakai rubrik per skill (bisa pinjaman dari OSCE lain).
+  const own = useStationRubrics(o, s, mode === 'peer' && !demo);
+  const all = useStationContents(mode === 'peer' && !(s.checklist && !demo) ? (demo ? ['__demo'] : s.skills.map(x => x.skill)) : []);
   const pickSkill = (id: string) => setParams({skill: id}, {replace: true});
-  const rubrics: RubricOption[] = (all || []).flatMap(x => (x.content?.rubrics || []).map(rubric => ({skill: x.skill, skillTitle: x.skill === '__demo' ? 'Contoh' : getSkill(x.skill).title, rubric})));
+  const rubrics: RubricOption[] = own.list ? own.list.map(x => ({skill: x.skill, skillTitle: x.label, rubric: x.rubric})) : (all || []).flatMap(x => (x.content?.rubrics || []).map(rubric => ({skill: x.skill, skillTitle: x.skill === '__demo' ? 'Contoh' : getSkill(x.skill).title, rubric})));
   const path = `${stationPath(c, o, s, mode)}?skill=${current.skill}`;
   useEffect(() => saveLastVisit({path, label: `Lanjutkan ${modeLabels[mode].toLowerCase()} ${lowerFirst(skill.title)}`}), [path, mode, skill.title]);
 
@@ -136,7 +157,7 @@ function ModePage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode: St
     </StationHeader>
     {mode === 'peer' ? <div className="pane isi">
       {current.scope && <p className="soft">{current.scope}</p>}
-      {!all ? <p className="soft">Memuat…</p> : rubrics.length && (demo || available(current.skill, 'peer'))
+      {own.loading || (!own.list && !all) ? <p className="soft">Memuat…</p> : rubrics.length && (demo || available(current.skill, 'peer', s))
         ? <PeerRubric key={s.id} osce={o} stationTitle={`${o.title}, stase ${Number(s.no)}: ${s.title}`} stationPath={stationPath(c, o, s)} options={rubrics} skill={current.skill} onPickSkill={pickSkill} borrowedFrom={osceLabel}/>
         : <EmptyModule title="Menyusul">
           {rubrics.length ? 'Topik ini belum punya checklist sendiri di stase ini.' : 'Checklist resmi stase ini belum ada, jadi latihan peer belum bisa dilakukan.'}
@@ -157,15 +178,31 @@ function ModePage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode: St
   </div>;
 }
 
+/** Baris checklist PDF: buka di viewer, buka di tab baru, atau unduh. */
+function ChecklistRow({title, pdf, peer}: {title: string; pdf: string; peer?: string}) {
+  return <li><span>{title}</span><span className="ck-actions">
+    <PdfButton url={pdf} title={title}>Lihat</PdfButton>
+    <a className="text-link" href={pdf} download>Unduh</a>
+    {peer && <Link className="text-link" to={peer}>Latihan peer</Link>}
+  </span></li>;
+}
+
 function StationSources({c, o, s}: {c: Curriculum; o: Osce; s: Station}) {
   return <div className="wrap">
     <StationHeader c={c} o={o} s={s} title="Checklist dan sumber"/>
-    <div className="pane isi">{stationResources(s).map(({skill, scope, resources}) => <section key={skill.id} className="src-skill">
+    <div className="pane isi">
+      {s.checklist && <section className="src-skill">
+        <h2>Contoh checklist {o.checklistYear}</h2>
+        <p className="soft">Dokumen belajar dari prodi, bukan lembar penilaian resmi. Pada ujian rinciannya disesuaikan dengan kasus, tetapi urutan dan pembagian langkahnya sama.</p>
+        <ul className="ck-list"><ChecklistRow title={s.checklist.title} pdf={s.checklist.pdf} peer={stationPath(c, o, s, 'peer')}/></ul>
+      </section>}
+      {stationResources(s).map(({skill, scope, resources}) => <section key={skill.id} className="src-skill">
       <h2>{skill.title}</h2>
       {scope && <p className="soft">{scope}</p>}
       {skill.note && <p className="soft">{skill.note}</p>}
       <ResourceRows resources={resources}/>
-    </section>)}</div>
+    </section>)}
+    </div>
   </div>;
 }
 
@@ -197,6 +234,11 @@ function SourcesPage({c}: {c: Curriculum}) {
         </div>
         <div className="chips" role="group" aria-label="Jenis bahan">{['all', 'checklist', 'slides', 'video', 'book'].map(k => <button key={k} aria-pressed={type === k} onClick={() => set('jenis', k)}>{k === 'all' ? 'Semua' : resourceTypes[k as keyof typeof resourceTypes]}</button>)}</div>
       </div>
+      {!q && (type === 'all' || type === 'checklist') && c.osces.filter(o => o.stations.some(s => s.checklist)).map(o => <section key={o.id} className="src-group">
+        <h2>Contoh checklist {o.title} {o.checklistYear}</h2>
+        <p className="soft">PDF asli per stase, bisa dibaca langsung di sini.</p>
+        <ul className="ck-list">{o.stations.filter(s => s.checklist).map(s => <ChecklistRow key={s.id} title={s.checklist!.title.replace(/^.*· /, '')} pdf={s.checklist!.pdf} peer={stationPath(c, o, s, 'peer')}/>)}</ul>
+      </section>)}
       <p className="soft" role="status">{count} tautan</p>
       {groups.map(({osce, s, skills}) => <section key={`${osce.id}-${s.id}`} className="src-group">
         <h2><Link to={stationPath(c, osce, s)}>Stase {Number(s.no)}: {s.title}</Link></h2>

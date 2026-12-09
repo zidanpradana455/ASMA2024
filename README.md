@@ -35,6 +35,15 @@ npm run preview
 
 Di mode dev, tambahkan `?demo=1` pada halaman modul untuk mencoba komponen dengan konten contoh (`src/content/demo.ts`, tidak ikut build produksi).
 
+## Akun dan progres
+
+JoSCe memakai akun JStudyC (project Supabase yang sama). Tombol **Masuk** di menu atas membuka form email dan password; pendaftaran tetap di JStudyC.
+
+- Tanpa login, progres disimpan di browser (`localStorage`).
+- Setelah login, progres pretest, materi, dan simulasi ikut tersimpan di tabel `osce_progress` (satu baris per akun) dan digabung dengan progres yang sudah ada di perangkat. Riwayat peer tidak dikirim dan tetap di perangkat.
+- Tabel dan aturan RLS-nya ada di `supabase/osce_progress.sql`. Jalankan sekali di Supabase Dashboard → SQL Editor.
+- Kodenya ada di `src/lib/akun.ts` (login), `src/lib/sinkron.ts` (sinkron), dan `src/components/Akun.tsx` (tombol dan dialog).
+
 ## Struktur
 
 ```text

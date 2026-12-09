@@ -2,6 +2,7 @@ import {useEffect} from 'react';
 import {Link, Route, Routes, useLocation} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
 import {Brand, siteName} from './components/Brand';
+import {Akun} from './components/Akun';
 import Home from './pages/Home';
 import {MaterialsHome, MaterialDetail} from './pages/Materials';
 import Latihan, {latihanTitle} from './pages/Latihan';
@@ -23,6 +24,7 @@ function Header() {
         <Link to={oscePath(c, (r && 'o' in r && r.o) || c.osces[0])} aria-current={r && !sumber ? 'page' : undefined}>Latihan</Link>
         <Link to={sourcesPath(c)} aria-current={sumber ? 'page' : undefined}>Sumber</Link>
         <a className="ke-jstudyc" href={jstudyc}>JStudyC<ArrowUpRight size={18} aria-hidden="true"/></a>
+        <Akun/>
       </nav>
     </div>
   </header>;

@@ -10,6 +10,7 @@ import kHortensia from '../assets/bunga/kuntum-hortensia.webp';
 import {Bunga} from '../components/Bunga';
 import {curricula, numberedCount, oscePath, stationPath} from '../lib/osce';
 import {useProgress, type Progress} from '../lib/progress';
+import {useAkun} from '../lib/akun';
 import type {Curriculum, Osce, Station} from '../data/osce/types';
 import type {TamanHover, TamanScene, TamanView} from '../scene/taman';
 
@@ -78,6 +79,7 @@ export default function Home() {
   const scene = useRef<TamanScene | null>(null);
   const navigate = useNavigate();
   const progress = useProgress();
+  const akun = useAkun();
   const {c, o, stations, kata} = pilihan[aktif];
   const dilatih = useMemo(() => stations.map(s => sudahDilatih(progress, c, o, s)), [progress, c, o, stations]);
   const pick = useRef<(i: number) => void>(() => {});
@@ -211,7 +213,7 @@ export default function Home() {
             <li><i className="kelabu" aria-hidden="true"/>Belum dilatih</li>
             <li><i className="berwarna" aria-hidden="true"/>Sudah dilatih</li>
           </ul>
-          <p className="catatan">Progres disimpan di browser perangkat ini.</p>
+          <p className="catatan">{akun.user ? 'Progres tersimpan di akun JStudyC-mu, jadi ikut ke perangkat lain.' : 'Progres disimpan di browser perangkat ini. Masuk dengan akun JStudyC supaya ikut ke perangkat lain.'}</p>
         </div>
       </div>
     </section>

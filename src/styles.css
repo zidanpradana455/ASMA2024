@@ -64,7 +64,27 @@ h1,h2{line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 .site-header nav a:hover,.site-header nav a[aria-current]{background:var(--tint);color:var(--green)}
 .site-header nav .ke-jstudyc{gap:5px;border:1.5px solid var(--green);color:var(--green)}
 .site-footer .btn{display:none}
-@media (max-width:560px){.site-header nav .ke-jstudyc{display:none}.site-footer .btn{display:inline-flex;order:-1;flex-basis:100%;margin-bottom:8px}}
+/* Akun (masuk dengan akun JStudyC) */
+.akun-tempat{width:44px;height:44px}
+.akun-tombol{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;font-size:17px;font-weight:600;color:var(--green)}
+.akun-tombol:hover{background:var(--tint)}
+.akun-tombol i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#FFF;font-style:normal;font-size:15px}
+.akun-tombol.masuk{padding-left:7px}
+.akun-nama{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.akun-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border-radius:28px;color:var(--ink);background:rgba(255,255,255,.88)}
+.akun-dialog::backdrop{background:rgba(23,33,28,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.akun-isi{position:relative;display:grid;gap:14px;padding:30px 28px 28px}
+.akun-isi h2{font-size:26px;line-height:1.2;padding-right:40px}
+.akun-isi p{margin:0}
+.akun-tutup{position:absolute;top:14px;right:14px}
+.akun-isi form{display:grid;gap:14px;margin-top:4px}
+.akun-isi label{display:grid;gap:6px;font-size:16px;font-weight:600}
+.akun-isi input{min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:24px;background:#FFF;font-size:17px;font-weight:400}
+.akun-isi input:focus-visible{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.akun-galat{color:var(--red);font-size:16px;font-weight:600}
+.akun-status{color:var(--green);font-weight:600;min-height:1.5em}
+.akun-isi .text-link{display:inline-flex;align-items:center;gap:3px;color:var(--green);font-weight:600}
+@media (max-width:560px){.site-header nav .ke-jstudyc{display:none}.akun-tombol:not(.masuk) span,.akun-nama{display:none}.akun-tombol{padding:0 10px}.site-footer .btn{display:inline-flex;order:-1;flex-basis:100%;margin-bottom:8px}}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:22px 26px;font-size:16px;color:var(--soft)}
 .not-found{padding-block:60px 90px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .not-found h1{font-size:clamp(34px,5vw,56px)}

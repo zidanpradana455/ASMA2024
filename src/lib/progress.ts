@@ -1,7 +1,8 @@
 import {useSyncExternalStore} from 'react';
 import type {Grade} from './scoring';
 
-// Progres belajar disimpan di browser perangkat ini saja.
+// Progres belajar disimpan di browser perangkat ini. Kalau masuk dengan akun JStudyC, progres skill
+// ikut disimpan ke akun (lihat sinkron.ts); riwayat peer tetap hanya di perangkat ini.
 // Pretest, materi, dan simulasi dicatat per skill (skill yang sama berbagi progres lintas kurikulum);
 // hasil peer simulation dicatat per stase.
 
@@ -78,6 +79,29 @@ export function addPeerRecord(r: Omit<PeerRecord, 'id' | 'at'>) {
 }
 export function removePeerRecord(id: string) { save({...state, peer: state.peer.filter(p => p.id !== id)}); }
 export function resetProgress() { save(empty()); }
+
+/* Sinkron akun (src/lib/sinkron.ts): hanya progres skill yang ikut ke akun; riwayat peer tetap di perangkat ini. */
+export const getProgress = () => state;
+export function subscribeProgress(cb: () => void) { listeners.add(cb); return () => { listeners.delete(cb); }; }
+/** Ganti seluruh progres skill tanpa menyentuh riwayat peer. */
+export function replaceSkills(skills: Record<string, SkillProgress>) { save({...state, skills}); }
+
+/** Gabungkan dua catatan progres skill: per modul, yang paling baru (`at`) yang dipakai. */
+export function mergeSkills(a: Record<string, SkillProgress>, b: Record<string, SkillProgress>): Record<string, SkillProgress> {
+  const out: Record<string, SkillProgress> = {};
+  const baru = <T extends {at: string}>(x?: T, y?: T) => (!x ? y : !y ? x : y.at > x.at ? y : x);
+  for (const id of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
+    const x = a?.[id] || {}, y = b?.[id] || {};
+    const m: SkillProgress = {};
+    const pretest = baru(x.pretest, y.pretest), materi = baru(x.materi, y.materi), simulasi = baru(x.simulasi, y.simulasi);
+    // skor terbaik tetap yang tertinggi dari kedua catatan
+    if (pretest) m.pretest = {...pretest, best: Math.max(x.pretest?.best ?? 0, y.pretest?.best ?? 0)};
+    if (materi) m.materi = materi;
+    if (simulasi) m.simulasi = {...simulasi, best: Math.max(x.simulasi?.best ?? 0, y.simulasi?.best ?? 0), attempts: Math.max(x.simulasi?.attempts ?? 0, y.simulasi?.attempts ?? 0)};
+    if (m.pretest || m.materi || m.simulasi) out[id] = m;
+  }
+  return out;
+}
 
 /** Persentase kemajuan satu skill (0–100) dari modul yang tersedia. */
 export function skillCompletion(p: SkillProgress | undefined, available: {pretest: boolean; materi: boolean; simulasi: boolean}) {

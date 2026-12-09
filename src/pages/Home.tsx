@@ -16,7 +16,6 @@ import type {TamanHover, TamanScene, TamanView} from '../scene/taman';
 const pilihan = curricula.flatMap(c => c.osces.map(o => ({
   c, o, stations: o.stations.filter(s => !s.rest), kata: o.id === 'mini-osce-4' ? 'Station' : 'Stase',
 })));
-const jumlahStase = pilihan.reduce((n, p) => n + p.stations.length, 0);
 
 const langkah = [
   ['Pretest', 'Jawab 10 soal untuk tahu bagian yang belum kamu kuasai.'],
@@ -177,7 +176,6 @@ export default function Home() {
 
     <section className="hero" id="atas">
       <div className="hero-teks wrap" ref={heroTeks}>
-        <p className="chip glass"><i aria-hidden="true"/>{pilihan.length} OSCE, {jumlahStase} stase</p>
         <h1>Latihan OSCE bareng teman, stase demi stase.</h1>
         <p className="lead">Tiap stase punya rumah kacanya sendiri. Latih tiap topik lewat pretest, materi, simulasi, dan peer sampai semuanya mekar.</p>
         <div className="aksi">
@@ -185,7 +183,6 @@ export default function Home() {
           <a className="btn" href="#cara">Lihat cara kerjanya</a>
         </div>
       </div>
-      <p className="gulir" aria-hidden="true"><span/>Gulir pelan-pelan</p>
     </section>
 
     <section className="babak" id="cara" aria-labelledby="judul-cara">

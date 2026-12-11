@@ -49,7 +49,6 @@ export const skills: Skill[] = [
   {id: 'lokomotor-pembalutan', title: 'Pemeriksaan lokomotor dasar, dressing & bandaging', aliases: ['Basic Locomotor Examination, Dressing, and Bandaging']},
 
   // Bagian baru Kurikulum 2026: dinilai di contoh checklist 2026 per stase; pretest, materi, dan simulasi menyusul
-  {id: 'komunikasi-dasar', title: 'Komunikasi dasar & menjelaskan temuan', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
   {id: 'data-gathering', title: 'Data gathering (anamnesis terarah)', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
   {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
   {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},

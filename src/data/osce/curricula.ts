@@ -90,13 +90,13 @@ export const curricula: Curriculum[] = [
         summary: '8 stase × 10 menit + 2 stase istirahat, perpindahan 30 detik, total 105 menit. 15 skill dari Blok I.1–I.3.',
         // Urutan stase istirahat di sirkuit belum diketahui; posisinya hanya untuk tampilan.
         stations: [
-          st(1, 'Komunikasi + jantung/paru', 'thorax', ['jantung', 'paru', 'komunikasi-dasar'], {newParts: ['Rapport & menjelaskan temuan'], sourceStation: 2, checklist: kkd(1, 'Komunikasi dan pemeriksaan jantung atau paru normal')}),
+          st(1, 'Komunikasi + jantung/paru', 'thorax', ['jantung', 'paru'], {newParts: ['Rapport & menjelaskan temuan'], sourceStation: 2, checklist: kkd(1, 'Komunikasi dan pemeriksaan jantung atau paru normal')}),
           st(2, 'Data gathering + abdomen', 'thorax', ['abdomen', 'data-gathering'], {newParts: ['Anamnesis terarah dan gaya hidup'], sourceStation: 2, checklist: kkd(2, 'Komunikasi (penggalian data) dan pemeriksaan abdomen normal')}),
           st(3, 'Tanda vital + antropometri', 'anthropometry', ['tanda-vital', 'antropometri'], {newParts: ['Lingkar pinggang dan blanko antropometri'], sourceStation: 1, checklist: kkd(3, 'Tanda vital dan antropometri status gizi')}),
-          st(4, 'Komunikasi + pemeriksaan feses', 'genitourinary', ['pemeriksaan-feses', 'komunikasi-dasar'], {newParts: ['Seluruh stase baru'], checklist: kkd(4, 'Komunikasi sederhana dan pemeriksaan feses rutin')}),
+          st(4, 'Komunikasi + pemeriksaan feses', 'genitourinary', ['pemeriksaan-feses'], {newParts: ['Seluruh stase baru'], checklist: kkd(4, 'Komunikasi sederhana dan pemeriksaan feses rutin')}),
           {id: 'istirahat-1', no: 'R1', title: 'Stase istirahat', icon: 'rest', skills: [], rest: true},
-          st(5, 'Komunikasi + radiologi dasar', 'thorax', ['radiologi-dasar', 'komunikasi-dasar'], {newParts: ['Seluruh stase baru'], checklist: kkd(5, 'Komunikasi sederhana dan interpretasi radiologi dasar')}),
-          st(6, 'Komunikasi + lokomotor', 'locomotor', [{skill: 'lokomotor-pembalutan', scope: 'Bagian pemeriksaan lokomotor saja, tanpa dressing & bandaging'}, 'komunikasi-dasar'], {newParts: ['Saran ke pasien'], sourceStation: 14, checklist: kkd(6, 'Komunikasi sederhana dan pemeriksaan muskuloskeletal (lokomotor dasar)')}),
+          st(5, 'Komunikasi + radiologi dasar', 'thorax', ['radiologi-dasar'], {newParts: ['Seluruh stase baru'], checklist: kkd(5, 'Komunikasi sederhana dan interpretasi radiologi dasar')}),
+          st(6, 'Komunikasi + lokomotor', 'locomotor', [{skill: 'lokomotor-pembalutan', scope: 'Bagian pemeriksaan lokomotor saja, tanpa dressing & bandaging'}], {newParts: ['Saran ke pasien'], sourceStation: 14, checklist: kkd(6, 'Komunikasi sederhana dan pemeriksaan muskuloskeletal (lokomotor dasar)')}),
           st(7, 'EKG 12 sadapan + EKG normal', 'ecg', ['ekg'], {sourceStation: 9, checklist: kkd(7, 'Perekaman EKG 12 sadapan dan interpretasi EKG normal')}),
           st(8, 'BLS + AED', 'bls', ['bls'], {newParts: ['AED'], sourceStation: 11, checklist: kkd(8, 'Bantuan hidup dasar (BHD) dengan AED')}),
           {id: 'istirahat-2', no: 'R2', title: 'Stase istirahat', icon: 'rest', skills: [], rest: true},

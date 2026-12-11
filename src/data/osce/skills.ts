@@ -51,21 +51,6 @@ export const skills: Skill[] = [
   // Bagian baru Kurikulum 2026: dinilai di contoh checklist 2026 per stase; pretest, materi, dan simulasi menyusul
   {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses'},
   {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar'},
-
-  // Mini OSCE Semester 4 (Kurikulum 2021) — konten dipindah dari JStudyC pada Tahap C
-  {id: 'abo-blood-grouping', title: 'Pemeriksaan golongan darah ABO'},
-  {id: 'apusan-darah', title: 'Apusan darah tebal & tipis'},
-  {id: 'ipm-abdomen-anak', title: 'IPM abdomen anak'},
-  {id: 'ipm-abdomen-dewasa', title: 'IPM abdomen dewasa'},
-  {id: 'ipm-kardiologi', title: 'IPM kardiologi'},
-  {id: 'ipm-dermatovenerologi', title: 'IPM dermatovenerologi'},
-  {id: 'ipm-paru', title: 'IPM paru'},
-  {id: 'ipm-mata', title: 'IPM mata'},
-  {id: 'ipm-muskuloskeletal', title: 'IPM muskuloskeletal'},
-  {id: 'ipm-neurologi', title: 'IPM neurologi'},
-  {id: 'ipm-tht', title: 'IPM THT'},
-  {id: 'radiologi-intermediate', title: 'Interpretasi radiologi intermediate'},
-  {id: 'airway-ett', title: 'Advanced airway management (ET tube)'},
 ];
 
 export const skillById = new Map(skills.map(s => [s.id, s]));

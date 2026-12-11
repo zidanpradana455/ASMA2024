@@ -74,8 +74,6 @@ tests/                     tes data, rute, skor, dan kecocokan konten
 2. Daftarkan jumlah modulnya di `src/content/manifest.ts`.
 3. Jalankan `npm test`: tes memastikan manifest cocok, kunci jawaban valid, dan alur simulasi tidak putus.
 
-Mini OSCE Semester 4 dibuat ulang dengan `node scripts/import-mini-osce.mjs "<folder repo JStudyC>"`: item rubrik dari `content-src/mini-osce-2026/` (salinan PDF FINAL), kasus dan catatan kompetensi dari JStudyC. Kejanggalan di PDF asli dicatat di `docs/rubrik-mini-osce-2026-catatan.md`.
-
 Rubrik peer OSCE Fase I dibuat dengan `node scripts/import-osce-fase-1.mjs` dari `content-src/osce-fase-1/` (salinan 31 checklist resmi angkatan 2024; aturan salin di README folder itu). Kejanggalan checklist dicatat di `docs/checklist-osce-fase-1-catatan.md`.
 
 Peer OSCE KKD 1 memakai contoh checklist OSCE Semester 1 2026, satu checklist per stase. PDF aslinya ada di `public/checklist/osce-kkd-1/stase-0N.pdf` dan bisa dibuka lewat viewer di situs (`src/components/osce/PdfViewer.tsx`, pdf.js dimuat hanya saat viewer dibuka). Salinan terstrukturnya di `content-src/osce-kkd-1/stase-0N.json` dibaca langsung oleh `src/content/station-checklists.ts` (tanpa skrip impor), dan stase dihubungkan lewat field `checklist` di `src/data/osce/curricula.ts`. Stase lain yang kelak punya checklist per stase cukup memakai pola yang sama.

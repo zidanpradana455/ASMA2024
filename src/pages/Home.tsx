@@ -15,7 +15,7 @@ import type {Curriculum, Osce, Station} from '../data/osce/types';
 import type {TamanHover, TamanScene, TamanView} from '../scene/taman';
 
 const pilihan = curricula.flatMap(c => c.osces.map(o => ({
-  c, o, stations: o.stations.filter(s => !s.rest), kata: o.id === 'mini-osce-4' ? 'Station' : 'Stase',
+  c, o, stations: o.stations.filter(s => !s.rest), kata: 'Stase',
 })));
 
 const langkah = [

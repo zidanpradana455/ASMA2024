@@ -29,14 +29,6 @@ const ktsFormat: ScoringFormat = {
   ]},
   description: 'Tiap butir 0–3 berdasarkan kelengkapan (K), teknik (T), dan sistematika (S); nilai = total skor ÷ skor maksimum × 100%. Skor 0 pada langkah kritis (▲) dilaporkan kepada koordinator ujian. Penguji memberi global rating 1–4 yang terpisah dari total skor. Sumber: contoh checklist OSCE Semester 1 2026.',
 };
-const miniOsceFormat: ScoringFormat = {
-  id: 'mini-osce', min: 0, max: 3,
-  globalRating: {label: 'Global rating', options: [
-    {value: 'tidak-lulus', label: 'Tidak lulus'}, {value: 'borderline', label: 'Borderline'},
-    {value: 'lulus', label: 'Lulus'}, {value: 'superior', label: 'Superior'},
-  ]},
-  description: 'Tiap item 0–3 dengan deskriptor per skor dan bobot; penguji memberi global rating kategori.',
-};
 
 export const curricula: Curriculum[] = [
   {
@@ -64,17 +56,6 @@ export const curricula: Curriculum[] = [
           st(12, 'Penjahitan kulit', 'suturing', ['penjahitan-kulit'], {sourceStation: 12}),
           st(13, 'Akses intravena', 'iv', ['akses-intravena'], {sourceStation: 13}),
           st(14, 'Lokomotor & pembalutan', 'locomotor', ['lokomotor-pembalutan'], {sourceStation: 14}),
-        ],
-      },
-      {
-        id: 'mini-osce-4', title: 'Mini OSCE Semester 4', semester: 'Semester 4',
-        minutesPerStation: 12, warnAtSecondsLeft: 180, format: miniOsceFormat,
-        summary: '4 station; tiap station punya beberapa rubrik yang dirotasi per sesi.',
-        stations: [
-          st(1, 'Apusan darah & golongan darah ABO', 'genitourinary', ['abo-blood-grouping', 'apusan-darah']),
-          st(2, 'Integrated patient management', 'thorax', ['ipm-abdomen-anak', 'ipm-abdomen-dewasa', 'ipm-kardiologi', 'ipm-dermatovenerologi', 'ipm-paru', 'ipm-mata', 'ipm-muskuloskeletal', 'ipm-neurologi', 'ipm-tht']),
-          st(3, 'Interpretasi radiologi intermediate', 'thorax', ['radiologi-intermediate']),
-          st(4, 'Advanced life support', 'bls', ['airway-ett']),
         ],
       },
     ],

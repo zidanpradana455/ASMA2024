@@ -17,7 +17,7 @@ export type Curriculum = {
 
 const meta = (o: (typeof model)[number]['osces'][number]) => {
   const n = o.stations.filter(s => !s.rest).length, rest = o.stations.length - n;
-  return rest ? `${n} stase + ${rest} istirahat` : o.id === 'mini-osce-4' ? `${n} station` : `${n} stase`;
+  return rest ? `${n} stase + ${rest} istirahat` : `${n} stase`;
 };
 
 export const curricula: Curriculum[] = model.map(c => {

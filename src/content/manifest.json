@@ -6,14 +6,6 @@
     "simulasi": 2,
     "rubrics": 1
   },
-  "abo-blood-grouping": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "airway-ett": {
-    "status": "draft",
-    "rubrics": 1
-  },
   "akses-intravena": {
     "status": "draft",
     "pretest": 10,
@@ -47,10 +39,6 @@
     "pretest": 10,
     "materi": 8,
     "simulasi": 2,
-    "rubrics": 1
-  },
-  "apusan-darah": {
-    "status": "draft",
     "rubrics": 1
   },
   "baby-delivery": {
@@ -100,42 +88,6 @@
     "pretest": 10,
     "materi": 8,
     "simulasi": 2,
-    "rubrics": 1
-  },
-  "ipm-abdomen-anak": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-abdomen-dewasa": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-dermatovenerologi": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-kardiologi": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-mata": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-muskuloskeletal": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-neurologi": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-paru": {
-    "status": "draft",
-    "rubrics": 1
-  },
-  "ipm-tht": {
-    "status": "draft",
     "rubrics": 1
   },
   "jantung": {
@@ -198,10 +150,6 @@
     "pretest": 10,
     "materi": 9,
     "simulasi": 2
-  },
-  "radiologi-intermediate": {
-    "status": "draft",
-    "rubrics": 1
   },
   "saraf-kranial": {
     "status": "draft",

@@ -21,10 +21,9 @@ test('setiap stase merujuk skill yang terdaftar, id unik per OSCE', () => {
   }
 });
 
-test('jumlah stase sesuai sumber: Fase I 14, Mini OSCE 4, KKD 1 8 + 2 istirahat', () => {
+test('jumlah stase sesuai sumber: Fase I 14, KKD 1 8 + 2 istirahat', () => {
   const k21 = curricula.find(c => c.id === 'k2021')!, k26 = curricula.find(c => c.id === 'k2026')!;
   assert.equal(numberedCount(k21.osces.find(o => o.id === 'osce-fase-1')!), 14);
-  assert.equal(numberedCount(k21.osces.find(o => o.id === 'mini-osce-4')!), 4);
   const kkd = k26.osces[0];
   assert.equal(numberedCount(kkd), 8);
   assert.equal(kkd.stations.filter(s => s.rest).length, 2);

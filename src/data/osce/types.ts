@@ -48,7 +48,7 @@ export type StationChecklistRef = {
 
 /** Skala penilaian rubrik. */
 export type ScoringFormat = {
-  id: 'checklist' | 'kts' | 'mini-osce';
+  id: 'checklist' | 'kts';
   min: number;
   max: number;
   labels?: Record<number, string>;

@@ -12,7 +12,8 @@ lalu dipakai di semua kurikulum yang memakai skill itu (mis. Paru dipakai OSCE F
   "sources": [{"title": "Slide Pemeriksaan Paru (OSCE Fase I 2024)", "url": "https://…"}],
   "pretest": [{"id": "q1", "question": "…", "options": ["…", "…", "…", "…"], "answer": 2, "explanation": "…"}],
   "materi": {
-    "topics": [{"id": "…", "title": "…", "body": "Paragraf.\n\nParagraf berikutnya.", "keyPoints": ["…"], "steps": ["…"], "redFlag": false}],
+    "topics": [{"id": "…", "title": "…", "body": "Paragraf.\n\nParagraf berikutnya.", "keyPoints": ["…"], "steps": ["…"], "redFlag": false,
+      "images": [{"src": "/materi/<skill>/<nama>.webp", "alt": "…", "caption": "…", "credit": "Foto: <sumber>, hlm. …", "width": 800, "height": 600}]}],
     "alat": ["Stetoskop", "…"]
   },
   "simulasi": [{
@@ -43,6 +44,8 @@ benar-benar dibaca saat menulis (tidak boleh mencantumkan rujukan yang tidak dib
   sesuai checklist (`steps`, satu langkah = satu tindakan yang bisa dicentang), temuan normal dan contoh abnormal
   dasar (`keyPoints`), menyampaikan hasil & edukasi, dan satu topik `redFlag: true` berisi kesalahan yang sering
   membuat nilai turun (mis. lupa membandingkan kiri–kanan, stetoskop dingin). `body` dipisah paragraf dengan `\n\n`.
+- **Gambar (opsional):** foto atau bagan dari bahan sumber disimpan di `public/materi/<skill>/` (webp, lebar ≤ 1200 px)
+  dan dicantumkan di `images` topik yang relevan, dengan `alt` yang menjelaskan isi gambar dan `credit` asal gambar.
 - **Simulasi:** 2 skenario per skill, masing-masing 6–8 langkah. Skenario 1 mengikuti alur checklist pada pasien
   dengan temuan normal; skenario 2 memuat satu temuan abnormal dasar yang perlu dikenali dan disampaikan.
   Tiap langkah 3 pilihan (boleh 2–4), tepat satu `best: true`. `scores` per aspek `komunikasi`, `urutan`,

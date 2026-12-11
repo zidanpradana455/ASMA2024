@@ -50,7 +50,7 @@ export const skills: Skill[] = [
 
   // Bagian baru Kurikulum 2026: dinilai di contoh checklist 2026 per stase; pretest, materi, dan simulasi menyusul
   {id: 'data-gathering', title: 'Data gathering (anamnesis terarah)', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
-  {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
+  {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses'},
   {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
 
   // Mini OSCE Semester 4 (Kurikulum 2021) — konten dipindah dari JStudyC pada Tahap C

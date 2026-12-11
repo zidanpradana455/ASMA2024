@@ -32,6 +32,10 @@ export function MateriView({skill, materi, scope, checklist, references}: {skill
         return <label key={id}><input type="checkbox" checked={checked.has(id)} onChange={() => toggleMateriStep(skill, id)}/><span>{s}</span></label>;
       })}</div></>}
       {!!t.keyPoints?.length && <><h3>{t.redFlag ? 'Yang sering terlewat' : 'Poin penting'}</h3><ul className="poin">{t.keyPoints.map(k => <li key={k}>{k}</li>)}</ul></>}
+      {!!t.images?.length && <><h3>Gambar</h3><div className="materi-gambar">{t.images.map(g => <figure key={g.src}>
+        <a href={g.src} target="_blank" rel="noopener noreferrer" title="Buka gambar ukuran penuh"><img src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async"/><span className="sr-only"> (buka gambar ukuran penuh di tab baru)</span></a>
+        {(g.caption || g.credit) && <figcaption>{g.caption}{g.credit && <small>{g.credit}</small>}</figcaption>}
+      </figure>)}</div></>}
       <h3>Penjelasan</h3>
       {t.body.split('\n\n').map((para, n) => <p key={n}>{para}</p>)}
       {last && references && references.length > 0 && <><h3>Sumber penulisan</h3><ul className="poin">{references.map(r => <li key={r.title}>

@@ -89,6 +89,17 @@ export type ContentStatus = 'draft' | 'reviewed';
 
 export type QuizQuestion = {id: string; question: string; options: string[]; answer: number; explanation: string};
 
+export type MateriImage = {
+  /** Path di public/, mis. /materi/<skill>/<nama>.webp */
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Asal gambar, ditampilkan kecil di bawah keterangan. */
+  credit?: string;
+  width: number;
+  height: number;
+};
+
 export type MateriTopic = {
   id: string;
   title: string;
@@ -96,6 +107,7 @@ export type MateriTopic = {
   keyPoints?: string[];
   steps?: string[];
   redFlag?: boolean;
+  images?: MateriImage[];
 };
 
 export type SimAspect = 'komunikasi' | 'urutan' | 'teknik' | 'interpretasi';

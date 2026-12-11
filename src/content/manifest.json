@@ -180,6 +180,12 @@
     "simulasi": 2,
     "rubrics": 1
   },
+  "pemeriksaan-feses": {
+    "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2
+  },
   "penjahitan-kulit": {
     "status": "draft",
     "pretest": 10,

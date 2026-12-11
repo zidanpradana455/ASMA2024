@@ -91,7 +91,7 @@ export const curricula: Curriculum[] = [
         // Urutan stase istirahat di sirkuit belum diketahui; posisinya hanya untuk tampilan.
         stations: [
           st(1, 'Komunikasi + jantung/paru', 'thorax', ['jantung', 'paru'], {newParts: ['Rapport & menjelaskan temuan'], sourceStation: 2, checklist: kkd(1, 'Komunikasi dan pemeriksaan jantung atau paru normal')}),
-          st(2, 'Data gathering + abdomen', 'thorax', ['abdomen', 'data-gathering'], {newParts: ['Anamnesis terarah dan gaya hidup'], sourceStation: 2, checklist: kkd(2, 'Komunikasi (penggalian data) dan pemeriksaan abdomen normal')}),
+          st(2, 'Data gathering + abdomen', 'thorax', ['abdomen'], {newParts: ['Anamnesis terarah dan gaya hidup'], sourceStation: 2, checklist: kkd(2, 'Komunikasi (penggalian data) dan pemeriksaan abdomen normal')}),
           st(3, 'Tanda vital + antropometri', 'anthropometry', ['tanda-vital', 'antropometri'], {newParts: ['Lingkar pinggang dan blanko antropometri'], sourceStation: 1, checklist: kkd(3, 'Tanda vital dan antropometri status gizi')}),
           st(4, 'Komunikasi + pemeriksaan feses', 'genitourinary', ['pemeriksaan-feses'], {newParts: ['Seluruh stase baru'], checklist: kkd(4, 'Komunikasi sederhana dan pemeriksaan feses rutin')}),
           {id: 'istirahat-1', no: 'R1', title: 'Stase istirahat', icon: 'rest', skills: [], rest: true},

@@ -66,7 +66,7 @@ test('sumber per skill tidak berduplikat dan mencatat angkatan', () => {
   }
   assert.ok(skillResources('jantung').some(r => r.type === 'checklist' && r.url), 'jantung punya checklist');
   assert.equal(latestChecklist('antropometri')?.years.at(-1), '2024');
-  assert.equal(skillResources('data-gathering').length, 0, 'skill baru 2026 belum punya sumber');
+  assert.equal(skillResources('radiologi-dasar').length, 0, 'skill baru 2026 belum punya sumber');
   const g = generalResources();
   assert.equal(new Set(g.map(r => r.url)).size, g.length, 'bahan lintas stase unik');
 });

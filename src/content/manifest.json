@@ -193,6 +193,12 @@
     "simulasi": 2,
     "rubrics": 1
   },
+  "radiologi-dasar": {
+    "status": "draft",
+    "pretest": 10,
+    "materi": 9,
+    "simulasi": 2
+  },
   "radiologi-intermediate": {
     "status": "draft",
     "rubrics": 1

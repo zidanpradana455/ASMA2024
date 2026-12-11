@@ -49,9 +49,8 @@ export const skills: Skill[] = [
   {id: 'lokomotor-pembalutan', title: 'Pemeriksaan lokomotor dasar, dressing & bandaging', aliases: ['Basic Locomotor Examination, Dressing, and Bandaging']},
 
   // Bagian baru Kurikulum 2026: dinilai di contoh checklist 2026 per stase; pretest, materi, dan simulasi menyusul
-  {id: 'data-gathering', title: 'Data gathering (anamnesis terarah)', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
   {id: 'pemeriksaan-feses', title: 'Pemeriksaan feses'},
-  {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar', note: 'Dinilai di contoh checklist 2026 stase ini. Pretest, materi, dan simulasi menyusul.'},
+  {id: 'radiologi-dasar', title: 'Interpretasi radiologi dasar'},
 
   // Mini OSCE Semester 4 (Kurikulum 2021) — konten dipindah dari JStudyC pada Tahap C
   {id: 'abo-blood-grouping', title: 'Pemeriksaan golongan darah ABO'},

@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {lazy, Suspense, useEffect} from 'react';
 import {Link, Route, Routes, useLocation} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
 import {Analytics} from '@vercel/analytics/react';
@@ -9,6 +9,8 @@ import {MaterialsHome, MaterialDetail} from './pages/Materials';
 import Latihan, {latihanTitle} from './pages/Latihan';
 import {materialRouteTitle} from './lib/materials';
 import {curricula, oscePath, resolvePath, sourcesPath} from './lib/osce';
+
+const Simulasi3D = lazy(() => import('./pages/Simulasi3D'));
 
 // Di HP menu atas tidak muat tiga tombol, jadi tombol JStudyC pindah ke bawah halaman.
 const jstudyc = 'https://jstudyc.vercel.app';
@@ -50,7 +52,7 @@ function NotFound() {
 function RouteEffects() {
   const {pathname, hash, state} = useLocation();
   useEffect(() => {
-    const base = pathname === '/' ? 'Latihan OSCE' : pathname.startsWith('/materi') ? materialRouteTitle(pathname) : latihanTitle(pathname) || 'Halaman tidak ditemukan';
+    const base = pathname === '/' ? 'Latihan OSCE' : pathname.startsWith('/materi') ? materialRouteTitle(pathname) : pathname.startsWith('/simulasi-3d/jantung') ? 'Simulasi 3D pemeriksaan jantung' : latihanTitle(pathname) || 'Halaman tidak ditemukan';
     document.title = `${base} — ${siteName}`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', pathname === '/'
       ? 'Latihan OSCE bareng teman: pretest, materi, simulasi, dan peer untuk tiap stase.'
@@ -78,6 +80,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/kurikulum/*" element={<Latihan/>}/>
+        <Route path="/simulasi-3d/jantung" element={<Suspense fallback={null}><Simulasi3D/></Suspense>}/>
         <Route path="/materi" element={<MaterialsHome/>}/>
         <Route path="/materi/:cohort/:phase" element={<MaterialDetail/>}/>
         <Route path="*" element={<NotFound/>}/>

@@ -31,6 +31,7 @@ npm run preview
 /kurikulum/:tahun/:osce/:stase               dashboard dengan stase itu terbuka
 /kurikulum/:tahun/:osce/:stase/:modul        pretest | materi | simulasi | peer | sumber
 /materi, /materi/:angkatan/:fase             arsip tautan asli per angkatan
+/simulasi-3d/jantung                         simulasi 3D first-person stase pemeriksaan jantung (prototipe)
 ```
 
 Di mode dev, tambahkan `?demo=1` pada halaman modul untuk mencoba komponen dengan konten contoh (`src/content/demo.ts`, tidak ikut build produksi).
@@ -64,6 +65,7 @@ public/checklist/          PDF checklist asli yang dibuka di viewer
 src/pages/Latihan.tsx      dashboard, halaman latihan, sumber
 src/pages/Home.tsx         beranda (landing page, gerakan gulir)
 src/pages/Materials.tsx    arsip per angkatan
+src/sim3d/jantung/         simulasi 3D jantung: kasus & anatomi (kasus.ts), nilai 15 item checklist (skor.ts), suara sintetis, scene (game.ts)
 docs/                      bahan konten (mis. daftar alat per stase)
 tests/                     tes data, rute, skor, dan kecocokan konten
 ```

@@ -11,6 +11,7 @@ const routes = [
   {path: 'materi/index.html', title: 'Arsip per angkatan', description: 'Tautan asli checklist, PPT, studi kasus, dan video OSCE per angkatan Kedokteran 2020–2024.'},
   ...materialPages.map(p => ({path: `${materialPath(p).slice(1)}/index.html`, title: `${p.title} · Kedokteran ${p.cohort}`, description: `Sumber belajar ${p.title} untuk Kedokteran ${p.cohort}: checklist, PPT, studi kasus, dan video.`})),
   ...latihanRoutes(),
+  {path: 'simulasi-3d/jantung/index.html', title: 'Simulasi 3D pemeriksaan jantung', description: 'Simulasi 3D first-person stase OSCE pemeriksaan jantung: anamnesis, cuci tangan, inspeksi, palpasi, perkusi, auskultasi, dan JVP.'},
   {path: '404.html', title: 'Halaman tidak ditemukan', description: 'Kembali ke beranda JoSCe untuk memilih kurikulum.'},
 ];
 

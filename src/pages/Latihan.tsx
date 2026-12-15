@@ -168,6 +168,7 @@ function ModePage({c, o, s, mode}: {c: Curriculum; o: Osce; s: Station; mode: St
       : mode === 'materi' && content?.materi ? <MateriView key={contentKey} skill={contentKey} materi={content.materi} scope={current.scope} checklist={latestChecklist(current.skill)} references={content.references}/>
       : <div className="pane isi">
         {current.scope && <p className="soft">{current.scope}</p>}
+        {mode === 'simulasi' && contentKey === 'jantung' && <p className="soft">Mau suasana ujian yang lebih nyata? Coba <Link className="text-link" to="/simulasi-3d/jantung">simulasi 3D ruang periksa</Link> (prototipe): cuci tangan, atur bed, lalu palpasi, perkusi, dan auskultasi pasien langsung.</p>}
         {mode === 'pretest' && content?.pretest?.length ? <PretestRunner skill={contentKey} questions={content.pretest}/>
           : mode === 'simulasi' && content?.simulasi?.length ? <SimulasiRunner skill={contentKey} sims={content.simulasi}/>
           : <EmptyModule title="Menyusul">

@@ -1,6 +1,7 @@
 import {useEffect} from 'react';
 import {Link, Route, Routes, useLocation} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
+import {Analytics} from '@vercel/analytics/react';
 import {Brand, siteName} from './components/Brand';
 import {Akun} from './components/Akun';
 import Home from './pages/Home';
@@ -83,5 +84,6 @@ export default function App() {
       </Routes>
     </main>
     <Footer/>
+    <Analytics />
   </>;
 }

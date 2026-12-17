@@ -1,430 +1,264 @@
-// Simulasi 3D first-person: stase OSCE pemeriksaan jantung.
-// Ruang periksa, pasien di bed, wastafel, tirai. Pemeriksaan dada dan leher dilakukan dengan mengeklik permukaan tubuh.
+// Simulasi 3D first-person: station OSCE KKD 1, pemeriksaan jantung.
+// Alur: 30 detik baca soal → bel → masuk, tanda tangan daftar hadir (10 detik) → anamnesis di meja dokter →
+// informed consent → pasien berbaring di bed sementara pemain cuci tangan dan menyiapkan alat → pemeriksaan →
+// hasil dan edukasi kembali di meja dokter. Tidak ada garis bantu anatomi: landmark dicari sendiri dengan perabaan.
 import * as THREE from 'three';
 import {
-  AREA_KATUP, BIDANG, KASUS, NAMA_BATAS, PERTANYAAN_TEMUAN, PILIHAN_EDUKASI, URUTAN_KATUP,
-  areaKatup, jarak, namaLokasi, palpasi, perkusi, puncakJvp, tinggiVertikal, tunjukVena,
-  type AreaKatup, type Batas, type Kasus, type Titik,
+  KASUS, NAMA_BATAS, PERTANYAAN_TEMUAN, PILIHAN_EDUKASI, areaKatup, jarak, palpasi, perkusi, puncakJvp, rabaan, tinggiVertikal, tunjukVena,
+  type AreaKatup, type Batas, type Kasus, type Titik, type Ucapan,
 } from './kasus';
+import {keCm, keDunia, muatManusia, poseBaring, poseDuduk, posePenguji, tolehKepala, type Manusia} from './manusia';
+import {BED, KURSI, RUANG, TEMPAT, aturSketsel, bangunRuang} from './ruang';
 import {nilai, rekamanBaru, type Rekaman, type Tahap} from './skor';
 import {Suara} from './suara';
-import {teksturDada, teksturLantai, teksturPoster} from './tekstur';
+import {gambarTtd} from './tekstur';
 
-const MENIT = 15;
+const MENIT = 10;
+const BACA_DETIK = 30;
+const TTD_DETIK = 10;
 const DENGAR_DETIK = 2.5;
-type Tampilan = 'ruang' | 'dada' | 'leher';
-type Alat = 'palpasi' | 'perkusi' | 'stetoskop' | 'batas' | 'vena' | 'jvp';
+const ASET = '/sim3d/jantung';
+type Alat = 'lihat' | 'raba' | 'ketuk' | 'stetoskop' | 'spidol' | 'penggaris';
+const NAMA_ALAT: Record<Alat, string> = {lihat: 'Lihat', raba: 'Raba', ketuk: 'Ketuk', stetoskop: 'Stetoskop', spidol: 'Spidol', penggaris: 'Penggaris'};
+type Fase = 'baca' | 'masuk' | 'ttd' | 'station' | 'selesai';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]!);
 const mmss = (d: number) => `${Math.floor(d / 60)}:${String(Math.floor(d % 60)).padStart(2, '0')}`;
 const geraKurang = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tunggu = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
 export type OpsiSimulasi = {onKeluar?: () => void};
 
-/** Memasang simulasi di dalam elemen. Mengembalikan fungsi pembersih. */
 export function mulaiSimulasi(akar: HTMLElement, opsi: OpsiSimulasi = {}): () => void {
   akar.classList.add('s3');
   akar.innerHTML = `
     <div class="s3-kanvas"></div>
-    <div class="s3-atas">
-      <button class="s3-tombol s3-keluar" type="button">Keluar</button>
-      <div class="s3-judul"><b>Pemeriksaan jantung</b><span class="s3-sub"></span></div>
-      <button class="s3-tombol s3-ceklis-buka" type="button" hidden>Checklist</button>
-      <div class="s3-waktu" hidden>15:00</div>
-      <button class="s3-tombol utama s3-selesai" type="button" hidden>Selesai</button>
+    <div class="s3-hud">
+      <div class="s3-jam" hidden></div>
+      <div class="s3-tujuan" hidden></div>
+      <button class="s3-jeda" type="button" aria-label="Jeda" hidden><i></i><i></i></button>
     </div>
-    <aside class="s3-ceklis" hidden></aside>
-    <div class="s3-gelembung" hidden></div>
     <div class="s3-label" hidden></div>
-    <aside class="s3-panel" hidden></aside>
-    <div class="s3-bawah">
-      <div class="s3-info" hidden></div>
-      <div class="s3-karotis" hidden><i></i><span>Denyut karotis</span></div>
-      <div class="s3-alat" hidden></div>
-    </div>
-    <p class="s3-petunjuk" hidden></p>
+    <div class="s3-rasa" role="status" aria-live="polite" hidden></div>
+    <div class="s3-sub" aria-live="polite" hidden></div>
+    <div class="s3-pilihan" hidden></div>
+    <div class="s3-bawah"><div class="s3-aksi" hidden></div><div class="s3-hotbar" hidden></div></div>
     <div class="s3-toast" role="status" aria-live="polite"></div>
+    <div class="s3-gelap"></div>
     <div class="s3-layar"></div>`;
   const $ = <T extends HTMLElement>(s: string) => akar.querySelector(s) as T;
   const ui = {
-    kanvas: $<HTMLDivElement>('.s3-kanvas'), sub: $<HTMLSpanElement>('.s3-sub'), waktu: $<HTMLDivElement>('.s3-waktu'),
-    selesai: $<HTMLButtonElement>('.s3-selesai'), keluar: $<HTMLButtonElement>('.s3-keluar'), ceklisBuka: $<HTMLButtonElement>('.s3-ceklis-buka'),
-    ceklis: $<HTMLElement>('.s3-ceklis'), gelembung: $<HTMLDivElement>('.s3-gelembung'), label: $<HTMLDivElement>('.s3-label'),
-    panel: $<HTMLElement>('.s3-panel'), info: $<HTMLDivElement>('.s3-info'), karotis: $<HTMLDivElement>('.s3-karotis'),
-    alat: $<HTMLDivElement>('.s3-alat'), petunjuk: $<HTMLParagraphElement>('.s3-petunjuk'), toast: $<HTMLDivElement>('.s3-toast'), layar: $<HTMLDivElement>('.s3-layar'),
+    kanvas: $<HTMLDivElement>('.s3-kanvas'), jam: $<HTMLDivElement>('.s3-jam'), tujuan: $<HTMLDivElement>('.s3-tujuan'), jeda: $<HTMLButtonElement>('.s3-jeda'),
+    label: $<HTMLDivElement>('.s3-label'), rasa: $<HTMLDivElement>('.s3-rasa'), sub: $<HTMLDivElement>('.s3-sub'), pilihan: $<HTMLDivElement>('.s3-pilihan'),
+    aksi: $<HTMLDivElement>('.s3-aksi'), hotbar: $<HTMLDivElement>('.s3-hotbar'), toast: $<HTMLDivElement>('.s3-toast'), gelap: $<HTMLDivElement>('.s3-gelap'), layar: $<HTMLDivElement>('.s3-layar'),
   };
 
   let sesi: {hentikan: () => void} | null = null;
-  let pilihanKasus = KASUS[0].id, pilihanBelajar = true;
-
+  let pilihanKasus = KASUS[0].id, latihan = true;
   const keluar = () => { if (opsi.onKeluar) opsi.onKeluar(); else menu(); };
-  ui.keluar.addEventListener('click', keluar);
-  ui.ceklisBuka.addEventListener('click', () => { ui.ceklis.hidden = !ui.ceklis.hidden; });
 
   function menu() {
     sesi?.hentikan(); sesi = null;
-    for (const e of [ui.waktu, ui.selesai, ui.ceklisBuka, ui.ceklis, ui.panel, ui.info, ui.alat, ui.karotis, ui.gelembung, ui.petunjuk]) e.hidden = true;
-    ui.sub.textContent = 'Simulasi 3D';
+    for (const e of [ui.jam, ui.tujuan, ui.jeda, ui.pilihan, ui.aksi, ui.hotbar, ui.sub, ui.rasa]) e.hidden = true;
     ui.layar.innerHTML = `<div class="s3-kartu s3-mulai">
-      <h1>Stase pemeriksaan jantung</h1>
-      <p>Masuk ke ruang periksa sebagai dokter. Lakukan anamnesis singkat, cuci tangan, minta izin, lalu periksa jantung dan JVP pasien seperti di OSCE. Di akhir kamu mendapat nilai per item checklist.</p>
-      <fieldset><legend>Kasus</legend>${KASUS.map(k => `<label class="s3-pilih"><input type="radio" name="kasus" value="${k.id}" ${k.id === pilihanKasus ? 'checked' : ''}><span><b>${esc(k.judul)}</b><small>${esc(k.pasien)}, ${k.usia} tahun</small></span></label>`).join('')}</fieldset>
+      <p class="s3-eyebrow">OSCE KKD 1 · simulasi 3D</p>
+      <h1>Station pemeriksaan jantung</h1>
+      <p>Baca soal 30 detik, masuk dan tanda tangan, lalu kerjakan station dalam ${MENIT} menit seperti ujian sungguhan. Tidak ada garis bantu: temukan sela iga dan landmark dengan perabaanmu sendiri.</p>
+      <fieldset><legend>Pasien</legend>${KASUS.map(k => `<label class="s3-pilih"><input type="radio" name="kasus" value="${k.id}" ${k.id === pilihanKasus ? 'checked' : ''}><span><b>${esc(k.pasien)}, ${k.usia} tahun</b><small>${esc(k.judul)}</small></span></label>`).join('')}</fieldset>
       <fieldset><legend>Mode</legend>
-        <label class="s3-pilih"><input type="radio" name="mode" value="belajar" ${pilihanBelajar ? 'checked' : ''}><span><b>Belajar</b><small>Garis bantu, penjelasan temuan, dan checklist berjalan</small></span></label>
-        <label class="s3-pilih"><input type="radio" name="mode" value="ujian" ${pilihanBelajar ? '' : 'checked'}><span><b>Ujian</b><small>Tanpa bantuan, waktu ${MENIT} menit</small></span></label>
+        <label class="s3-pilih"><input type="radio" name="mode" value="latihan" ${latihan ? 'checked' : ''}><span><b>Latihan</b><small>Ada petunjuk langkah berikutnya dan teguran bila keliru</small></span></label>
+        <label class="s3-pilih"><input type="radio" name="mode" value="ujian" ${latihan ? '' : 'checked'}><span><b>Ujian</b><small>Tanpa petunjuk sama sekali</small></span></label>
       </fieldset>
-      <ul class="s3-cara"><li>Seret layar untuk melihat sekeliling. Di laptop, W A S D atau tombol panah untuk berjalan.</li><li>Klik pasien, wastafel, tirai, atau pengatur bed untuk berinteraksi.</li><li>Pakai headphone supaya bunyi jantung dan perkusi terdengar jelas.</li></ul>
-      <button class="s3-tombol utama besar" type="button" data-mulai>Masuk ruang periksa</button>
-      <p class="s3-kecil">Prototipe latihan. Gambaran stase sebelum praktik, bukan pengganti latihan dengan manekin, pasien simulasi, atau checklist resmi.</p>
+      <p class="s3-kecil">Seret untuk melihat sekeliling, klik benda atau orang untuk berinteraksi, W A S D untuk berjalan. Pakai headphone.</p>
+      <div class="s3-tombol-baris"><button class="s3-tombol" type="button" data-keluar>Keluar</button><button class="s3-tombol utama besar" type="button" data-mulai>Mulai</button></div>
+      <p class="s3-kecil">Model manusia dari MakeHuman (CC0). Suara dibuat dengan ElevenLabs. Prototipe latihan: gambaran station, bukan pengganti praktik dengan manekin atau pasien simulasi.</p>
     </div>`;
     ui.layar.hidden = false;
+    ui.layar.querySelector('[data-keluar]')!.addEventListener('click', keluar);
     ui.layar.querySelector<HTMLButtonElement>('[data-mulai]')!.addEventListener('click', () => {
-      pilihanKasus = (ui.layar.querySelector<HTMLInputElement>('input[name=kasus]:checked')?.value) || KASUS[0].id;
-      pilihanBelajar = ui.layar.querySelector<HTMLInputElement>('input[name=mode]:checked')?.value !== 'ujian';
-      mainkan(KASUS.find(k => k.id === pilihanKasus) || KASUS[0], pilihanBelajar);
+      pilihanKasus = ui.layar.querySelector<HTMLInputElement>('input[name=kasus]:checked')?.value || KASUS[0].id;
+      latihan = ui.layar.querySelector<HTMLInputElement>('input[name=mode]:checked')?.value !== 'ujian';
+      mainkan(KASUS.find(k => k.id === pilihanKasus) || KASUS[0]);
     });
   }
-
-  function mainkan(kasus: Kasus, belajar: boolean) {
+  function mainkan(kasus: Kasus) {
     sesi?.hentikan();
     ui.layar.innerHTML = ''; ui.layar.hidden = true;
-    sesi = buatSesi(kasus, belajar);
+    sesi = buatSesi(kasus);
   }
 
-  // ---------------------------------------------------------------------------------------------
-  function buatSesi(kasus: Kasus, belajar: boolean) {
+  // =============================================================================================
+  function buatSesi(kasus: Kasus) {
     const rek: Rekaman = rekamanBaru();
     const suara = new Suara(kasus.nadi);
     suara.mulai();
     const pembersih: (() => void)[] = [];
-    const on = <K extends keyof HTMLElementEventMap>(t: EventTarget, ev: K | string, fn: (e: any) => void, o?: AddEventListenerOptions) => {
+    const on = (t: EventTarget, ev: string, fn: (e: any) => void, o?: AddEventListenerOptions) => { // eslint-disable-line @typescript-eslint/no-explicit-any
       t.addEventListener(ev, fn, o); pembersih.push(() => t.removeEventListener(ev, fn, o));
     };
+    let hidup = true;
 
-    ui.sub.textContent = `${kasus.pasien}, ${kasus.usia} th · ${belajar ? 'mode belajar' : 'mode ujian'}`;
-    ui.waktu.hidden = false; ui.selesai.hidden = false;
-    ui.ceklisBuka.hidden = !belajar; ui.ceklis.hidden = !belajar || innerWidth < 900;
-    ui.petunjuk.hidden = false;
-    ui.petunjuk.textContent = 'Seret untuk melihat · klik pasien untuk mulai';
-
-    // ---------- keadaan ----------
-    let sudut = 90, sudutTampil = 90; // sandaran bed (derajat)
-    let tirai = false, tiraiTampil = 0;
-    let baju = true, selimut = false, menoleh = false, toleh = 0;
+    // ---------------- keadaan ----------------
+    let fase: Fase = 'baca';
+    let mulaiStation = 0, jedaMulai = 0, totalJeda = 0, peringatan3 = false;
+    const pasienSt = {tempat: 'kursi' as 'kursi' | 'bed', baju: true, sudut: 0, sudutTampil: 0, toleh: 0, tolehTarget: 0};
+    let sketselF = 0, sketselTutup = false, selimut = false;
     let tanganBersih = false, pernahSentuh = false;
-    let tampilan: Tampilan = 'ruang';
-    let alat: Alat = 'palpasi', batasAktif: Batas = 'kanan';
-    let hangat = false, bell = false, karotis = false;
-    let stet: {p: Titik; area?: AreaKatup; mulai: number; karotis: boolean; dikredit: boolean} | null = null;
-    let salahVena = 0;
-    let selesai = false;
-    const mulaiWaktu = performance.now();
-    let peringatan3 = false;
-    const sudah = new Set<string>();
+    const alatDipegang = new Set<Alat>(['lihat', 'raba', 'ketuk']);
+    let alat: Alat = 'raba', batasAktif: Batas = 'kanan';
+    let hangat = false, karotis = false;
+    let stet: {p: Titik; area?: AreaKatup; mulai: number; dikredit: boolean} | null = null;
+    let salahVena = 0, sibuk = false, kagetSudah = false;
+    let posisi: keyof typeof TEMPAT | 'bebas' = 'luar';
+    let duduk = false;
+    let mode: 'ruang' | 'periksa' = 'ruang';
 
-    const catat = (id: string) => { if (!rek.aksiPertama) rek.aksiPertama = id; sudah.add(id); };
-    const tahap = (t: Tahap) => { if (!rek.tahap.includes(t)) rek.tahap.push(t); if (sudut > 45) rek.dadaSudutSalah = true; };
+    const catat = (id: string) => { if (!rek.aksiPertama) rek.aksiPertama = id; };
+    const tahap = (t: Tahap) => { if (!rek.tahap.includes(t)) rek.tahap.push(t); if (pasienSt.sudut > 45) rek.dadaSudutSalah = true; };
 
-    // ---------- tampilan teks ----------
-    let tToast = 0;
-    const toast = (teks: string, jenis: 'info' | 'saran' | 'baik' = 'info') => {
-      ui.toast.textContent = teks; ui.toast.className = `s3-toast tampil ${jenis}`;
-      clearTimeout(tToast); tToast = window.setTimeout(() => { ui.toast.className = 's3-toast'; }, 3600);
+    // ---------------- teks di layar ----------------
+    let tToast = 0, tRasa = 0;
+    const toast = (teks: string) => {
+      if (!latihan) return;
+      ui.toast.textContent = teks; ui.toast.className = 's3-toast tampil';
+      clearTimeout(tToast); tToast = window.setTimeout(() => { ui.toast.className = 's3-toast'; }, 4200);
     };
-    const saran = (teks: string) => { if (belajar) toast(teks, 'saran'); };
-    let tGelembung = 0;
-    const bicara = (dokter: string | null, pasien: string | null) => {
-      ui.gelembung.innerHTML = `${dokter ? `<p class="dokter"><b>Kamu</b>${esc(dokter)}</p>` : ''}${pasien ? `<p><b>${esc(kasus.pasien)}</b>${esc(pasien)}</p>` : ''}`;
-      ui.gelembung.hidden = false;
-      clearTimeout(tGelembung); tGelembung = window.setTimeout(() => { ui.gelembung.hidden = true; }, 6500);
+    const rasa = (teks: string, lama = 4200) => {
+      ui.rasa.textContent = teks; ui.rasa.hidden = false;
+      clearTimeout(tRasa); tRasa = window.setTimeout(() => { ui.rasa.hidden = true; }, lama);
     };
-    const info = (html: string) => { ui.info.innerHTML = html; ui.info.hidden = !html; };
+    const tujuan = (teks: string) => { ui.tujuan.textContent = teks; ui.tujuan.hidden = !latihan || !teks; };
 
-    // ---------- three.js ----------
+    // suara rekaman + subtitle
+    let audioAktif: HTMLAudioElement | null = null;
+    const ucap = (siapa: string, teks: string, berkas?: string) => new Promise<void>(selesai => {
+      if (!hidup) { selesai(); return; }
+      ui.sub.innerHTML = `<b>${esc(siapa)}</b> ${esc(teks)}`; ui.sub.hidden = false;
+      const lamaBaca = Math.max(1400, teks.length * 62);
+      let beres = false;
+      const akhiri = () => { if (beres) return; beres = true; audioAktif = null; setTimeout(() => { if (ui.sub.innerHTML.includes(esc(teks))) ui.sub.hidden = true; }, 900); selesai(); };
+      if (!berkas) { setTimeout(akhiri, lamaBaca); return; }
+      const a = new Audio(`${ASET}/suara/${berkas}.mp3`);
+      audioAktif?.pause(); audioAktif = a;
+      a.onended = akhiri; a.onerror = () => setTimeout(akhiri, lamaBaca);
+      a.onloadedmetadata = () => { if (isFinite(a.duration)) setTimeout(akhiri, a.duration * 1000 + 700); }; // pengaman bila 'ended' tidak datang
+      a.play().catch(() => setTimeout(akhiri, lamaBaca));
+      setTimeout(akhiri, lamaBaca + 9000);
+    });
+    const kataDokter = (teks: string) => ucap('Kamu', teks).then(() => tunggu(150));
+    const kataPasien = (u: Ucapan) => ucap(kasus.pasien, kasus.dialog[u], `${kasus.suara}_${u}`);
+    const kataPenguji = (teks: string, berkas: string) => ucap('Penguji', teks, berkas);
+
+    // ---------------- three.js ----------------
     const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'});
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     ui.kanvas.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#dfe7e1');
-    const camera = new THREE.PerspectiveCamera(60, 1, 0.02, 30);
+    scene.background = new THREE.Color('#dfe3e0');
+    const camera = new THREE.PerspectiveCamera(62, 1, 0.03, 40);
     camera.rotation.order = 'YXZ';
 
-    const bahan = (warna: string, kasar = 0.8, logam = 0) => new THREE.MeshStandardMaterial({color: warna, roughness: kasar, metalness: logam});
-    const kotak = (w: number, h: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0, induk: THREE.Object3D = scene) => {
-      const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); k.position.set(x, y, z); k.castShadow = k.receiveShadow = true; induk.add(k); return k;
-    };
-    const bola = (r: number, m: THREE.Material, x = 0, y = 0, z = 0, induk: THREE.Object3D = scene) => {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), m); b.position.set(x, y, z); b.castShadow = true; induk.add(b); return b;
-    };
-    const interaktif: THREE.Object3D[] = [];
-    const tandai = (o: THREE.Object3D, aksi: string, nama: string) => { o.traverse(c => { c.userData.aksi = aksi; c.userData.nama = nama; }); interaktif.push(o); };
+    const soalTeks = `${kasus.soal}\nWaktu ${MENIT} menit.`;
+    const ruang = bangunRuang(scene, {judul: `Station 6 · ${kasus.judul}`, isi: soalTeks});
+    aturSketsel(ruang.sketsel, 0);
 
-    // cahaya
-    scene.add(new THREE.HemisphereLight('#ffffff', '#b7c4ba', 1.25));
-    const matahari = new THREE.DirectionalLight('#fff3e0', 2.1);
-    matahari.position.set(-1.2, 3.4, -2.6); matahari.target.position.set(-0.3, 0.8, 0.2);
-    matahari.castShadow = true; matahari.shadow.mapSize.set(2048, 2048);
-    Object.assign(matahari.shadow.camera, {left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 0.5, far: 9});
-    matahari.shadow.bias = -0.0004; matahari.shadow.normalBias = 0.02;
-    scene.add(matahari, matahari.target);
-    const lampuPeriksa = new THREE.SpotLight('#ffffff', 7, 4, 0.55, 0.6, 1.4);
-    lampuPeriksa.position.set(-0.3, 2.6, -1.1); lampuPeriksa.target.position.set(-0.45, 0.9, 0);
-    scene.add(lampuPeriksa, lampuPeriksa.target);
+    let pasien: Manusia | null = null, penguji: Manusia | null = null;
+    // badan sederhana tak terlihat untuk klik dan hover pada orang (raycast model berkulit terlalu berat untuk tiap gerakan tetikus)
+    const bahanProksi = new THREE.MeshBasicMaterial({visible: false});
+    const proksiPasien = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.3, 0.5), bahanProksi);
+    const proksiPenguji = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.3, 0.5), bahanProksi);
+    proksiPasien.userData = {aksi: 'pasien', nama: kasus.pasien}; proksiPenguji.userData = {aksi: 'penguji', nama: 'Penguji'};
+    scene.add(proksiPasien, proksiPenguji);
+    const siap = Promise.all([muatManusia(`${ASET}/pasien.glb`, 'pasien'), muatManusia(`${ASET}/penguji.glb`, 'penguji')]).then(([p, g]) => {
+      if (!hidup) { p.buang(); g.buang(); return; }
+      pasien = p; penguji = g;
+      scene.add(p.akar, g.akar);
+      posePenguji(g, KURSI.penguji.pos, KURSI.penguji.yaw);
+      ruang.interaktif.push(proksiPasien, proksiPenguji);
+      proksiPenguji.position.copy(KURSI.penguji.pos).add(new THREE.Vector3(0, 0.35, 0));
+      p.seragam.ictus.value.set(kasus.ictus.x / 100, p.landmark.jugularis.y - kasus.ictus.y / 100, 0);
+      terapkanPasien();
+    }).catch(() => { if (hidup) rasa('Model 3D gagal dimuat. Muat ulang halaman.', 60000); });
 
-    // ruangan
-    const lantaiTex = new THREE.CanvasTexture(teksturLantai());
-    lantaiTex.wrapS = lantaiTex.wrapT = THREE.RepeatWrapping; lantaiTex.repeat.set(5, 4.5); lantaiTex.colorSpace = THREE.SRGBColorSpace;
-    const lantai = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.6), new THREE.MeshStandardMaterial({map: lantaiTex, roughness: 0.55}));
-    lantai.rotation.x = -Math.PI / 2; lantai.position.z = 0.1; lantai.receiveShadow = true; scene.add(lantai);
-    const dinding = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.8, 4.6), new THREE.MeshStandardMaterial({color: '#f4f6f2', roughness: 0.95, side: THREE.BackSide}));
-    dinding.position.set(0, 1.4, 0.1); dinding.receiveShadow = true; scene.add(dinding);
-    const lis = bahan('#d3e3d8', 0.9);
-    kotak(5.18, 0.9, 0.02, lis, 0, 0.45, -2.19); kotak(5.18, 0.9, 0.02, lis, 0, 0.45, 2.39);
-    kotak(0.02, 0.9, 4.58, lis, -2.59, 0.45, 0.1); kotak(0.02, 0.9, 4.58, lis, 2.59, 0.45, 0.1);
-    // jendela
-    const langit = document.createElement('canvas'); langit.width = 8; langit.height = 64;
-    { const g = langit.getContext('2d')!; const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#9fc9e6'); gr.addColorStop(0.7, '#dcecf3'); gr.addColorStop(1, '#cfe3c9'); g.fillStyle = gr; g.fillRect(0, 0, 8, 64); }
-    const langitTex = new THREE.CanvasTexture(langit); langitTex.colorSpace = THREE.SRGBColorSpace;
-    const kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.05), new THREE.MeshBasicMaterial({map: langitTex}));
-    kaca.position.set(-0.5, 1.65, -2.185); scene.add(kaca);
-    const bingkai = bahan('#ffffff', 0.5);
-    kotak(1.62, 0.06, 0.06, bingkai, -0.5, 2.2, -2.17); kotak(1.62, 0.06, 0.06, bingkai, -0.5, 1.1, -2.17);
-    kotak(0.06, 1.12, 0.06, bingkai, -1.28, 1.65, -2.17); kotak(0.06, 1.12, 0.06, bingkai, 0.28, 1.65, -2.17); kotak(0.04, 1.1, 0.05, bingkai, -0.5, 1.65, -2.17);
-    // pintu
-    kotak(0.05, 2.05, 0.95, bahan('#b9cfc2', 0.7), 2.575, 1.025, 1.55);
-    kotak(0.06, 0.03, 0.16, bahan('#8a948f', 0.3, 0.8), 2.53, 1.0, 1.2);
-    // lampu plafon
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.5), new THREE.MeshBasicMaterial({color: '#ffffff'}));
-    panel.rotation.x = Math.PI / 2; panel.position.set(-0.2, 2.79, 0.1); scene.add(panel);
-    // lemari dan jam
-    kotak(0.55, 0.9, 0.45, bahan('#e6ece8', 0.7), -1.95, 0.45, -1.6);
-    kotak(0.5, 0.02, 0.4, bahan('#cfdcd4', 0.6), -1.95, 0.91, -1.6);
-    const jam = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 40), bahan('#ffffff', 0.4));
-    jam.rotation.x = Math.PI / 2; jam.position.set(1.1, 2.15, -2.17); scene.add(jam);
-    kotak(0.01, 0.1, 0.01, bahan('#17211C'), 1.1, 2.18, -2.15); kotak(0.07, 0.01, 0.01, bahan('#17211C'), 1.13, 2.15, -2.15);
-
-    // wastafel dengan poster cuci tangan
-    const wastafel = new THREE.Group(); scene.add(wastafel);
-    kotak(0.66, 0.84, 0.46, bahan('#e9eeeb', 0.6), -1.45, 0.42, 2.15, wastafel);
-    kotak(0.5, 0.07, 0.36, bahan('#ffffff', 0.25), -1.45, 0.875, 2.13, wastafel);
-    kotak(0.4, 0.02, 0.26, bahan('#dfe7ea', 0.2), -1.45, 0.905, 2.12, wastafel);
-    kotak(0.03, 0.2, 0.03, bahan('#c6ccd0', 0.2, 0.9), -1.45, 1.0, 2.3, wastafel);
-    kotak(0.03, 0.03, 0.12, bahan('#c6ccd0', 0.2, 0.9), -1.45, 1.09, 2.25, wastafel);
-    kotak(0.07, 0.14, 0.07, bahan('#7fb69a', 0.4), -1.22, 0.98, 2.26, wastafel);
-    const posterTex = new THREE.CanvasTexture(teksturPoster()); posterTex.colorSpace = THREE.SRGBColorSpace;
-    const poster = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.63), new THREE.MeshStandardMaterial({map: posterTex, roughness: 0.8}));
-    poster.position.set(-1.45, 1.55, 2.385); poster.rotation.y = Math.PI; wastafel.add(poster);
-    tandai(wastafel, 'wastafel', 'Wastafel: cuci tangan');
-
-    // troli alat
-    kotak(0.5, 0.02, 0.36, bahan('#cfd8d3', 0.3, 0.6), 1.1, 0.8, 1.2);
-    for (const [x, z] of [[0.88, 1.05], [1.32, 1.05], [0.88, 1.35], [1.32, 1.35]]) kotak(0.02, 0.8, 0.02, bahan('#aab3ae', 0.3, 0.7), x, 0.4, z);
-    const selangStet = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.008, 8, 40), bahan('#21302a', 0.6));
-    selangStet.rotation.x = Math.PI / 2; selangStet.position.set(1.05, 0.82, 1.2); scene.add(selangStet);
-
-    // tirai
-    const tiraiGeo = new THREE.PlaneGeometry(2.9, 2.05, 60, 1);
-    { const p = tiraiGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 22) * 0.04); tiraiGeo.computeVertexNormals(); }
-    const tiraiMesh = new THREE.Mesh(tiraiGeo, new THREE.MeshStandardMaterial({color: '#a7cbb8', roughness: 0.95, side: THREE.DoubleSide}));
-    tiraiMesh.rotation.y = Math.PI / 2; tiraiMesh.castShadow = true;
-    const tiraiGrup = new THREE.Group(); tiraiGrup.add(tiraiMesh); tiraiGrup.position.set(1.55, 1.3, -1.05); scene.add(tiraiGrup);
-    tiraiMesh.position.z = 1.45; // pusat relatif terhadap rel
-    kotak(0.03, 0.03, 3.1, bahan('#c6ccd0', 0.3, 0.8), 1.55, 2.36, 0.4);
-    tandai(tiraiGrup, 'tirai', 'Tirai');
-
-    // bed
-    const bed = new THREE.Group(); scene.add(bed);
-    const putih = bahan('#eef1ef', 0.45), kasur = bahan('#8fb9a3', 0.85), besi = bahan('#b3bcb7', 0.3, 0.7);
-    kotak(2.02, 0.1, 0.9, putih, -0.04, 0.52, 0, bed);
-    for (const [x, z] of [[-0.98, -0.38], [0.9, -0.38], [-0.98, 0.38], [0.9, 0.38]]) {
-      kotak(0.05, 0.5, 0.05, besi, x, 0.25, z, bed); bola(0.035, bahan('#2c3430'), x, 0.035, z, bed);
+    function terapkanPasien() {
+      const p = pasien; if (!p) return;
+      if (pasienSt.tempat === 'kursi') {
+        poseDuduk(p, KURSI.pasien.pos, KURSI.pasien.yaw);
+        tolehKepala(p, duduk ? -32 : -10, 4);
+        p.segarkan();
+      } else {
+        poseBaring(p, BED, pasienSt.sudutTampil, pasienSt.toleh);
+      }
+      const baju = p.mesh('baju'), tertutup = p.mesh('tubuh_tertutup');
+      if (baju) baju.visible = pasienSt.baju;
+      if (tertutup) tertutup.visible = !pasienSt.baju;
+      if (pasienSt.tempat === 'kursi') { proksiPasien.position.copy(KURSI.pasien.pos).add(new THREE.Vector3(0, 0.35, 0)); proksiPasien.scale.set(1, 1, 1); proksiPasien.rotation.set(0, 0, 0); }
+      else { proksiPasien.position.set(BED.xEngsel - 0.05, BED.yKasur + 0.12, BED.z); proksiPasien.scale.set(1, 0.2, 1); proksiPasien.rotation.set(0, 0, Math.PI / 2); proksiPasien.scale.set(1.25, 0.9, 0.9); }
+      ruang.selimutNaik.visible = selimut && pasienSt.tempat === 'bed';
+      ruang.selimutLipat.visible = !ruang.selimutNaik.visible;
     }
-    kotak(1.0, 0.12, 0.88, kasur, 0.46, 0.63, 0, bed);
-    kotak(0.04, 0.32, 0.86, putih, 0.98, 0.72, 0, bed);
-    const sandaran = new THREE.Group(); sandaran.position.set(-0.04, 0.63, 0); bed.add(sandaran);
-    kotak(1.0, 0.12, 0.88, kasur, -0.5, 0, 0, sandaran);
-    kotak(0.04, 0.36, 0.86, putih, -1.02, 0.08, 0, sandaran);
-    const bantal = kotak(0.3, 0.08, 0.52, bahan('#ffffff', 0.9), -0.84, 0.095, 0, sandaran);
-    bantal.scale.set(1, 1, 1);
-    const pengatur = new THREE.Group(); scene.add(pengatur);
-    kotak(0.14, 0.2, 0.04, bahan('#2f3b35', 0.4), 0.32, 0.8, 0.5, pengatur);
-    bola(0.02, bahan('#3fae78', 0.3), 0.32, 0.84, 0.525, pengatur); bola(0.02, bahan('#e0e6e2', 0.3), 0.32, 0.77, 0.525, pengatur);
-    kotak(0.9, 0.03, 0.03, besi, 0.35, 0.86, 0.47, bed);
-    tandai(pengatur, 'bed', 'Pengatur sandaran bed');
 
-    // ---------- pasien ----------
-    const Y0 = 0.06; // permukaan sandaran (lokal)
-    const XN = -0.56; // incisura jugularis (lokal x)
-    const TORSO = {cy: Y0 + 0.105, a: 0.19, b: 0.105};
-    const LEHER = {cy: Y0 + 0.1, r: 0.058};
-    const kulitBahan = bahan('#b47a55', 0.7);
-    const bajuBahan = bahan('#3f6e96', 0.9);
-    const pasien = new THREE.Group(); sandaran.add(pasien);
-    const badan = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), kulitBahan);
-    badan.rotation.z = Math.PI / 2; badan.scale.set(TORSO.b, 0.58, TORSO.a); badan.position.set(-0.29, TORSO.cy, 0); badan.castShadow = true; pasien.add(badan);
-    for (const s of [-1, 1]) { const b = bola(1, kulitBahan, -0.535, TORSO.cy, s * 0.16, pasien); b.scale.set(0.07, 0.085, 0.08); }
-    const leher = new THREE.Mesh(new THREE.CylinderGeometry(LEHER.r - 0.003, LEHER.r - 0.003, 0.17, 32), kulitBahan);
-    leher.rotation.z = Math.PI / 2; leher.position.set(XN - 0.075, LEHER.cy, 0); pasien.add(leher);
-    // kepala
-    const kepala = new THREE.Group(); kepala.position.set(XN - 0.235, Y0 + 0.11, 0); pasien.add(kepala);
-    const tengkorak = bola(0.105, kulitBahan, 0, 0, 0, kepala); tengkorak.scale.set(1.1, 1, 0.92);
-    const rambut = bola(0.108, bahan('#1f1a17', 0.95), -0.018, -0.014, 0, kepala); rambut.scale.set(1.1, 0.98, 0.95);
-    const gelap = bahan('#2a1d16', 0.6);
-    for (const s of [-1, 1]) {
-      const m = kotak(0.004, 0.002, 0.018, gelap, 0.012, 0.099, s * 0.034, kepala); m.castShadow = false; // mata (terpejam santai)
-      kotak(0.005, 0.003, 0.024, bahan('#241812', 0.9), -0.008, 0.1, s * 0.035, kepala); // alis
-      const t = bola(1, kulitBahan, 0.01, 0.0, s * 0.098, kepala); t.scale.set(0.03, 0.022, 0.012); // telinga
-    }
-    const hidung = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.03, 12), kulitBahan); hidung.position.set(0.038, 0.112, 0); kepala.add(hidung);
-    kotak(0.006, 0.004, 0.034, bahan('#7a3f33', 0.6), 0.072, 0.093, 0, kepala);
-    // lengan
-    for (const s of [-1, 1]) {
-      const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.5, 8, 16), kulitBahan);
-      l.rotation.z = Math.PI / 2; l.position.set(-0.24, Y0 + 0.05, s * 0.255); l.castShadow = true; pasien.add(l);
-    }
-    // baju
-    const bajuGrup = new THREE.Group(); pasien.add(bajuGrup);
-    const bajuBadan = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), bajuBahan);
-    bajuBadan.rotation.z = Math.PI / 2; bajuBadan.scale.set(TORSO.b + 0.012, 0.6, TORSO.a + 0.012); bajuBadan.position.set(-0.285, TORSO.cy, 0); bajuBadan.castShadow = true; bajuGrup.add(bajuBadan);
-    for (const s of [-1, 1]) {
-      const b = bola(1, bajuBahan, -0.535, TORSO.cy, s * 0.16, bajuGrup); b.scale.set(0.08, 0.095, 0.09);
-      const lengan = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.17, 20), bajuBahan);
-      lengan.rotation.z = Math.PI / 2; lengan.position.set(-0.45, Y0 + 0.05, s * 0.255); bajuGrup.add(lengan);
-    }
-    kotak(0.56, 0.004, 0.012, bahan('#f2f2ee', 0.6), -0.3, TORSO.cy + TORSO.b + 0.013, 0, bajuGrup);
-    // tubuh bawah (tidak ikut sandaran)
-    const celana = bahan('#3b4048', 0.9);
-    const panggul = bola(1, celana, 0.02, 0.73, 0, bed); panggul.scale.set(0.14, 0.1, 0.2);
-    for (const s of [-1, 1]) {
-      const k = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.72, 8, 16), celana);
-      k.rotation.z = Math.PI / 2; k.position.set(0.45, 0.76, s * 0.1); k.castShadow = true; bed.add(k);
-      kotak(0.06, 0.1, 0.08, kulitBahan, 0.88, 0.8, s * 0.1, bed);
-    }
-    const selimutBahan = bahan('#cfe0ea', 0.95);
-    const selimutLipat = kotak(0.22, 0.07, 0.94, selimutBahan, 0.84, 0.86, 0, bed);
-    const selimutNaik = kotak(0.98, 0.05, 0.96, selimutBahan, 0.47, 0.85, 0, bed);
-    selimutNaik.visible = false;
-    tandai(pasien, 'pasien', kasus.pasien); tandai(panggul, 'pasien', kasus.pasien);
-
-    // ---------- permukaan dada dan leher (bisa diklik) ----------
-    const tekstur = teksturDada();
-    const texKulit = new THREE.CanvasTexture(tekstur.kulit), texBantu = new THREE.CanvasTexture(tekstur.bantu);
-    for (const t of [texKulit, texBantu]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
-    const alpha = (() => {
-      const c = tekstur.kulit; const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
-      return (u: number, v: number) => d.data[(Math.floor((1 - v) * (c.height - 1)) * c.width + Math.floor(u * (c.width - 1))) * 4 + 3] > 40;
-    })();
-    const NX = 72, NY = 88;
-    const lebarCm = BIDANG.xMax - BIDANG.xMin, tinggiCm = BIDANG.yMax - BIDANG.yMin;
-    const posisiLokal = (x: number, y: number, angkat = 0.0025) => {
-      const Z = -x / 100;
-      const dada = TORSO.cy + (TORSO.b + angkat) * Math.sqrt(Math.max(0, 1 - (Z / (TORSO.a + angkat)) ** 2));
-      const rl = LEHER.r + angkat;
-      const lh = LEHER.cy + rl * Math.sqrt(Math.max(0, 1 - (Math.min(Math.abs(Z), rl) / rl) ** 2));
-      const t = Math.min(1, Math.max(0, (y + 2) / 4)); const s = t * t * (3 - 2 * t);
-      return new THREE.Vector3(XN + y / 100, lh + (dada - lh) * s, Z);
-    };
-    const dadaGeo = new THREE.BufferGeometry();
-    const pos = new Float32Array((NX + 1) * (NY + 1) * 3), uv = new Float32Array((NX + 1) * (NY + 1) * 2);
-    const dasarY = new Float32Array((NX + 1) * (NY + 1));
-    const cmVert: Titik[] = [];
-    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
-      const n = j * (NX + 1) + i;
-      const x = BIDANG.xMin + (i / NX) * lebarCm, y = BIDANG.yMin + (j / NY) * tinggiCm;
-      const v = posisiLokal(x, y);
-      pos.set([v.x, v.y, v.z], n * 3); dasarY[n] = v.y; cmVert.push({x, y});
-      uv.set([i / NX, 1 - j / NY], n * 2);
-    }
-    const idx: number[] = [];
-    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
-      const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1;
-      idx.push(a, c, b, b, c, d);
-    }
-    dadaGeo.setIndex(idx); dadaGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); dadaGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    dadaGeo.computeVertexNormals();
-    const dadaBahan = new THREE.MeshStandardMaterial({map: belajar ? texBantu : texKulit, roughness: 0.62, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide});
-    const dada = new THREE.Mesh(dadaGeo, dadaBahan); dada.castShadow = false; dada.receiveShadow = true; pasien.add(dada);
-    tandai(dada, 'pasien', kasus.pasien);
-    // vertex yang bergerak: ictus cordis, vena leher, napas
-    const vIctus: [number, number][] = [], vJvp: number[] = [], vVje: [number, number][] = [];
-    cmVert.forEach((p, n) => {
-      const d = jarak(p, kasus.ictus); if (d < 2.6) vIctus.push([n, Math.cos((d / 2.6) * Math.PI / 2) ** 2]);
-      if (p.x < -1.9 && p.x > -3.9 && p.y < 0.3 && p.y > -12.5) vJvp.push(n);
-      const t = (p.y + 12) / 11.2; const xg = -4.7 + 0.6 * t;
-      if (t >= 0 && t <= 1 && Math.abs(p.x - xg) < 0.7) vVje.push([n, Math.cos((Math.abs(p.x - xg) / 0.7) * Math.PI / 2)]);
-    });
-
-    // penanda klik
-    const penanda: THREE.Object3D[] = [];
-    const cincinGeo = new THREE.RingGeometry(0.0045, 0.0075, 24), titikGeo = new THREE.CircleGeometry(0.005, 20);
-    const pasang = (p: Titik, warna: string, cincin = false, simpan = true) => {
-      const m = new THREE.Mesh(cincin ? cincinGeo : titikGeo, new THREE.MeshBasicMaterial({color: warna, side: THREE.DoubleSide, depthTest: true}));
-      const v = posisiLokal(p.x, p.y, 0.006);
-      m.position.copy(v); m.lookAt(posisiLokal(p.x, p.y, 0.05)); // menghadap keluar permukaan
-      pasien.add(m);
-      if (simpan) { penanda.push(m); if (penanda.length > 60) { const o = penanda.shift()!; pasien.remove(o); } }
-      return m;
-    };
-    const tandaBatas = new Map<Batas, THREE.Object3D>();
-    const kepalaStet = new THREE.Group();
-    { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.01, 28), bahan('#c9cfd2', 0.2, 0.9)); d.position.y = 0.005; kepalaStet.add(d);
-      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.04, 10), bahan('#c9cfd2', 0.2, 0.9)); t.position.y = 0.03; kepalaStet.add(t); }
-    kepalaStet.visible = false; pasien.add(kepalaStet);
-
-    // ---------- kamera dan gerak ----------
-    const kaki = {x: 1.15, z: 1.75}; // posisi awal: dekat pintu
-    const fp = {pos: new THREE.Vector3(kaki.x, 1.6, kaki.z), yaw: 0, pitch: -0.18};
-    const arahKe = (p: THREE.Vector3, dari: THREE.Vector3) => { const d = p.clone().sub(dari); return {yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z))}; };
-    Object.assign(fp, arahKe(new THREE.Vector3(-0.3, 0.9, 0), fp.pos));
-    let orbit: {lokal: THREE.Vector3; jarak: number; azim: number; elev: number; azim0: number; elev0: number} | null = null;
+    // ---------------- kamera dan gerak ----------------
+    const fp = {pos: TEMPAT.luar.pos.clone(), yaw: 0, pitch: 0};
+    const arahKe = (lihat: THREE.Vector3, dari: THREE.Vector3) => { const d = lihat.clone().sub(dari); return {yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z))}; };
+    Object.assign(fp, arahKe(TEMPAT.luar.lihat, fp.pos));
     let tween: {dari: THREE.Vector3; ke: THREE.Vector3; qDari: THREE.Quaternion; qKe: THREE.Quaternion; t0: number; lama: number; selesai?: () => void} | null = null;
-    const keDunia = (v: THREE.Vector3) => { pasien.updateWorldMatrix(true, false); return pasien.localToWorld(v.clone()); };
-    const qLihat = (dari: THREE.Vector3, ke: THREE.Vector3) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(dari, ke, new THREE.Vector3(0, 1, 0))); // konvensi kamera: -z menghadap target
-    const mulaiTween = (ke: THREE.Vector3, qKe: THREE.Quaternion, selesai?: () => void) => {
-      tween = {dari: camera.position.clone(), ke, qDari: camera.quaternion.clone(), qKe, t0: performance.now(), lama: geraKurang() ? 1 : 700, selesai};
+    let orbit: {target: THREE.Vector3; jarak: number; azim: number; elev: number; azim0: number; elev0: number} | null = null;
+    const qDariEuler = (pitch: number, yaw: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+    const mulaiTween = (ke: THREE.Vector3, qKe: THREE.Quaternion, selesai?: () => void, lama = 800) => {
+      tween = {dari: camera.position.clone(), ke, qDari: camera.quaternion.clone(), qKe, t0: performance.now(), lama: geraKurang() ? 1 : lama, selesai};
     };
-    const posisiOrbit = () => {
-      if (!orbit) return null;
-      const target = keDunia(orbit.lokal);
-      const p = new THREE.Vector3().setFromSphericalCoords(orbit.jarak, Math.PI / 2 - orbit.elev, orbit.azim).add(target);
-      return {p, target};
-    };
-    const PANDANG: Record<string, {target: Titik; angkat: number; arah: () => THREE.Vector3; jarak: number}> = {
-      dada: {target: {x: 2, y: 19}, angkat: 0, arah: () => new THREE.Vector3(0.05, 1, 0.5), jarak: 0.55},
-      depan: {target: {x: 0, y: 12}, angkat: 0, arah: () => new THREE.Vector3(1, 0.55, 0.12), jarak: 0.75},
-      tangensial: {target: {x: 4, y: 17}, angkat: 0.01, arah: () => new THREE.Vector3(0.05, 0.1, 1), jarak: 0.5},
-      leher: {target: {x: -2.5, y: -2}, angkat: 0, arah: () => new THREE.Vector3(0.45, 1, 0.75), jarak: 0.36},
-    };
-    const pandang = (nama: keyof typeof PANDANG, selesaiFn?: () => void) => {
-      const p = PANDANG[nama];
-      const lokal = posisiLokal(p.target.x, p.target.y, p.angkat);
-      // arah ditentukan di ruang lokal pasien, lalu diubah ke dunia
-      const ujung = keDunia(lokal.clone().add(p.arah().normalize().multiplyScalar(p.jarak)));
-      const target = keDunia(lokal);
-      const off = ujung.clone().sub(target);
-      const sph = new THREE.Spherical().setFromVector3(off);
-      orbit = {lokal, jarak: p.jarak, azim: sph.theta, elev: Math.PI / 2 - sph.phi, azim0: sph.theta, elev0: Math.PI / 2 - sph.phi};
-      mulaiTween(ujung, qLihat(ujung, target), selesaiFn);
-    };
+    function pergiKe(t: keyof typeof TEMPAT, selesai?: () => void) {
+      const tp = TEMPAT[t];
+      mode = 'ruang'; orbit = null; posisi = t; duduk = t === 'mejaDokter';
+      fp.pos.copy(tp.pos); Object.assign(fp, arahKe(tp.lihat, tp.pos));
+      const jauh = camera.position.distanceTo(tp.pos);
+      mulaiTween(tp.pos.clone(), qDariEuler(fp.pitch, fp.yaw), () => { selesai?.(); perbaruiUI(); }, 500 + jauh * 380);
+      tutupPilihan(); terapkanPasien(); perbaruiUI();
+    }
 
-    const tombolTekan = new Set<string>();
+    // sudut pandang pemeriksaan di sisi kanan pasien
+    const PANDANG = {
+      dada: {titik: {x: 3, y: 13}, arah: new THREE.Vector3(0.1, 1, 0.55), jarak: 0.6},
+      depan: {titik: {x: 0, y: 12}, arah: new THREE.Vector3(1, 0.45, 0.04), jarak: 1.0},
+      tangensial: {titik: {x: 6, y: 16}, arah: new THREE.Vector3(0.12, 0.06, 1), jarak: 0.5},
+      leher: {titik: {x: -3, y: -4}, arah: new THREE.Vector3(0.35, 0.8, 0.9), jarak: 0.42},
+    };
+    type Pandang = keyof typeof PANDANG;
+    let pandangAktif: Pandang = 'dada';
+    function pandang(n: Pandang) {
+      if (!pasien) return;
+      pandangAktif = n;
+      const v = PANDANG[n];
+      const target = keDunia(pasien, v.titik).pos;
+      const arah = v.arah.clone().normalize();
+      const ujung = target.clone().addScaledVector(arah, v.jarak);
+      const sph = new THREE.Spherical().setFromVector3(arah);
+      orbit = {target, jarak: v.jarak, azim: sph.theta, elev: Math.PI / 2 - sph.phi, azim0: sph.theta, elev0: Math.PI / 2 - sph.phi};
+      mode = 'periksa';
+      mulaiTween(ujung, new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(ujung, target, new THREE.Vector3(0, 1, 0))), undefined, 650);
+      perbaruiUI();
+    }
+
+    const tombol = new Set<string>();
     on(window, 'keydown', (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.closest('input,select,textarea')) return;
-      tombolTekan.add(e.key.toLowerCase());
-      if (e.key === 'Escape') { if (!ui.panel.hidden) tutupPanel(); else if (tampilan !== 'ruang') keRuang(); }
+      if ((e.target as HTMLElement)?.closest('input,select,textarea,button')) { if (e.key !== 'Escape') return; }
+      tombol.add(e.key.toLowerCase());
+      if (e.key === 'Escape') { if (!ui.pilihan.hidden) tutupPilihan(); else if (mode === 'periksa') berdiri(); else jeda(); }
+      if (mode === 'periksa' && /^[1-6]$/.test(e.key)) { const a = urutAlat().filter(x => alatDipegang.has(x))[Number(e.key) - 1]; if (a) pilihAlat(a); }
     });
-    on(window, 'keyup', (e: KeyboardEvent) => tombolTekan.delete(e.key.toLowerCase()));
-    on(window, 'blur', () => tombolTekan.clear());
+    on(window, 'keyup', (e: KeyboardEvent) => tombol.delete(e.key.toLowerCase()));
+    on(window, 'blur', () => tombol.clear());
 
-    // seret = lihat sekeliling; klik tanpa seret = interaksi
     const kanvasEl = renderer.domElement;
     let seret: {x: number; y: number; jauh: number; id: number} | null = null;
     const jari = new Map<number, {x: number; y: number}>();
     let cubit = 0;
     on(kanvasEl, 'pointerdown', (e: PointerEvent) => {
+      suara.mulai();
       jari.set(e.pointerId, {x: e.clientX, y: e.clientY});
       if (jari.size === 2) { const [a, b] = [...jari.values()]; cubit = Math.hypot(a.x - b.x, a.y - b.y); seret = null; return; }
       seret = {x: e.clientX, y: e.clientY, jauh: 0, id: e.pointerId};
@@ -434,19 +268,19 @@ export function mulaiSimulasi(akar: HTMLElement, opsi: OpsiSimulasi = {}): () =>
       if (jari.has(e.pointerId)) jari.set(e.pointerId, {x: e.clientX, y: e.clientY});
       if (jari.size === 2 && orbit) {
         const [a, b] = [...jari.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (cubit) orbit.jarak = Math.min(0.9, Math.max(0.16, orbit.jarak * (cubit / d))); cubit = d; return;
+        if (cubit) orbit.jarak = Math.min(1.2, Math.max(0.18, orbit.jarak * (cubit / d))); cubit = d; return;
       }
       if (!seret || seret.id !== e.pointerId) { arahkan(e); return; }
       const dx = e.clientX - seret.x, dy = e.clientY - seret.y;
       seret.jauh += Math.abs(dx) + Math.abs(dy); seret.x = e.clientX; seret.y = e.clientY;
       if (seret.jauh < 6) return;
       ui.label.hidden = true;
-      const k = e.pointerType === 'touch' ? 0.006 : 0.0045;
-      if (orbit && tampilan !== 'ruang') {
-        orbit.azim = Math.min(orbit.azim0 + 0.9, Math.max(orbit.azim0 - 0.9, orbit.azim - dx * k));
-        orbit.elev = Math.min(1.45, Math.max(Math.max(0.05, orbit.elev0 - 0.6), orbit.elev + dy * k));
+      const k = e.pointerType === 'touch' ? 0.006 : 0.0042;
+      if (orbit && mode === 'periksa') {
+        orbit.azim = Math.min(orbit.azim0 + 1.1, Math.max(orbit.azim0 - 1.1, orbit.azim - dx * k));
+        orbit.elev = Math.min(1.5, Math.max(0.02, orbit.elev + dy * k));
       } else if (!tween) {
-        fp.yaw -= dx * k; fp.pitch = Math.min(1.2, Math.max(-1.25, fp.pitch - dy * k));
+        fp.yaw -= dx * k; fp.pitch = Math.min(1.2, Math.max(-1.3, fp.pitch - dy * k));
       }
     });
     const lepas = (e: PointerEvent) => {
@@ -454,8 +288,9 @@ export function mulaiSimulasi(akar: HTMLElement, opsi: OpsiSimulasi = {}): () =>
       if (seret && seret.id === e.pointerId && seret.jauh < 6) klik(e);
       if (seret?.id === e.pointerId) seret = null;
     };
-    on(kanvasEl, 'pointerup', lepas); on(kanvasEl, 'pointercancel', (e: PointerEvent) => { jari.delete(e.pointerId); seret = null; });
-    on(kanvasEl, 'wheel', (e: WheelEvent) => { if (orbit && tampilan !== 'ruang') { e.preventDefault(); orbit.jarak = Math.min(0.9, Math.max(0.16, orbit.jarak * (1 + Math.sign(e.deltaY) * 0.1))); } }, {passive: false});
+    on(kanvasEl, 'pointerup', lepas);
+    on(kanvasEl, 'pointercancel', (e: PointerEvent) => { jari.delete(e.pointerId); seret = null; });
+    on(kanvasEl, 'wheel', (e: WheelEvent) => { if (orbit && mode === 'periksa') { e.preventDefault(); orbit.jarak = Math.min(1.2, Math.max(0.18, orbit.jarak * (1 + Math.sign(e.deltaY) * 0.1))); } }, {passive: false});
     on(kanvasEl, 'pointerleave', () => { ui.label.hidden = true; });
 
     const raycaster = new THREE.Raycaster();
@@ -465,535 +300,600 @@ export function mulaiSimulasi(akar: HTMLElement, opsi: OpsiSimulasi = {}): () =>
       ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
       raycaster.setFromCamera(ndc, camera);
     };
-    const kenaDada = (e: PointerEvent): Titik | null => {
-      sinar(e);
-      const h = raycaster.intersectObject(dada, false)[0];
-      if (!h?.uv || !alpha(h.uv.x, h.uv.y)) return null;
-      return {x: BIDANG.xMin + h.uv.x * lebarCm, y: BIDANG.yMin + (1 - h.uv.y) * tinggiCm};
-    };
+    const terlihat = (o: THREE.Object3D) => { for (let x: THREE.Object3D | null = o; x; x = x.parent) if (!x.visible) return false; return true; };
     const kenaBenda = (e: PointerEvent) => {
       sinar(e);
-      const h = raycaster.intersectObjects(interaktif, true).find(x => x.object.visible && x.object.userData.aksi && (x.object !== dada || (x.uv && alpha(x.uv.x, x.uv.y))));
-      return h ? {aksi: h.object.userData.aksi as string, nama: h.object.userData.nama as string, jarak: h.distance} : null;
+      const h = raycaster.intersectObjects(ruang.interaktif, true).find(x => terlihat(x.object));
+      return h && h.object.userData.aksi ? {aksi: h.object.userData.aksi as string, nama: h.object.userData.nama as string, hit: h} : null;
+    };
+    const kenaKulit = (e: PointerEvent) => {
+      if (!pasien) return null;
+      sinar(e);
+      const benda = [...pasien.kulit.filter(terlihat), ...(['baju', 'celana'].map(n => pasien!.mesh(n)).filter((o): o is THREE.Object3D => !!o && terlihat(o)))];
+      const h = raycaster.intersectObjects(benda, true)[0];
+      if (!h) return null;
+      if (!pasien.kulit.includes(h.object as THREE.SkinnedMesh)) return {tertutup: true as const};
+      const c = keCm(pasien, h);
+      return c ? {p: c.p, hit: h} : null;
     };
     function arahkan(e: PointerEvent) {
-      if (e.pointerType === 'touch' || tween) return;
-      if (tampilan === 'ruang') {
-        const b = kenaBenda(e);
-        if (b) { ui.label.textContent = b.nama; ui.label.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 12}px)`; ui.label.hidden = false; kanvasEl.style.cursor = 'pointer'; }
-        else { ui.label.hidden = true; kanvasEl.style.cursor = ''; }
-      } else {
-        const p = kenaDada(e);
-        kanvasEl.style.cursor = p ? 'crosshair' : '';
-        if (p && belajar) { ui.label.textContent = namaLokasi(p); ui.label.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 12}px)`; ui.label.hidden = false; }
-        else ui.label.hidden = true;
-      }
+      if (e.pointerType === 'touch' || tween || mode === 'periksa') { if (mode === 'periksa') kanvasEl.style.cursor = 'crosshair'; return; }
+      const b = kenaBenda(e);
+      if (b && b.hit.distance < 6) { ui.label.textContent = b.nama; ui.label.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 14}px)`; ui.label.hidden = false; kanvasEl.style.cursor = 'pointer'; }
+      else { ui.label.hidden = true; kanvasEl.style.cursor = ''; }
     }
 
+    // ---------------- interaksi dunia ----------------
     function klik(e: PointerEvent) {
-      if (selesai) return;
-      if (tampilan === 'ruang') {
-        const b = kenaBenda(e);
-        if (!b) { tutupPanel(); return; }
-        if (b.aksi === 'pasien') { jalanKe('pasien'); bukaPanelPasien(); }
-        else if (b.aksi === 'wastafel') { jalanKe('wastafel'); cuciTangan(); }
-        else if (b.aksi === 'tirai') aturTirai(!tirai);
-        else if (b.aksi === 'bed') { jalanKe('pasien'); bukaPanelBed(); }
-        return;
+      if (fase === 'selesai' || sibuk) return;
+      if (mode === 'periksa') { const k = kenaKulit(e); if (k && 'tertutup' in k) rasa('Masih tertutup baju.'); else if (k) periksa(k.p, k.hit); return; }
+      const b = kenaBenda(e);
+      if (!b) { tutupPilihan(); return; }
+      switch (b.aksi) {
+        case 'soal': if (fase === 'baca') tampilSoal(); else rasa(kasus.soal, 9000); break;
+        case 'pintu': if (fase === 'masuk') masuk(); else if (fase === 'baca') rasa('Tunggu bel dulu.'); break;
+        case 'ttd': if (fase === 'ttd') tandaTangan(); break;
+        case 'penguji': if (fase === 'ttd') toast('Tanda tangan di daftar hadir di meja penguji.'); break;
+        case 'meja-dokter': if (fase === 'station') pergiKe('mejaDokter', bukaPilihanMeja); break;
+        case 'pasien':
+          if (fase !== 'station') break;
+          if (pasienSt.tempat === 'kursi') pergiKe('mejaDokter', bukaPilihanMeja);
+          else if (posisi === 'bed') masukPeriksa(); else pergiKe('bed');
+          break;
+        case 'bed': if (fase === 'station') { if (posisi === 'bed' && pasienSt.tempat === 'bed') masukPeriksa(); else pergiKe('bed'); } break;
+        case 'wastafel': if (fase === 'station') pergiKe('wastafel', cuciTangan); break;
+        case 'sketsel': if (fase === 'station') { sketselTutup = !sketselTutup; catat('sketsel'); rasa(sketselTutup ? 'Sketsel dibentangkan menutup bed.' : 'Sketsel dilipat.'); } break;
+        case 'selimut':
+          if (fase !== 'station') break;
+          if (pasienSt.tempat !== 'bed') { rasa('Pasien belum berbaring.'); break; }
+          selimut = !selimut; if (selimut) rek.selimut = true; terapkanPasien();
+          rasa(selimut ? 'Selimut menutupi tubuh bagian bawah pasien.' : 'Selimut dilipat.'); break;
+        case 'ambil-stetoskop': case 'ambil-penggaris': case 'ambil-spidol': {
+          if (fase !== 'station') break;
+          const a = b.aksi.slice(6) as Alat;
+          if (posisi !== 'mejaAlat') { pergiKe('mejaAlat', () => ambil(a)); break; }
+          ambil(a); break;
+        }
       }
-      const p = kenaDada(e);
-      if (p) periksa(p);
+    }
+    function ambil(a: Alat) {
+      alatDipegang.add(a);
+      const o = ruang.alat[a as 'stetoskop' | 'penggaris' | 'spidol']; if (o) o.visible = false;
+      rasa(`${NAMA_ALAT[a]} diambil.`, 2200); perbaruiUI();
     }
 
-    // sisi kanan pasien, sedikit ke arah kaki dari dada (mengikuti sudut sandaran)
-    const TEMPAT = {
-      pasien: {pos: () => { const d = keDunia(posisiLokal(2, 10)); return new THREE.Vector3(Math.max(-0.75, d.x + 0.2), 1.6, 1.0); }, lihat: () => keDunia(posisiLokal(2, 8))},
-      wastafel: {pos: () => new THREE.Vector3(-1.45, 1.6, 1.5), lihat: () => new THREE.Vector3(-1.45, 0.95, 2.2)},
-    };
-    function jalanKe(t: keyof typeof TEMPAT) {
-      const {lihat} = TEMPAT[t], p = TEMPAT[t].pos();
-      if (p.distanceTo(fp.pos) < 0.05) return;
-      fp.pos.copy(p); Object.assign(fp, arahKe(lihat(), p));
-      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(fp.pitch, fp.yaw, 0, 'YXZ'));
-      mulaiTween(p.clone(), q);
-    }
-
-    // ---------- tindakan ----------
-    function sentuh() {
-      if (!tanganBersih && !rek.sentuhTanpaCuci) { rek.sentuhTanpaCuci = true; saran('Kamu menyentuh pasien sebelum mencuci tangan. Cuci tangan dulu di wastafel.'); }
-      if (!rek.izin && !rek.sentuhTanpaIzin) { rek.sentuhTanpaIzin = true; saran('Jelaskan pemeriksaan dan minta izin sebelum menyentuh pasien.'); }
-      pernahSentuh = true; rek.cuciSetelah = false;
-    }
-
-    let mencuci = false;
-    function cuciTangan() {
-      if (mencuci) return;
-      catat('cuci'); mencuci = true; tutupPanel();
-      const langkah = ['Telapak dengan telapak', 'Punggung tangan', 'Sela-sela jari', 'Punggung jari', 'Ibu jari diputar', 'Ujung jari di telapak'];
-      suara.gesek(3.2, true);
+    // ---------------- fase: baca soal, masuk, tanda tangan ----------------
+    let bacaSelesaiPada = 0;
+    function tampilSoal() {
+      ui.layar.innerHTML = `<div class="s3-kertas"><p class="s3-eyebrow">Station 6 · KKD 1</p><h2>${esc(kasus.judul)}</h2><p>${esc(kasus.soal)}</p><p class="s3-kecil">Waktu mengerjakan ${MENIT} menit.</p>
+        <div class="s3-hitung"><span data-sisa>0:30</span><i><b data-bar></b></i></div>
+        ${latihan ? '<button class="s3-tombol" type="button" data-lewati>Lewati</button>' : ''}</div>`;
       ui.layar.hidden = false;
-      ui.layar.innerHTML = `<div class="s3-kartu s3-cuci"><h2>Cuci tangan 6 langkah</h2><ol>${langkah.map(l => `<li>${l}</li>`).join('')}</ol><div class="s3-bar"><i></i></div></div>`;
-      const items = [...ui.layar.querySelectorAll('li')];
-      const bar = ui.layar.querySelector<HTMLElement>('.s3-bar i')!;
-      const lama = geraKurang() ? 1200 : 3000, t0 = performance.now();
-      const jalan = () => {
-        const f = Math.min(1, (performance.now() - t0) / lama);
-        bar.style.width = `${f * 100}%`;
-        items.forEach((li, i) => li.classList.toggle('aktif', i <= Math.floor(f * 6)));
-        if (f < 1 && !selesai) { requestAnimationFrame(jalan); return; }
-        ui.layar.hidden = true; ui.layar.innerHTML = ''; mencuci = false;
-        if (selesai) return;
-        if (!pernahSentuh) rek.cuciSebelum = true; else rek.cuciSetelah = true;
-        tanganBersih = true;
-        toast('Tangan sudah bersih.', 'baik');
-      };
-      requestAnimationFrame(jalan);
+      ui.layar.querySelector('[data-lewati]')?.addEventListener('click', () => { bacaSelesaiPada = performance.now(); });
+    }
+    async function bel() {
+      fase = 'masuk'; ui.layar.hidden = true; ui.layar.innerHTML = '';
+      suara.bel();
+      await tunggu(900);
+      ruang.pintu.userData.buka = true;
+      await kataPenguji('Silakan masuk.', 'p_masuk');
+      tujuan('Masuk lewat pintu');
+      perbaruiUI();
+    }
+    function masuk() {
+      fase = 'ttd'; tujuan('Tanda tangan di daftar hadir');
+      pergiKe('penguji', async () => {
+        if (penguji) tolehKepala(penguji, -10, 0);
+        await kataPenguji('Selamat pagi. Silakan tanda tangan di daftar hadir dulu.', 'p_ttd');
+      });
+    }
+    let ttdMulai = 0;
+    function tandaTangan() {
+      if (ttdMulai) return;
+      ttdMulai = performance.now(); sibuk = true;
+      const lihat = new THREE.Vector3(1.33, 0.76, 1.38);
+      Object.assign(fp, arahKe(lihat, fp.pos));
+      mulaiTween(fp.pos.clone(), qDariEuler(fp.pitch, fp.yaw), undefined, 500);
+      rasa('Menandatangani daftar hadir…', TTD_DETIK * 1000);
+    }
+    async function selesaiTtd() {
+      sibuk = false; ttdMulai = -1; ruang.pintu.userData.buka = false;
+      ruang.interaktif.forEach(o => { if (o.userData.aksi === 'ttd') o.userData.aksi = undefined; });
+      await kataPenguji('Silakan dimulai.', 'p_mulai');
+      fase = 'station'; mulaiStation = performance.now(); totalJeda = 0;
+      ui.jam.hidden = false; ui.jeda.hidden = false;
+      tujuan('Sapa pasien di meja dokter');
+      perbaruiUI();
     }
 
-    function aturTirai(tutup: boolean) {
-      catat('tirai'); tirai = tutup;
-      toast(tutup ? 'Tirai ditutup. Privasi pasien terjaga.' : 'Tirai dibuka.');
-      if (!ui.panel.hidden && ui.panel.dataset.jenis === 'pasien') bukaPanelPasien();
-    }
-
-    function aturSudut(s: number) {
-      catat('bed'); sudut = s;
-      const teks: Record<number, string> = {0: 'Pasien berbaring telentang.', 30: 'Sandaran bed dinaikkan 30°.', 45: 'Sandaran bed 45° (semierect).', 90: 'Pasien duduk tegak.'};
-      toast(teks[s] || `Sandaran ${s}°`);
-      if (tampilan === 'leher') setTimeout(() => {
-        if (tampilan !== 'leher') return;
-        pandang('leher');
-        if (belajar) info(`<b>Leher kanan</b> ${esc(puncakJvp(kasus, sudut).teks)}`);
-      }, geraKurang() ? 0 : 900);
-      if (tampilan === 'ruang' && fp.pos.distanceTo(TEMPAT.pasien.pos()) < 1.2) setTimeout(() => { if (tampilan === 'ruang' && !selesai) jalanKe('pasien'); }, geraKurang() ? 0 : 900);
-      if (tampilan === 'dada' && s > 45) { saran('Untuk inspeksi sampai auskultasi, baringkan pasien (0–30°).'); }
-      if (!ui.panel.hidden) ui.panel.dataset.jenis === 'bed' ? bukaPanelBed() : bukaPanelPasien();
-      if (tampilan !== 'ruang') susunAlat();
-    }
-
-    const AKSI: {grup: string; id: string; teks: () => string; jalan: () => void}[] = [
-      {grup: 'Komunikasi', id: 'salam', teks: () => 'Beri salam dan perkenalkan diri', jalan: () => { rek.salam = true; bicara('Selamat pagi, Pak. Saya dokter muda yang akan memeriksa Bapak hari ini.', kasus.dialog.salam); }},
-      {grup: 'Komunikasi', id: 'identitas', teks: () => 'Tanyakan identitas', jalan: () => { rek.identitas = true; bicara('Boleh saya tahu nama lengkap dan usia Bapak?', kasus.dialog.identitas); }},
-      {grup: 'Anamnesis', id: 'keluhan', teks: () => 'Tanyakan keluhan (pertanyaan terbuka)', jalan: () => { bicara('Apa yang Bapak rasakan sehingga datang hari ini?', kasus.dialog.keluhan); }},
-      {grup: 'Anamnesis', id: 'oldcarts', teks: () => 'Gali keluhan (OLDCARTS)', jalan: () => { bicara('Sejak kapan, berapa lama, kapan muncul, apa yang memperberat dan memperingan, seberapa berat?', kasus.dialog.oldcarts); }},
-      {grup: 'Anamnesis', id: 'riwayat', teks: () => 'Riwayat dahulu, keluarga, gaya hidup', jalan: () => { bicara('Apakah Bapak punya darah tinggi, kencing manis, atau sakit jantung? Di keluarga? Merokok?', kasus.dialog.riwayat); }},
-      {grup: 'Anamnesis', id: 'resume', teks: () => 'Buat resume, tanyakan koreksi', jalan: () => { bicara('Jadi yang Bapak alami… Apakah ada yang ingin dikoreksi atau ditambahkan?', kasus.dialog.resume); }},
-      {grup: 'Persiapan', id: 'izin', teks: () => 'Jelaskan pemeriksaan dan minta izin', jalan: () => { rek.izin = true; bicara('Saya akan memeriksa jantung Bapak: melihat, meraba, mengetuk, dan mendengarkan dada, lalu melihat pembuluh vena di leher. Boleh, Pak?', '“Iya Dok, silakan.”'); }},
-      {grup: 'Persiapan', id: 'baju', teks: () => baju ? 'Minta pasien membuka baju' : 'Persilakan berpakaian kembali', jalan: () => {
-        if (baju) {
-          if (!tirai) { rek.bukaTanpaTirai = true; saran('Tutup tirai dulu sebelum pasien membuka baju.'); }
-          baju = false; rek.bukaBaju = true; rek.berpakaian = false;
-          bicara('Mohon maaf, Pak, bajunya dibuka dulu ya.', '“Baik, Dok.”');
-        } else { baju = true; rek.berpakaian = true; bicara('Pemeriksaan sudah selesai, silakan berpakaian kembali, Pak.', '“Terima kasih, Dok.”'); }
-      }},
-      {grup: 'Persiapan', id: 'selimut', teks: () => selimut ? 'Lipat selimut' : 'Tutup tubuh bawah dengan selimut', jalan: () => { selimut = !selimut; if (selimut) rek.selimut = true; bicara(null, selimut ? '“Terima kasih, Dok.”' : null); }},
-      {grup: 'Persiapan', id: 'menoleh', teks: () => menoleh ? 'Minta pasien menghadap lurus' : 'Minta pasien menoleh ke kiri', jalan: () => { menoleh = !menoleh; bicara(menoleh ? 'Pak, kepalanya menoleh sedikit ke kiri, ya.' : 'Kepalanya lurus lagi, Pak.', '“Begini, Dok?”'); }},
-      {grup: 'Periksa', id: 'dada', teks: () => 'Periksa dada', jalan: () => masukDada()},
-      {grup: 'Periksa', id: 'leher', teks: () => 'Periksa JVP di leher', jalan: () => masukLeher()},
-      {grup: 'Periksa', id: 'sandaran', teks: () => `Atur sandaran bed (sekarang ${sudut}°)`, jalan: () => bukaPanelBed()},
-      {grup: 'Penutup', id: 'hasil', teks: () => 'Sampaikan hasil pemeriksaan', jalan: () => formTemuan()},
-      {grup: 'Penutup', id: 'edukasi', teks: () => 'Beri edukasi', jalan: () => formEdukasi()},
-    ];
-    const ANAMNESIS = ['keluhan', 'oldcarts', 'riwayat', 'resume'];
-
-    function tutupPanel() { ui.panel.hidden = true; ui.panel.innerHTML = ''; delete ui.panel.dataset.jenis; }
-    function bukaPanelPasien() {
-      ui.panel.dataset.jenis = 'pasien';
-      const grup = [...new Set(AKSI.map(a => a.grup))];
-      ui.panel.innerHTML = `<div class="s3-panel-kepala"><b>${esc(kasus.pasien)}</b><button class="s3-x" type="button" aria-label="Tutup">×</button></div>
-        <p class="s3-kecil">${tirai ? 'Tirai tertutup' : 'Tirai terbuka'} · sandaran ${sudut}° · ${baju ? 'berbaju' : 'dada terbuka'}</p>
-        ${grup.map(g => `<h3>${g}</h3><div class="s3-aksi">${AKSI.filter(a => a.grup === g).map(a => `<button type="button" data-aksi="${a.id}" class="${sudah.has(a.id) && !['baju', 'selimut', 'menoleh', 'dada', 'leher', 'sandaran'].includes(a.id) ? 'sudah' : ''}">${esc(a.teks())}</button>`).join('')}</div>`).join('')}`;
-      ui.panel.hidden = false;
-      ui.panel.querySelector('.s3-x')!.addEventListener('click', tutupPanel);
-      ui.panel.querySelectorAll<HTMLButtonElement>('[data-aksi]').forEach(b => b.addEventListener('click', () => {
-        const a = AKSI.find(x => x.id === b.dataset.aksi)!;
-        catat(a.id);
-        if (ANAMNESIS.includes(a.id) && !rek.anamnesis.includes(a.id)) rek.anamnesis.push(a.id);
-        a.jalan();
-        if (!['dada', 'leher', 'sandaran', 'hasil', 'edukasi'].includes(a.id)) bukaPanelPasien();
+    // ---------------- dialog di meja dokter ----------------
+    type Pilihan = {id: string; teks: string; jalan: () => Promise<void> | void; sudah?: boolean};
+    let daftarAktif: 'meja' | 'bed' | null = null;
+    function bukaPilihan(judul: string, daftar: Pilihan[]) {
+      ui.pilihan.innerHTML = `<p>${esc(judul)}</p>${daftar.map((p, i) => `<button type="button" data-i="${i}" class="${p.sudah ? 'sudah' : ''}">${esc(p.teks)}</button>`).join('')}`;
+      ui.pilihan.hidden = false;
+      ui.pilihan.querySelectorAll<HTMLButtonElement>('[data-i]').forEach(b => b.addEventListener('click', async () => {
+        if (sibuk) return;
+        const p = daftar[Number(b.dataset.i)];
+        const asal = daftarAktif;
+        sibuk = true; ui.pilihan.classList.add('redup');
+        try { await p.jalan(); } finally { sibuk = false; ui.pilihan.classList.remove('redup'); }
+        if (!hidup || fase !== 'station') return;
+        // formulir menutup daftar sementara; buka lagi daftar tempat pilihan tadi diambil
+        if (asal === 'meja' && posisi === 'mejaDokter' && pasienSt.tempat === 'kursi') bukaPilihanMeja();
+        else if (asal === 'bed' && posisi === 'bed' && pasienSt.tempat === 'bed') bukaPilihanBed();
+        else tutupPilihan();
       }));
     }
-    function bukaPanelBed() {
-      ui.panel.dataset.jenis = 'bed';
-      ui.panel.innerHTML = `<div class="s3-panel-kepala"><b>Sandaran bed</b><button class="s3-x" type="button" aria-label="Tutup">×</button></div>
-        <div class="s3-aksi s3-sudut">${[0, 30, 45, 90].map(s => `<button type="button" data-sudut="${s}" ${s === sudut ? 'aria-pressed="true"' : ''}>${s}°<small>${s === 0 ? 'telentang' : s === 45 ? 'semierect' : s === 90 ? 'duduk' : ''}</small></button>`).join('')}</div>
-        <button type="button" class="s3-teks" data-pasien>Kembali ke tindakan pasien</button>`;
-      ui.panel.hidden = false;
-      ui.panel.querySelector('.s3-x')!.addEventListener('click', tutupPanel);
-      ui.panel.querySelector('[data-pasien]')!.addEventListener('click', bukaPanelPasien);
-      ui.panel.querySelectorAll<HTMLButtonElement>('[data-sudut]').forEach(b => b.addEventListener('click', () => aturSudut(Number(b.dataset.sudut))));
-    }
-
-    // ---------- pemeriksaan ----------
-    function masukDada() {
-      if (baju) { toast('Baju pasien masih terpasang. Minta izin, lalu minta pasien membuka baju.', 'saran'); return; }
-      tutupPanel(); tampilan = 'dada';
-      if (alat === 'vena' || alat === 'jvp') alat = 'palpasi';
-      if (sudut > 45) saran('Pasien masih duduk. Baringkan dulu (0–30°) supaya pemeriksaan dada nyaman dan tepat.');
-      pandang('dada'); susunAlat();
-      ui.petunjuk.textContent = 'Pilih alat di bawah, lalu klik permukaan dada · seret untuk memutar · gulir untuk mendekat';
-    }
-    function masukLeher() {
-      tutupPanel(); tampilan = 'leher'; alat = 'vena'; lepasStetoskop();
-      pandang('leher'); susunAlat();
-      ui.petunjuk.textContent = 'Atur sandaran dan posisi kepala, lalu tunjuk vena dan ukur puncak pulsasinya';
-      if (belajar) { const j = puncakJvp(kasus, sudut); info(`<b>Leher kanan</b> ${esc(j.teks)}`); }
-    }
-    function keRuang() {
-      tampilan = 'ruang'; orbit = null; lepasStetoskop(); karotis = false;
-      ui.alat.hidden = true; ui.karotis.hidden = true; info('');
-      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(fp.pitch, fp.yaw, 0, 'YXZ'));
-      mulaiTween(fp.pos.clone(), q, () => { if (!selesai && tampilan === 'ruang') bukaPanelPasien(); });
-      ui.petunjuk.textContent = 'Seret untuk melihat · klik pasien, wastafel, tirai, atau pengatur bed';
-    }
-
-    function lepasStetoskop() { stet = null; kepalaStet.visible = false; suara.stetoskop(null); }
-
-    function susunAlat() {
-      const tombol = (id: string, teks: string, aktif: boolean, extra = '') => `<button type="button" data-a="${id}" ${aktif ? 'aria-pressed="true"' : ''} ${extra}>${teks}</button>`;
-      let html = '';
-      if (tampilan === 'dada') {
-        html = `<div class="s3-baris">
-          ${tombol('i-depan', 'Inspeksi dari kaki bed', false)}${tombol('i-tangen', 'Inspeksi sejajar dada', false)}
-          ${tombol('palpasi', 'Palpasi', alat === 'palpasi')}${tombol('perkusi', 'Perkusi', alat === 'perkusi')}
-          ${tombol('batas', 'Tandai batas', alat === 'batas')}${tombol('stetoskop', 'Stetoskop', alat === 'stetoskop')}
-          ${tombol('dekat', 'Pandangan dada', false)}${tombol('ruang', 'Kembali', false, 'class="s3-kembali"')}</div>`;
-        if (alat === 'batas') html += `<div class="s3-baris sub">${(['kanan', 'atas', 'bawah'] as Batas[]).map(b => tombol(`b-${b}`, NAMA_BATAS[b], batasAktif === b)).join('')}</div>`;
-        if (alat === 'stetoskop') html += `<div class="s3-baris sub">${tombol('hangat', hangat ? 'Stetoskop hangat' : 'Hangatkan stetoskop', hangat)}${tombol('bell', bell ? 'Bell' : 'Diafragma', false)}${tombol('karotis', 'Raba karotis', karotis)}${tombol('lepas', 'Lepas stetoskop', false)}</div>`;
-      } else if (tampilan === 'leher') {
-        html = `<div class="s3-baris">${tombol('vena', 'Tunjuk vena jugularis', alat === 'vena')}${tombol('jvp', 'Ukur puncak pulsasi', alat === 'jvp')}
-          ${tombol('toleh', menoleh ? 'Kepala menoleh kiri' : 'Minta menoleh ke kiri', menoleh)}${tombol('ruang', 'Kembali', false, 'class="s3-kembali"')}</div>
-          <div class="s3-baris sub"><span>Sandaran</span>${[0, 30, 45, 90].map(s => tombol(`s-${s}`, `${s}°`, sudut === s)).join('')}</div>`;
-      }
-      ui.alat.innerHTML = html; ui.alat.hidden = !html;
-      ui.karotis.hidden = !(tampilan === 'dada' && karotis);
-      ui.alat.querySelectorAll<HTMLButtonElement>('[data-a]').forEach(b => b.addEventListener('click', () => tombolAlat(b.dataset.a!)));
-    }
-
-    function tombolAlat(id: string) {
-      if (id === 'ruang') { keRuang(); return; }
-      if (id === 'dekat') { pandang('dada'); return; }
-      if (id === 'i-depan' || id === 'i-tangen') {
-        const jenis = id === 'i-depan' ? 'depan' : 'tangensial';
-        tahap('inspeksi'); if (!rek.inspeksi.includes(jenis)) rek.inspeksi.push(jenis);
-        pandang(jenis);
-        if (jenis === 'depan') info(belajar ? '<b>Inspeksi</b> Bentuk dada normal dan simetris, tidak ada jejas atau tanda radang. Perhatikan juga gerak napas kedua sisi.' : '<b>Inspeksi</b> Amati bentuk dan kesimetrisan dada.');
-        else info(belajar ? `<b>Inspeksi tangensial</b> Perhatikan pulsasi kecil di dinding dada. Pada kasus ini pulsasi ictus cordis tampak di ${esc(kasus.ictusTeks)}.` : '<b>Inspeksi tangensial</b> Cari pulsasi ictus cordis.');
+    function tutupPilihan() { ui.pilihan.hidden = true; ui.pilihan.innerHTML = ''; daftarAktif = null; if (hidup) perbaruiUI(); }
+    const sudahTanya = new Set<string>();
+    const tanya = (id: string, dokter: string, jawab: Ucapan, setelah?: () => void) => async () => {
+      catat(id); sudahTanya.add(id);
+      if (['keluhan', 'oldcarts', 'riwayat', 'resume'].includes(id) && !rek.anamnesis.includes(id)) rek.anamnesis.push(id);
+      setelah?.();
+      await kataDokter(dokter); await kataPasien(jawab);
+    };
+    function bukaPilihanMeja() {
+      if (fase !== 'station') return;
+      if (pasienSt.tempat !== 'kursi') { tutupPilihan(); return; }
+      if (!rek.temuan && !pernahSentuh) {
+        daftarAktif = 'meja';
+        bukaPilihan('Bicara dengan pasien', [
+          {id: 'salam', teks: 'Salam dan perkenalan', sudah: rek.salam, jalan: tanya('salam', 'Selamat pagi, Pak. Saya dokter muda yang bertugas hari ini.', 'salam', () => { rek.salam = true; })},
+          {id: 'identitas', teks: 'Tanyakan nama dan usia', sudah: rek.identitas, jalan: tanya('identitas', 'Boleh saya tahu nama lengkap dan usia Bapak?', 'identitas', () => { rek.identitas = true; })},
+          {id: 'keluhan', teks: 'Apa keluhannya?', sudah: sudahTanya.has('keluhan'), jalan: tanya('keluhan', 'Apa yang Bapak rasakan sehingga datang ke sini?', 'keluhan')},
+          {id: 'oldcarts', teks: 'Gali keluhan (OLDCARTS)', sudah: sudahTanya.has('oldcarts'), jalan: tanya('oldcarts', 'Sejak kapan, kapan munculnya, berapa lama, apa yang memperberat dan memperingan, seberapa berat?', 'oldcarts')},
+          {id: 'riwayat', teks: 'Riwayat penyakit, keluarga, kebiasaan', sudah: sudahTanya.has('riwayat'), jalan: tanya('riwayat', 'Apakah Bapak punya darah tinggi, kencing manis, atau sakit jantung? Di keluarga? Merokok?', 'riwayat')},
+          {id: 'resume', teks: 'Resume dan konfirmasi', sudah: sudahTanya.has('resume'), jalan: tanya('resume', 'Jadi yang Bapak alami seperti itu tadi. Apakah sudah benar, ada yang ingin ditambahkan?', 'resume')},
+          {id: 'izin', teks: 'Jelaskan pemeriksaan, minta izin', sudah: rek.izin, jalan: tanya('izin', 'Saya akan memeriksa jantung Bapak: melihat, meraba, mengetuk, dan mendengarkan dada, lalu melihat pembuluh di leher. Boleh, Pak?', 'izin', () => { rek.izin = true; })},
+          {id: 'berbaring', teks: 'Persilakan berbaring di bed', jalan: keBed},
+        ]);
         return;
       }
-      if (id.startsWith('b-')) { batasAktif = id.slice(2) as Batas; susunAlat(); return; }
-      if (id.startsWith('s-')) { aturSudut(Number(id.slice(2))); return; }
-      if (id === 'hangat') { if (!hangat) { hangat = true; rek.hangat = true; suara.gesek(0.8); toast('Diafragma stetoskop digosok sampai hangat.', 'baik'); } susunAlat(); return; }
-      if (id === 'bell') { bell = !bell; if (stet) aturBunyi(stet.p); susunAlat(); return; }
-      if (id === 'karotis') {
-        karotis = !karotis;
-        if (karotis) { sentuh(); toast('Tangan kiri meraba a. carotis dextra dengan lembut. S1 terdengar bersamaan dengan denyutnya.'); }
-        if (stet) stet.karotis = stet.karotis && karotis;
-        susunAlat(); return;
+      daftarAktif = 'meja';
+      tujuan(rek.temuan ? '' : 'Sampaikan hasil pemeriksaan');
+      bukaPilihan('Penutup', [
+        {id: 'hasil', teks: 'Sampaikan hasil pemeriksaan', sudah: !!rek.temuan, jalan: formTemuan},
+        {id: 'edukasi', teks: 'Beri edukasi', sudah: !!rek.edukasi, jalan: formEdukasi},
+        {id: 'akhiri', teks: 'Akhiri station', jalan: () => { akhiri(false); }},
+        ...(pernahSentuh && !rek.temuan ? [{id: 'bed', teks: 'Periksa lagi di bed', jalan: keBed}] : []),
+      ]);
+    }
+    async function keBed() {
+      catat('berbaring');
+      await kataDokter('Mari, Pak, silakan berbaring di bed.'); await kataPasien('baik');
+      await gelap(async () => { pasienSt.tempat = 'bed'; pasienSt.toleh = pasienSt.tolehTarget = 0; terapkanPasien(); });
+      tutupPilihan();
+      tujuan(tanganBersih ? 'Siapkan alat di meja alat' : 'Cuci tangan, lalu siapkan alat');
+      perbaruiUI();
+    }
+    async function gelap(isi: () => Promise<void> | void) {
+      ui.gelap.classList.add('tampil'); await tunggu(geraKurang() ? 10 : 450);
+      await isi();
+      await tunggu(geraKurang() ? 10 : 250); ui.gelap.classList.remove('tampil');
+    }
+
+    // pilihan bicara saat di bed
+    function bukaPilihanBed() {
+      daftarAktif = 'bed';
+      bukaPilihan('Bicara dengan pasien', [
+        ...(pasienSt.baju ? [{id: 'baju', teks: 'Mohon buka bajunya', jalan: async () => {
+          catat('baju');
+          if (!sketselTutup) rek.bukaTanpaTirai = true;
+          await kataDokter('Mohon maaf, Pak, bajunya dibuka dulu, ya.'); await kataPasien('baju');
+          await gelap(() => { pasienSt.baju = false; rek.bukaBaju = true; rek.berpakaian = false; terapkanPasien(); });
+          if (rek.bukaTanpaTirai) toast('Bentangkan sketsel sebelum pasien membuka baju.');
+        }}] : []),
+        {id: 'toleh', teks: pasienSt.tolehTarget ? 'Kepalanya lurus lagi' : 'Menoleh sedikit ke kiri', jalan: async () => {
+          catat('toleh');
+          const ke = pasienSt.tolehTarget ? 0 : 1;
+          await kataDokter(ke ? 'Pak, kepalanya menoleh sedikit ke kiri, ya.' : 'Kepalanya lurus lagi, Pak.');
+          pasienSt.tolehTarget = ke; await kataPasien(ke ? 'toleh' : 'baik');
+        }},
+        {id: 'kembali', teks: 'Selesai: berpakaian dan duduk kembali', jalan: async () => {
+          await kataDokter('Pemeriksaannya sudah selesai, Pak. Silakan berpakaian, lalu kita duduk lagi di meja.');
+          await kataPasien('baik');
+          await gelap(() => {
+            pasienSt.baju = true; pasienSt.tempat = 'kursi'; pasienSt.tolehTarget = pasienSt.toleh = 0; selimut = false;
+            rek.berpakaian = true; sketselTutup = false; stet = null; karotis = false; suara.stetoskop(null);
+            mode = 'ruang'; orbit = null; terapkanPasien();
+            pergiKe('bed');
+          });
+          await kataPasien('sudah');
+          tujuan(tanganBersih ? 'Kembali ke meja dokter' : 'Cuci tangan, lalu kembali ke meja dokter');
+        }},
+      ]);
+    }
+
+    // ---------------- cuci tangan ----------------
+    async function cuciTangan() {
+      if (sibuk) return;
+      catat('cuci'); sibuk = true;
+      const langkah = ['Telapak dengan telapak', 'Punggung tangan', 'Sela-sela jari', 'Punggung jari', 'Ibu jari diputar', 'Ujung jari di telapak'];
+      suara.gesek(geraKurang() ? 2 : 6.5, true);
+      for (let i = 0; i < 6 && hidup; i++) { rasa(`Cuci tangan ${i + 1}/6 · ${langkah[i]}`, 2000); await tunggu(geraKurang() ? 300 : 1050); }
+      sibuk = false; if (!hidup) return;
+      if (!pernahSentuh) rek.cuciSebelum = true; else rek.cuciSetelah = true;
+      tanganBersih = true;
+      rasa('Tangan bersih.', 1800);
+      if (pasienSt.tempat === 'bed' && !alatDipegang.has('stetoskop')) tujuan('Ambil alat di meja alat');
+      else if (pasienSt.tempat === 'kursi' && pernahSentuh) tujuan('Kembali ke meja dokter');
+    }
+
+    // ---------------- mode pemeriksaan ----------------
+    const urutAlat = (): Alat[] => ['lihat', 'raba', 'ketuk', 'stetoskop', 'spidol', 'penggaris'];
+    function masukPeriksa() {
+      if (!pasien || pasienSt.tempat !== 'bed') return;
+      tutupPilihan(); pandang('dada');
+      if (pasienSt.baju) toast('Minta pasien membuka baju dulu (Bicara).');
+      tujuan('');
+    }
+    function berdiri() {
+      stet = null; suara.stetoskop(null); karotis = false;
+      pergiKe('bed');
+    }
+    function pilihAlat(a: Alat) {
+      alat = a; if (a !== 'stetoskop') { stet = null; suara.stetoskop(null); }
+      if (a === 'lihat') pandang(pandangAktif === 'leher' ? 'leher' : 'dada');
+      perbaruiUI();
+    }
+    function sentuh() {
+      if (!rek.cuciSebelum && !rek.sentuhTanpaCuci) { rek.sentuhTanpaCuci = true; toast('Tanganmu belum dicuci.'); }
+      if (!rek.izin && !rek.sentuhTanpaIzin) {
+        rek.sentuhTanpaIzin = true; toast('Belum minta izin sebelum menyentuh pasien.');
+        if (!kagetSudah) { kagetSudah = true; void kataPasien('kaget'); }
       }
-      if (id === 'lepas') { lepasStetoskop(); info(''); return; }
-      if (id === 'toleh') { catat('menoleh'); menoleh = !menoleh; bicara(menoleh ? 'Pak, kepalanya menoleh sedikit ke kiri, ya.' : 'Kepalanya lurus lagi, Pak.', '“Begini, Dok?”'); susunAlat(); return; }
-      alat = id as Alat;
-      if (alat !== 'stetoskop') lepasStetoskop();
-      susunAlat();
-      const bantu: Partial<Record<Alat, string>> = {
-        palpasi: 'Raba dengan ujung jari: cari ictus cordis, lalu raba keempat area katup.',
-        perkusi: 'Ketuk berurutan dan dengarkan perubahan sonor menjadi redup.',
-        batas: 'Pilih batas yang ingin ditandai, lalu klik titik tempat bunyi berubah menjadi redup.',
-        stetoskop: 'Klik area katup untuk menempelkan stetoskop. Dengarkan beberapa detik di tiap area.',
-        vena: 'Klik lokasi vena jugularis eksterna atau interna kanan.',
-        jvp: 'Klik puncak pulsasi vena jugularis tertinggi yang terlihat.',
-      };
-      if (belajar && bantu[alat]) info(`<b>${alat[0].toUpperCase() + alat.slice(1)}</b> ${bantu[alat]}`);
+      pernahSentuh = true; rek.cuciSetelah = false; tanganBersih = false;
     }
 
-    function aturBunyi(p: Titik) {
-      const dekat = (a: Titik, skala: number) => Math.max(0, 1 - jarak(p, a) / skala);
-      const leherP = p.y < 0;
-      const umum = leherP ? 0.25 : Math.min(1, Math.max(0.15, 1.25 - jarak(p, {x: 3, y: 13}) / 18));
-      suara.stetoskop({s1: umum * (0.5 + 0.5 * dekat(kasus.ictus, 10)), s2: umum * (0.5 + 0.5 * dekat({x: 0, y: 7}, 9)), napas: 0.4 + Math.abs(p.x) / 16, bell});
-    }
+    // penanda kecil di kulit: hanya bekas tindakan pemain sendiri (titik spidol, kepala stetoskop)
+    const penanda = new THREE.Group(); scene.add(penanda);
+    const titikGeo = new THREE.CircleGeometry(0.0035, 16);
+    const tandaBatas = new Map<Batas, THREE.Mesh>();
+    const tandaVena: THREE.Mesh[] = [];
+    const spidolBahan = new THREE.MeshBasicMaterial({color: '#1e3f8a', depthTest: true, polygonOffset: true, polygonOffsetFactor: -2});
+    const pasangTitik = (hit: THREE.Intersection) => {
+      const m = new THREE.Mesh(titikGeo, spidolBahan);
+      const n = hit.normal ? hit.normal.clone().transformDirection(hit.object.matrixWorld) : new THREE.Vector3(0, 1, 0);
+      m.position.copy(hit.point).addScaledVector(n, 0.0015); m.lookAt(m.position.clone().add(n));
+      penanda.add(m); return m;
+    };
+    const kepalaStet = new THREE.Group();
+    { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.012, 28), new THREE.MeshStandardMaterial({color: '#d0d5d8', roughness: 0.2, metalness: 0.9})); d.position.y = 0.006; kepalaStet.add(d);
+      const t = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.005, 8, 24, Math.PI), new THREE.MeshStandardMaterial({color: '#1d1f22', roughness: 0.5})); t.position.set(0, 0.06, 0); t.rotation.x = Math.PI / 2; kepalaStet.add(t); }
+    kepalaStet.visible = false; scene.add(kepalaStet);
+    const cincin = new THREE.Mesh(new THREE.RingGeometry(0.006, 0.009, 24), new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true, opacity: 0.8, depthTest: false}));
+    cincin.visible = false; scene.add(cincin);
+    let cincinT = 0;
+    const jejak = (hit: THREE.Intersection) => {
+      const n = hit.normal ? hit.normal.clone().transformDirection(hit.object.matrixWorld) : new THREE.Vector3(0, 1, 0);
+      cincin.position.copy(hit.point).addScaledVector(n, 0.002); cincin.lookAt(cincin.position.clone().add(n));
+      cincin.visible = true; cincinT = performance.now();
+    };
 
-    function periksa(p: Titik) {
-      if (tampilan === 'leher') {
-        if (alat === 'vena') {
-          const hasil = tunjukVena(p);
-          const benar = hasil === 'eksterna' || hasil === 'interna';
-          if (sudut >= 30 && sudut <= 60) rek.jvpSudutBenar = true;
-          if (menoleh) rek.menoleh = true;
-          if (benar) {
-            if (!rek.vena) rek.vena = salahVena ? 'benar-setelah-salah' : 'benar';
-            pasang(p, '#2f55c8', true);
-            info(`<b>Vena jugularis ${hasil}</b> ${hasil === 'eksterna' ? 'Superfisial, menyilang m. sternocleidomastoideus.' : 'Di bawah m. sternocleidomastoideus; yang terlihat adalah pulsasinya.'}`);
-          } else {
-            salahVena++;
-            info(hasil === 'kiri' ? '<b>Sisi kiri</b> Pemeriksa berdiri di kanan pasien: nilai vena jugularis <b>dextra</b>.' : belajar ? '<b>Bukan vena jugularis</b> VJE menyilang m. sternocleidomastoideus; pulsasi VJI di antara dua kepala otot itu, di atas klavikula.' : '<b>Lokasi ditunjuk</b>');
-          }
-          return;
-        }
-        if (alat === 'jvp') {
-          if (sudut >= 30 && sudut <= 60) rek.jvpSudutBenar = true;
-          if (menoleh) rek.menoleh = true;
-          const pk = puncakJvp(kasus, sudut);
-          if (pk.y === null) { info(`<b>Puncak pulsasi tidak tampak</b> ${esc(pk.teks)}`); return; }
-          const h = Math.round(tinggiVertikal(p.y, sudut) * 2) / 2;
-          rek.jvpUkur = h;
-          pasang(p, '#c8892f', true);
-          let teks = `<b>Tinggi vertikal titik ini terhadap angulus sterni ${h.toFixed(1)} cm</b>`;
-          if (belajar) {
-            const benar = Math.abs(p.y - pk.y) < 1.2;
-            teks += benar ? ' Tepat di puncak pulsasi.' : ` Puncak pulsasi sebenarnya ${p.y < pk.y ? 'lebih rendah' : 'lebih tinggi'}. Perhatikan gerakan di dasar leher kanan.`;
-          }
-          info(teks);
-          return;
-        }
+    function periksa(p: Titik, hit: THREE.Intersection) {
+      const diLeher = p.y < -0.5;
+      if (alat === 'lihat') {
+        rasa(diLeher ? 'Amati leher kanan: cari denyut halus di atas klavikula.' : 'Amati bentuk dada, kesimetrisan, dan gerak napas.');
         return;
       }
-      if (p.y < -0.5) { info('<b>Leher</b> Untuk menilai vena jugularis, pilih “Periksa JVP di leher” di menu pasien.'); return; }
-      if (alat === 'palpasi') {
-        sentuh(); tahap('palpasi');
+      if (alat === 'raba') {
+        sentuh(); jejak(hit);
+        if (diLeher) { rasa(rabaan(p)); return; }
+        tahap('palpasi');
         const h = palpasi(kasus, p);
         if (h.ictus) rek.ictusDitemukan = true;
         if (h.katup && !rek.palpasiKatup.includes(h.katup)) rek.palpasiKatup.push(h.katup);
-        pasang(p, h.ictus ? '#1C5B41' : '#5c8f75');
-        const tambahan = h.katup && !h.teks.includes('Area katup') ? ` Area katup ${AREA_KATUP[h.katup].nama.toLowerCase()}: tidak ada thrill atau heaving.` : '';
-        info(`<b>Palpasi${belajar ? ` · ${esc(namaLokasi(p))}` : ''}</b> ${esc(h.teks)}${tambahan}`);
+        rasa(h.ictus || h.teks.startsWith('Ada') ? `${h.teks} ${rabaan(p)}` : `${rabaan(p)} ${h.teks}`);
         return;
       }
-      if (alat === 'perkusi') {
-        sentuh(); tahap('perkusi'); rek.ketukan++;
+      if (alat === 'ketuk') {
+        sentuh(); jejak(hit);
+        if (diLeher) { rasa('Leher tidak diperkusi.'); return; }
+        tahap('perkusi'); rek.ketukan++;
         const b = perkusi(kasus, p);
         suara.ketuk(b);
-        pasang(p, b === 'redup' ? '#6b7b8c' : b === 'timpani' ? '#b9a24a' : '#f4f4ef');
-        const teks: Record<string, string> = {sonor: 'Sonor', redup: 'Redup', timpani: 'Timpani', tulang: 'Ketukan di atas tulang, bunyinya tidak bisa dinilai'};
-        info(`<b>${teks[b]}</b>${belajar ? ` · ${esc(namaLokasi(p))}` : ''}`);
+        rasa({sonor: 'Sonor', redup: 'Redup', timpani: 'Timpani', tulang: 'Ketukan di atas tulang, bunyinya tidak bisa dinilai'}[b], 1800);
         return;
       }
-      if (alat === 'batas') {
-        sentuh(); tahap('perkusi');
+      if (alat === 'spidol') {
+        sentuh();
+        if (diLeher) {
+          const hasil = tunjukVena(p);
+          if (pasienSt.sudut >= 30 && pasienSt.sudut <= 60) rek.jvpSudutBenar = true;
+          if (pasienSt.tolehTarget) rek.menoleh = true;
+          tandaVena.push(pasangTitik(hit)); if (tandaVena.length > 4) penanda.remove(tandaVena.shift()!);
+          if (hasil === 'eksterna' || hasil === 'interna') { if (!rek.vena) rek.vena = salahVena ? 'benar-setelah-salah' : 'benar'; }
+          else salahVena++;
+          rasa('Titik vena ditandai.', 1800);
+          return;
+        }
+        tahap('perkusi');
         const benar = jarak(p, kasus.batas[batasAktif]) <= 2.3;
         if (benar) { if (!rek.batasBenar.includes(batasAktif)) rek.batasBenar.push(batasAktif); rek.batasSalah = rek.batasSalah.filter(b => b !== batasAktif); }
         else { rek.batasBenar = rek.batasBenar.filter(b => b !== batasAktif); if (!rek.batasSalah.includes(batasAktif)) rek.batasSalah.push(batasAktif); }
-        const lama = tandaBatas.get(batasAktif); if (lama) pasien.remove(lama);
-        const warna: Record<Batas, string> = {kanan: '#c0392b', atas: '#8e44ad', bawah: '#d35400'};
-        tandaBatas.set(batasAktif, pasang(p, warna[batasAktif], true, false));
-        info(`<b>${NAMA_BATAS[batasAktif]} ditandai</b>${belajar ? (benar ? ` Tepat: ${esc(kasus.batasTeks[batasAktif])}.` : ` Belum tepat. Lanjutkan perkusi sampai bunyi sonor berubah menjadi redup.`) : ` di ${esc(namaLokasi(p))}`}`);
+        const lama = tandaBatas.get(batasAktif); if (lama) penanda.remove(lama);
+        tandaBatas.set(batasAktif, pasangTitik(hit));
+        rasa(`${NAMA_BATAS[batasAktif]} ditandai.`, 1800);
+        return;
+      }
+      if (alat === 'penggaris') {
+        if (!diLeher) { rasa('Penggaris dipakai untuk mengukur JVP di leher.'); return; }
+        if (pasienSt.sudut >= 30 && pasienSt.sudut <= 60) rek.jvpSudutBenar = true;
+        if (pasienSt.tolehTarget) rek.menoleh = true;
+        const h = Math.round(tinggiVertikal(p.y, pasienSt.sudut) * 2) / 2;
+        rek.jvpUkur = h;
+        rasa(`Penggaris: titik ini ${h.toFixed(1)} cm di atas angulus sterni (tegak lurus).`, 5000);
         return;
       }
       if (alat === 'stetoskop') {
+        if (diLeher) { rasa('Letakkan stetoskop di dada.'); return; }
         sentuh(); tahap('auskultasi');
-        if (!hangat && !rek.stetoskopDingin) { rek.stetoskopDingin = true; bicara(null, '“Aduh, dingin, Dok!”'); }
-        stet = {p, area: areaKatup(p), mulai: suara.sekarang(), karotis, dikredit: false};
-        kepalaStet.visible = true; kepalaStet.position.copy(posisiLokal(p.x, p.y, 0.002)); kepalaStet.lookAt(posisiLokal(p.x, p.y, 1)); kepalaStet.rotateX(Math.PI / 2);
-        aturBunyi(p);
-        info(`<b>Mendengarkan${belajar ? ` · ${esc(namaLokasi(p))}` : ''}</b> <span class="s3-dengar"><i></i></span>`);
+        if (!hangat && !rek.stetoskopDingin) { rek.stetoskopDingin = true; void kataPasien('dingin'); }
+        stet = {p, area: areaKatup(p), mulai: suara.sekarang(), dikredit: false};
+        const n = hit.normal ? hit.normal.clone().transformDirection(hit.object.matrixWorld) : new THREE.Vector3(0, 1, 0);
+        kepalaStet.visible = true; kepalaStet.position.copy(hit.point); kepalaStet.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+        const dekat = (a: Titik, skala: number) => Math.max(0, 1 - jarak(p, a) / skala);
+        const umum = Math.min(1, Math.max(0.12, 1.25 - jarak(p, {x: 3, y: 13}) / 18));
+        suara.stetoskop({s1: umum * (0.5 + 0.5 * dekat(kasus.ictus, 10)), s2: umum * (0.5 + 0.5 * dekat({x: 0, y: 7}, 9)), napas: 0.4 + Math.abs(p.x) / 16, bell: false});
+        rasa('Mendengarkan…', 30000);
       }
     }
 
-    // ---------- formulir penutup ----------
-    function modal(html: string, kirim: (f: HTMLFormElement) => void) {
-      tutupPanel();
-      ui.layar.innerHTML = `<form class="s3-kartu s3-form">${html}<div class="s3-tombol-baris"><button type="button" class="s3-tombol" data-batal>Batal</button><button class="s3-tombol utama">Sampaikan</button></div></form>`;
-      ui.layar.hidden = false;
-      const f = ui.layar.querySelector('form')!;
-      f.querySelector('[data-batal]')!.addEventListener('click', () => { ui.layar.hidden = true; ui.layar.innerHTML = ''; });
-      f.addEventListener('submit', e => { e.preventDefault(); kirim(f); ui.layar.hidden = true; ui.layar.innerHTML = ''; });
-      f.querySelector<HTMLElement>('input')?.focus();
+    // ---------------- penutup: hasil dan edukasi (di meja dokter) ----------------
+    function formulir(html: string, kirim: (f: HTMLFormElement) => Promise<void>) {
+      return new Promise<void>(selesai => {
+        tutupPilihan();
+        ui.layar.innerHTML = `<form class="s3-kartu s3-form">${html}<div class="s3-tombol-baris"><button type="button" class="s3-tombol" data-batal>Batal</button><button class="s3-tombol utama">Sampaikan</button></div></form>`;
+        ui.layar.hidden = false;
+        const f = ui.layar.querySelector('form')!;
+        f.querySelector('[data-batal]')!.addEventListener('click', () => { ui.layar.hidden = true; ui.layar.innerHTML = ''; selesai(); });
+        f.addEventListener('submit', async e => { e.preventDefault(); ui.layar.hidden = true; await kirim(f); ui.layar.innerHTML = ''; selesai(); });
+      });
     }
-    function formTemuan() {
-      modal(`<h2>Sampaikan hasil pemeriksaan</h2><p class="s3-kecil">Pilih temuanmu. Pasien akan mendengar ringkasan dengan bahasa awam.</p>
+    const formTemuan = () => formulir(`<h2>Sampaikan hasil pemeriksaan</h2>
         ${PERTANYAAN_TEMUAN.map(q => `<fieldset><legend>${esc(q.label)}</legend>${q.pilihan.map(p => `<label class="s3-opsi"><input type="radio" name="${q.id}" value="${p.id}" ${rek.temuan?.[q.id] === p.id ? 'checked' : ''} required><span>${esc(p.teks)}</span></label>`).join('')}</fieldset>`).join('')}`,
-      f => {
+      async f => {
         const d = new FormData(f); rek.temuan = Object.fromEntries(PERTANYAAN_TEMUAN.map(q => [q.id, String(d.get(q.id) || '')]));
-        const abnormal = rek.temuan.kesimpulan === 'kardiomegali';
-        bicara(abnormal ? 'Dari pemeriksaan, jantung Bapak tampaknya membesar. Kami perlu pemeriksaan lanjutan seperti rontgen dada dan rekam jantung.' : 'Hasil pemeriksaan jantung Bapak dalam batas normal: bentuk dada normal, letak dan ukuran jantung normal, bunyi jantung teratur.', abnormal ? '“Oh begitu, Dok. Baik, saya ikuti.”' : '“Syukurlah, Dok.”');
+        const besar = rek.temuan.kesimpulan === 'kardiomegali';
+        await kataDokter(besar ? 'Dari pemeriksaan, jantung Bapak kesannya membesar. Bapak perlu pemeriksaan lanjutan seperti rontgen dada, rekam jantung, dan USG jantung.' : 'Hasil pemeriksaan jantung Bapak dalam batas normal. Tapi keluhan nyeri dadanya tetap perlu diperiksa lebih lanjut, misalnya dengan rekam jantung.');
+        await kataPasien('hasil');
       });
-    }
-    function formEdukasi() {
-      modal(`<h2>Edukasi untuk pasien</h2><p class="s3-kecil">Pilih semua edukasi yang sesuai untuk pasien ini.</p>
+    const formEdukasi = () => formulir(`<h2>Edukasi untuk pasien</h2><p class="s3-kecil">Pilih semua yang sesuai.</p>
         <fieldset>${PILIHAN_EDUKASI.map(p => `<label class="s3-opsi"><input type="checkbox" name="e" value="${p.id}" ${rek.edukasi?.includes(p.id) ? 'checked' : ''}><span>${esc(p.teks)}</span></label>`).join('')}</fieldset>`,
-      f => {
+      async f => {
         rek.edukasi = new FormData(f).getAll('e').map(String);
-        bicara('Bapak perlu menjaga pola makan, tidak merokok, kontrol tekanan darah, dan kontrol ke dokter untuk pemeriksaan lanjutan.', '“Baik, Dok. Terima kasih banyak.”');
+        await kataDokter('Bapak perlu menjaga pola makan, tidak merokok, rutin kontrol tekanan darah, dan kontrol ke dokter untuk pemeriksaan lanjutan.');
+        await kataPasien('edukasi');
       });
-    }
 
-    // ---------- selesai dan hasil ----------
-    const konfirmasiSelesai = () => {
-      tutupPanel();
-      ui.layar.innerHTML = `<div class="s3-kartu"><h2>Akhiri station?</h2><p>Pastikan pasien sudah berpakaian, tanganmu sudah dicuci, dan hasil serta edukasi sudah disampaikan.</p>
-        <div class="s3-tombol-baris"><button type="button" class="s3-tombol" data-lanjut>Lanjutkan</button><button type="button" class="s3-tombol utama" data-akhiri>Akhiri dan lihat nilai</button></div></div>`;
+    // ---------------- jeda, selesai, nilai ----------------
+    function jeda() {
+      if (fase === 'selesai' || fase === 'baca') return;
+      jedaMulai = performance.now();
+      ui.layar.innerHTML = `<div class="s3-kartu s3-jedakartu"><h2>Jeda</h2>
+        <button type="button" class="s3-tombol utama besar" data-lanjut>Lanjutkan</button>
+        ${fase === 'station' ? '<button type="button" class="s3-tombol" data-akhiri>Akhiri station dan lihat nilai</button>' : ''}
+        <button type="button" class="s3-tombol" data-menu>Ganti pasien atau mode</button>
+        <button type="button" class="s3-tombol" data-keluar>Keluar</button></div>`;
       ui.layar.hidden = false;
-      ui.layar.querySelector('[data-lanjut]')!.addEventListener('click', () => { ui.layar.hidden = true; ui.layar.innerHTML = ''; });
-      ui.layar.querySelector('[data-akhiri]')!.addEventListener('click', () => akhiri(false));
-    };
-    on(ui.selesai, 'click', konfirmasiSelesai);
+      const lanjut = () => { totalJeda += performance.now() - jedaMulai; jedaMulai = 0; ui.layar.hidden = true; ui.layar.innerHTML = ''; };
+      ui.layar.querySelector('[data-lanjut]')!.addEventListener('click', lanjut);
+      ui.layar.querySelector('[data-akhiri]')?.addEventListener('click', () => { lanjut(); akhiri(false); });
+      ui.layar.querySelector('[data-menu]')!.addEventListener('click', menu);
+      ui.layar.querySelector('[data-keluar]')!.addEventListener('click', keluar);
+    }
+    on(ui.jeda, 'click', jeda);
 
-    function akhiri(waktuHabis: boolean) {
-      if (selesai) return;
-      selesai = true; lepasStetoskop(); tutupPanel();
-      rek.bajuTerbukaAkhir = !baju;
+    async function akhiri(waktuHabis: boolean) {
+      if (fase === 'selesai') return;
+      fase = 'selesai'; stet = null; suara.stetoskop(null); tutupPilihan();
+      rek.bajuTerbukaAkhir = !pasienSt.baju;
+      ui.hotbar.hidden = ui.aksi.hidden = ui.jeda.hidden = ui.tujuan.hidden = true;
+      if (waktuHabis) await kataPenguji('Waktu habis. Terima kasih, silakan keluar.', 'p_habis');
+      if (!hidup) return;
       const h = nilai(rek, kasus);
-      ui.alat.hidden = true; ui.info.hidden = true; ui.karotis.hidden = true; ui.petunjuk.hidden = true; ui.selesai.hidden = true;
       const titik = (n: number) => `<span class="s3-skor" aria-label="${n} dari 3">${[0, 1, 2].map(i => `<i class="${i < n ? 's3-penuh' : ''}"></i>`).join('')}</span>`;
       ui.layar.innerHTML = `<div class="s3-kartu s3-hasil">
-        <p class="s3-kecil">${waktuHabis ? 'Waktu habis. ' : ''}${esc(kasus.judul)} · ${belajar ? 'mode belajar' : 'mode ujian'}</p>
+        <p class="s3-eyebrow">${waktuHabis ? 'Waktu habis · ' : ''}${esc(kasus.pasien)} · ${latihan ? 'latihan' : 'ujian'}</p>
         <div class="s3-nilai"><b>${h.total}<small>/${h.maks}</small></b><span class="rating ${h.rating.toLowerCase()}">${h.rating}</span><span>${h.persen}%</span></div>
         <p class="s3-kecil">Global rating di sini perkiraan dari persentase, bukan keputusan penguji.</p>
-        <h2>Pembahasan kasus</h2><p>${esc(kasus.catatan)}</p>
+        <h2>Pembahasan</h2><p>${esc(kasus.catatan)}</p>
         <h2>Nilai per item checklist</h2>
         <ol class="s3-item">${h.items.map(i => `<li><div><span>${i.no}. ${esc(i.teks)}</span>${titik(i.skor)}</div>${i.catatan.length ? `<ul>${i.catatan.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>
-        <div class="s3-tombol-baris"><button type="button" class="s3-tombol" data-menu>Ganti kasus atau mode</button><button type="button" class="s3-tombol utama" data-ulang>Ulangi kasus ini</button></div>
+        <div class="s3-tombol-baris"><button type="button" class="s3-tombol" data-menu>Ganti pasien atau mode</button><button type="button" class="s3-tombol utama" data-ulang>Ulangi</button></div>
       </div>`;
-      ui.layar.hidden = false;
-      ui.layar.scrollTop = 0;
-      ui.layar.querySelector('[data-ulang]')!.addEventListener('click', () => mainkan(kasus, belajar));
+      ui.layar.hidden = false; ui.layar.scrollTop = 0;
+      ui.layar.querySelector('[data-ulang]')!.addEventListener('click', () => mainkan(kasus));
       ui.layar.querySelector('[data-menu]')!.addEventListener('click', menu);
     }
 
-    function gambarCeklis() {
-      if (!belajar || ui.ceklis.hidden) return;
-      const h = nilai(rek, kasus);
-      ui.ceklis.innerHTML = `<h2>Checklist berjalan <span>${h.total}/${h.maks}</span></h2><ol>${h.items.map(i => `<li class="n${i.skor}"><span>${esc(i.teks)}</span><b>${i.skor}</b></li>`).join('')}</ol>`;
+    // ---------------- HUD ----------------
+    function perbaruiUI() {
+      const periksaMode = mode === 'periksa' && fase === 'station';
+      ui.hotbar.hidden = !periksaMode;
+      if (periksaMode) {
+        ui.hotbar.innerHTML = urutAlat().filter(a => alatDipegang.has(a)).map((a, i) => `<button type="button" data-alat="${a}" ${a === alat ? 'aria-pressed="true"' : ''}><kbd>${i + 1}</kbd>${NAMA_ALAT[a]}</button>`).join('');
+        ui.hotbar.querySelectorAll<HTMLButtonElement>('[data-alat]').forEach(b => b.addEventListener('click', () => pilihAlat(b.dataset.alat as Alat)));
+      }
+      let aksi = '';
+      const t = (id: string, teks: string, aktif = false) => `<button type="button" data-a="${id}" ${aktif ? 'aria-pressed="true"' : ''}>${teks}</button>`;
+      if (periksaMode) {
+        if (alat === 'lihat') aksi += t('v-dada', 'Atas dada', pandangAktif === 'dada') + t('v-depan', 'Dari kaki bed', pandangAktif === 'depan') + t('v-tangensial', 'Sejajar dada', pandangAktif === 'tangensial') + t('v-leher', 'Leher', pandangAktif === 'leher');
+        if (alat === 'stetoskop') aksi += t('hangat', hangat ? 'Sudah hangat' : 'Hangatkan', hangat) + t('karotis', 'Raba karotis', karotis);
+        if (alat === 'spidol') aksi += (['kanan', 'atas', 'bawah'] as Batas[]).map(b => t(`b-${b}`, {kanan: 'Batas kanan', atas: 'Batas atas', bawah: 'Batas kiri-bawah'}[b], batasAktif === b)).join('');
+        if (alat === 'penggaris' || alat === 'spidol') aksi += t('v-leher', 'Leher', pandangAktif === 'leher') + t('v-dada', 'Dada', pandangAktif === 'dada');
+        aksi += `<span class="s3-seg" aria-label="Sandaran bed">${[0, 30, 45, 60].map(s => t(`s-${s}`, `${s}°`, pasienSt.sudut === s)).join('')}</span>`;
+        aksi += t('bicara', 'Bicara') + t('berdiri', 'Berdiri');
+      } else if (fase === 'station' && posisi === 'bed' && pasienSt.tempat === 'bed' && mode === 'ruang') {
+        aksi += t('periksa', 'Periksa pasien') + t('bicara', 'Bicara');
+      } else if (fase === 'station' && duduk && pasienSt.tempat === 'kursi' && ui.pilihan.hidden) {
+        aksi += t('bicara-meja', 'Bicara');
+      }
+      ui.aksi.innerHTML = aksi; ui.aksi.hidden = !aksi;
+      ui.aksi.querySelectorAll<HTMLButtonElement>('[data-a]').forEach(b => b.addEventListener('click', () => tombolAksi(b.dataset.a!)));
+    }
+    function tombolAksi(id: string) {
+      if (sibuk && id !== 'berdiri') return;
+      if (id.startsWith('v-')) { pandang(id.slice(2) as Pandang); if (id === 'v-depan' || id === 'v-tangensial') { const j = id === 'v-depan' ? 'depan' : 'tangensial'; tahap('inspeksi'); if (!rek.inspeksi.includes(j)) rek.inspeksi.push(j); } return; }
+      if (id.startsWith('b-')) { batasAktif = id.slice(2) as Batas; perbaruiUI(); return; }
+      if (id.startsWith('s-')) { pasienSt.sudut = Number(id.slice(2)); catat('bed'); perbaruiUI(); setTimeout(() => { if (mode === 'periksa') pandang(pandangAktif); }, geraKurang() ? 0 : 900); return; }
+      if (id === 'hangat') { if (!hangat) { hangat = true; rek.hangat = true; suara.gesek(0.9); rasa('Diafragma digosok di telapak tangan sampai hangat.', 2200); } perbaruiUI(); return; }
+      if (id === 'karotis') { karotis = !karotis; if (karotis) { sentuh(); rasa('Jari kiri meraba a. carotis kanan. Denyutnya terasa bersamaan dengan S1.', 3500); } perbaruiUI(); return; }
+      if (id === 'bicara') { if (ui.pilihan.hidden) bukaPilihanBed(); else tutupPilihan(); return; }
+      if (id === 'bicara-meja') { bukaPilihanMeja(); perbaruiUI(); return; }
+      if (id === 'berdiri') { berdiri(); return; }
+      if (id === 'periksa') masukPeriksa();
     }
 
-    // ---------- ukuran dan loop ----------
+    // ---------------- ukuran dan loop ----------------
     const ro = new ResizeObserver(() => {
       const w = ui.kanvas.clientWidth, h = ui.kanvas.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h;
-      camera.fov = w < h ? 72 : 60; camera.updateProjectionMatrix();
+      camera.fov = w < h ? 74 : 62; camera.updateProjectionMatrix();
     });
     ro.observe(ui.kanvas);
 
-    let raf = 0, sebelum = performance.now(), tCeklis = 0;
+    const mulaiBaca = performance.now();
+    bacaSelesaiPada = mulaiBaca + BACA_DETIK * 1000;
+    tampilSoal();
+    let raf = 0, sebelum = performance.now();
     const tmpQ = new THREE.Quaternion();
     const loop = () => {
       raf = requestAnimationFrame(loop);
       const now = performance.now(), dt = Math.min(0.05, (now - sebelum) / 1000); sebelum = now;
       const ease = (a: number, b: number, k: number) => a + (b - a) * Math.min(1, dt * k);
-      const gerak = geraKurang() ? 1000 : 4;
+      const cepat = geraKurang() ? 1000 : 3;
 
-      // bed, kepala, selimut, tirai, baju
-      sudutTampil = ease(sudutTampil, sudut, gerak);
-      sandaran.rotation.z = -(sudutTampil * Math.PI) / 180;
-      toleh = ease(toleh, menoleh ? 1 : 0, gerak);
-      kepala.rotation.x = -0.6 * toleh;
-      selimutLipat.visible = !selimut; selimutNaik.visible = selimut;
-      tiraiTampil = ease(tiraiTampil, tirai ? 1 : 0, gerak);
-      tiraiMesh.scale.x = 0.12 + 0.88 * tiraiTampil; tiraiMesh.position.z = 0.15 + 1.3 * tiraiTampil;
-      bajuGrup.visible = baju;
+      // baca soal
+      if (fase === 'baca') {
+        const sisa = Math.max(0, (bacaSelesaiPada - now) / 1000);
+        const s = ui.layar.querySelector<HTMLElement>('[data-sisa]'), b = ui.layar.querySelector<HTMLElement>('[data-bar]');
+        if (s) s.textContent = mmss(Math.ceil(sisa));
+        if (b) b.style.width = `${(1 - sisa / BACA_DETIK) * 100}%`;
+        if (sisa <= 0) void bel();
+      }
+      // tanda tangan
+      if (ttdMulai > 0) {
+        const f = Math.min(1, (now - ttdMulai) / (TTD_DETIK * 1000));
+        gambarTtd(ruang.daftarHadir.kanvas, ruang.daftarHadir.yTabel, 3, f); ruang.daftarHadir.tex.needsUpdate = true;
+        if (f >= 1) void selesaiTtd();
+      }
+      // pintu, sketsel
+      ruang.pintu.rotation.y = ease(ruang.pintu.rotation.y, ruang.pintu.userData.buka ? -1.45 : 0, cepat);
+      sketselF = ease(sketselF, sketselTutup ? 1 : 0, cepat); aturSketsel(ruang.sketsel, sketselF);
 
-      // berjalan
-      if (tampilan === 'ruang' && !tween && !selesai) {
-        const maju = (+tombolTekan.has('w') || +tombolTekan.has('arrowup')) - (+tombolTekan.has('s') || +tombolTekan.has('arrowdown'));
-        const samping = (+tombolTekan.has('d') || +tombolTekan.has('arrowright')) - (+tombolTekan.has('a') || +tombolTekan.has('arrowleft'));
+      // pasien: sandaran dan toleh
+      if (pasien && pasienSt.tempat === 'bed') {
+        const s0 = pasienSt.sudutTampil, t0 = pasienSt.toleh;
+        pasienSt.sudutTampil = ease(pasienSt.sudutTampil, pasienSt.sudut, cepat);
+        pasienSt.toleh = ease(pasienSt.toleh, pasienSt.tolehTarget, cepat);
+        if (Math.abs(s0 - pasienSt.sudutTampil) > 0.01 || Math.abs(t0 - pasienSt.toleh) > 0.001) terapkanPasien();
+      }
+      ruang.sandaran.rotation.z = -(pasienSt.sudutTampil * Math.PI) / 180;
+      if (penguji && fase !== 'baca') {
+        const arah = camera.position.clone().sub(penguji.tulang('head').getWorldPosition(new THREE.Vector3()));
+        const yaw = Math.atan2(arah.x, arah.z) - (KURSI.penguji.yaw + Math.PI);
+        const sudutBaca = Math.atan2(Math.sin(yaw), Math.cos(yaw)) * 180 / Math.PI;
+        tolehKepala(penguji, fase === 'ttd' || duduk ? Math.max(-60, Math.min(60, sudutBaca)) : 25, fase === 'station' && !duduk ? 18 : 0);
+      }
+
+      // berjalan bebas
+      if (mode === 'ruang' && !tween && !sibuk && fase !== 'selesai' && fase !== 'baca') {
+        const maju = (+tombol.has('w') || +tombol.has('arrowup')) - (+tombol.has('s') || +tombol.has('arrowdown'));
+        const samping = (+tombol.has('d') || +tombol.has('arrowright')) - (+tombol.has('a') || +tombol.has('arrowleft'));
         if (maju || samping) {
-          const v = new THREE.Vector3(samping, 0, -maju).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), fp.yaw).multiplyScalar(1.5 * dt);
-          const p = fp.pos.clone().add(v);
-          p.x = Math.min(2.3, Math.max(-2.3, p.x)); p.z = Math.min(2.05, Math.max(-1.85, p.z));
-          if (p.x > -1.2 && p.x < 1.1 && Math.abs(p.z) < 0.62) p.z = Math.sign(p.z || 1) * 0.62; // tidak menembus bed
-          fp.pos.copy(p);
-          tutupPanel();
+          const v = new THREE.Vector3(samping, 0, -maju).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), fp.yaw).multiplyScalar(1.4 * dt);
+          const p = fp.pos.clone().add(v); p.y = 1.6;
+          const dalam = fase === 'station' || fase === 'ttd';
+          p.x = Math.min(RUANG.xMax - 0.25, Math.max(RUANG.xMin + 0.25, p.x));
+          p.z = dalam ? Math.min(RUANG.zMax - 0.3, Math.max(RUANG.zMin + 0.3, p.z)) : Math.max(RUANG.zMax + 0.4, Math.min(RUANG.zMax + 2.5, p.z));
+          if (fase === 'masuk' && p.z < RUANG.zMax + 0.5 && Math.abs(p.x - 1.35) < 0.45) { masuk(); return; }
+          const di = (q: THREE.Vector3) => ruang.rintangan.some(b => q.x > b.min.x - 0.2 && q.x < b.max.x + 0.2 && q.z > b.min.y - 0.2 && q.z < b.max.y + 0.2);
+          if (!di(p)) { fp.pos.copy(p); posisi = 'bebas'; duduk = false; tutupPilihan(); perbaruiUI(); }
         }
       }
 
-      // kamera
-      if (tween) {
+      // kamera (dibekukan oleh skrip uji lewat globalThis.__beku)
+      if ((globalThis as unknown as {__beku?: boolean}).__beku) { /* kamera diatur dari luar */ } else if (tween) {
         const k = Math.min(1, (now - tween.t0) / tween.lama), s = k * k * (3 - 2 * k);
         camera.position.lerpVectors(tween.dari, tween.ke, s);
         tmpQ.slerpQuaternions(tween.qDari, tween.qKe, s); camera.quaternion.copy(tmpQ);
-        if (k >= 1) { const f = tween.selesai; tween = null; f?.(); }
-      } else if (orbit && tampilan !== 'ruang') {
-        const o = posisiOrbit()!; camera.position.copy(o.p); camera.lookAt(o.target);
+        if (k >= 1) { const f = tween.selesai; tween = null; if (mode === 'ruang') { const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); fp.yaw = e.y; fp.pitch = e.x; } f?.(); }
+      } else if (orbit && mode === 'periksa') {
+        camera.position.setFromSphericalCoords(orbit.jarak, Math.PI / 2 - orbit.elev, orbit.azim).add(orbit.target); camera.lookAt(orbit.target);
       } else {
         camera.position.copy(fp.pos); camera.rotation.set(fp.pitch, fp.yaw, 0, 'YXZ');
       }
 
-      // denyut: ictus cordis, vena jugularis, napas
+      // denyut: ictus, JVP, napas (lewat shader kulit)
       suara.tick();
-      const tNow = suara.sekarang(), fase = tNow - suara.s1Terakhir, per = suara.periode;
-      const ictus = Math.exp(-(((fase - 0.07) / 0.05) ** 2));
-      const napas = Math.sin(((now / 1000) % 4) / 4 * Math.PI * 2);
-      const P = dadaGeo.attributes.position as THREE.BufferAttribute;
-      for (let n = 0; n < P.count; n++) {
-        const y = cmVert[n].y;
-        P.setY(n, dasarY[n] + (y > 0 ? 0.0012 * napas * Math.min(1, y / 15) : 0));
+      const tNow = suara.sekarang(), faseD = tNow - suara.s1Terakhir, per = suara.periode;
+      if (pasien) {
+        const u = pasien.seragam;
+        u.ictusAmp.value = 0.0028 * Math.exp(-(((faseD - 0.07) / 0.05) ** 2));
+        u.napas.value = 0.0035 * Math.sin(((now / 1000) % 4) / 4 * Math.PI * 2) * (pasienSt.tempat === 'bed' ? 1 : 0.6);
+        const pk = puncakJvp(kasus, pasienSt.sudutTampil);
+        const jug = pasien.landmark.jugularis.y;
+        const tutupKlavikula = pk.y === null && Math.sin(pasienSt.sudutTampil * Math.PI / 180) >= 0.2 && !pk.teks.includes('telinga');
+        const atas = pk.y ?? (tutupKlavikula ? 0.5 : -12.5);
+        const fv = ((faseD + 0.12) % per) / per;
+        const gel = Math.exp(-(((fv - 0.03) / 0.05) ** 2)) + 0.7 * Math.exp(-(((fv - 0.45) / 0.07) ** 2));
+        u.jvp.value.set(-0.029, jug + 0.002, jug - atas / 100, pasienSt.tempat === 'bed' && !tutupKlavikula ? 0.0022 * (0.3 + gel) : 0);
       }
-      for (const [n, w] of vIctus) P.setY(n, P.getY(n) + 0.0022 * w * ictus);
-      const pk = puncakJvp(kasus, sudutTampil);
-      const atas = pk.y ?? (Math.sin((sudutTampil * Math.PI) / 180) < 0.2 ? -12.5 : 0.5);
-      const faseVena = ((fase + 0.12) % per) / per; // gelombang a sebelum S1, v saat akhir sistole
-      const gel = Math.exp(-(((faseVena - 0.03) / 0.05) ** 2)) + 0.7 * Math.exp(-(((faseVena - 0.45) / 0.07) ** 2));
-      for (const n of vJvp) {
-        const y = cmVert[n].y, x = cmVert[n].x;
-        if (y < atas) continue;
-        const tepi = Math.cos(((x + 2.9) / 1.0) * Math.PI / 2) ** 2;
-        const ujung = Math.min(1, (y - atas) / 1.2);
-        P.setY(n, P.getY(n) + 0.0016 * tepi * ujung * (0.35 + gel));
-      }
-      for (const [n, w] of vVje) if (cmVert[n].y >= atas) P.setY(n, P.getY(n) + 0.0011 * w * (0.8 + 0.2 * gel));
-      P.needsUpdate = true; dadaGeo.computeVertexNormals();
+      if (cincin.visible && now - cincinT > 600) cincin.visible = false;
 
-      // stetoskop: hitung lama mendengarkan di area katup
-      if (stet) {
-        stet.karotis = stet.karotis || karotis;
+      // stetoskop
+      if (stet && !sibuk) {
         const lama = tNow - stet.mulai;
-        const bar = ui.info.querySelector<HTMLElement>('.s3-dengar i');
-        if (bar) bar.style.width = `${Math.min(100, (lama / DENGAR_DETIK) * 100)}%`;
         if (!stet.dikredit && lama >= DENGAR_DETIK) {
           stet.dikredit = true;
           if (stet.area) {
             if (!rek.auskultasi.includes(stet.area)) rek.auskultasi.push(stet.area);
             if (karotis && !rek.denganKarotis.includes(stet.area)) rek.denganKarotis.push(stet.area);
           }
-          const deskripsi = stet.area ? `Area ${AREA_KATUP[stet.area].nama.toLowerCase()}: S1 dan S2 tunggal, reguler, ${kasus.nadi}×/menit, tidak ada bising${stet.area === 'mitral' || stet.area === 'trikuspid' ? '; S1 lebih keras dari S2' : '; S2 lebih keras dari S1'}.` : 'Bunyi jantung terdengar lebih jauh di sini. Pindahkan stetoskop ke area katup.';
-          info(`<b>${stet.area ? `Area ${AREA_KATUP[stet.area].nama}` : 'Mendengarkan'}</b> ${belajar ? esc(deskripsi) : 'Dengarkan S1, S2, irama, dan ada tidaknya bising.'}`);
+          const dasar = stet.area === 'aorta' || stet.area === 'pulmonal';
+          rasa(stet.area ? `S1 dan S2 tunggal, reguler, ${kasus.nadi}×/menit, tidak ada bising. ${dasar ? 'S2 lebih keras.' : 'S1 lebih keras.'}` : 'Bunyi jantung terdengar samar dan jauh.', 6000);
         }
-      }
-      if (karotis && tampilan === 'dada') ui.karotis.classList.toggle('denyut', fase >= 0 && fase < 0.14);
+      } else if (kepalaStet.visible && !stet) kepalaStet.visible = false;
 
-      // waktu
-      const sisa = Math.max(0, MENIT * 60 - (now - mulaiWaktu) / 1000);
-      if (!selesai) {
-        ui.waktu.textContent = mmss(sisa);
-        ui.waktu.classList.toggle('mepet', sisa <= 180);
-        if (sisa <= 180 && !peringatan3) { peringatan3 = true; toast('Sisa waktu 3 menit.', 'saran'); }
-        if (sisa <= 0) akhiri(true);
-        if (now - tCeklis > 800) { tCeklis = now; gambarCeklis(); }
+      // waktu station
+      if (fase === 'station' && !jedaMulai) {
+        const sisa = Math.max(0, MENIT * 60 - (now - mulaiStation - totalJeda) / 1000);
+        ui.jam.textContent = mmss(sisa);
+        ui.jam.classList.toggle('mepet', sisa <= 180);
+        if (sisa <= 180 && !peringatan3) { peringatan3 = true; void kataPenguji('Waktu tinggal tiga menit.', 'p_3menit'); }
+        if (sisa <= 0) void akhiri(true);
       }
 
       renderer.render(scene, camera);
     };
     raf = requestAnimationFrame(loop);
 
-    // pegangan untuk tes otomatis (hanya mode pengembangan)
+    // pegangan uji otomatis (hanya mode pengembangan)
     if ((import.meta as unknown as {env?: {DEV?: boolean}}).env?.DEV) (akar as unknown as {__s3: unknown}).__s3 = {
-      rek, cuci: cuciTangan, tirai: aturTirai, layar: (x: number, y: number) => {
-        const v = keDunia(posisiLokal(x, y)).project(camera); const r = kanvasEl.getBoundingClientRect();
-        return {x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height};
-      },
+      rek, siap, st: pasienSt, kamera: camera, orang: () => ({pasien, penguji}), terapkan: () => terapkanPasien(),
+      fase: () => fase, lewatiBaca: () => { bacaSelesaiPada = 0; }, masuk, ttd: tandaTangan, pergiKe, cuci: cuciTangan, ambil, masukPeriksa, pilihAlat, pandang,
+      sketsel: (v: boolean) => { sketselTutup = v; }, selimut: () => { selimut = true; rek.selimut = true; terapkanPasien(); },
+      aksi: tombolAksi, pilihMeja: bukaPilihanMeja, pilihBed: bukaPilihanBed,
+      layar: (x: number, y: number) => { const v = keDunia(pasien!, {x, y}).pos.project(camera); const r = kanvasEl.getBoundingClientRect(); return {x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height}; },
     };
 
-    // posisi awal
     camera.position.copy(fp.pos); camera.rotation.set(fp.pitch, fp.yaw, 0, 'YXZ');
-    if (belajar) toast('Mulai dengan menyapa pasien: klik pasien di bed.', 'saran');
+    void siap.then(() => perbaruiUI());
 
     return {
       hentikan() {
-        selesai = true;
+        hidup = false; fase = 'selesai';
         cancelAnimationFrame(raf); ro.disconnect(); pembersih.forEach(f => f());
-        clearTimeout(tToast); clearTimeout(tGelembung);
-        suara.tutup();
-        scene.traverse(o => {
-          const m = o as THREE.Mesh;
-          m.geometry?.dispose();
-          const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
-          for (const x of mats) { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); }
-        });
-        texBantu.dispose(); texKulit.dispose();
+        clearTimeout(tToast); clearTimeout(tRasa);
+        audioAktif?.pause(); suara.tutup();
+        pasien?.buang(); penguji?.buang(); ruang.buang();
+        titikGeo.dispose(); spidolBahan.dispose(); bahanProksi.dispose(); proksiPasien.geometry.dispose(); proksiPenguji.geometry.dispose();
         renderer.dispose(); renderer.domElement.remove();
-        ui.label.hidden = true; ui.gelembung.hidden = true; ui.panel.hidden = true; ui.toast.className = 's3-toast';
+        for (const e of [ui.label, ui.sub, ui.pilihan, ui.rasa, ui.aksi, ui.hotbar, ui.jam, ui.tujuan, ui.jeda]) e.hidden = true;
+        ui.toast.className = 's3-toast'; ui.gelap.classList.remove('tampil');
       },
     };
   }

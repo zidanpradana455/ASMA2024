@@ -31,6 +31,9 @@ export const VJI = {x: -2.9, yBawah: -0.5}; // pulsasi v. jugularis interna, di 
 /** Selisih kedalaman (cm) antara permukaan angulus sterni dan vena di dasar leher. Penyederhanaan untuk prototipe. */
 const KOREKSI_KEDALAMAN = 4.5;
 
+/** Ucapan pasien yang punya rekaman suara. */
+export type Ucapan = 'salam' | 'identitas' | 'keluhan' | 'oldcarts' | 'riwayat' | 'resume' | 'izin' | 'baik' | 'baju' | 'toleh' | 'dingin' | 'hasil' | 'edukasi' | 'kaget' | 'sudah';
+
 export type Kasus = {
   id: string;
   judul: string;
@@ -44,7 +47,9 @@ export type Kasus = {
   batas: Record<Batas, Titik>;
   batasTeks: Record<Batas, string>;
   jvpCm: number; // tinggi vertikal kolom vena terhadap angulus sterni
-  dialog: Record<string, string>;
+  /** Awalan berkas suara pasien di public/sim3d/jantung/suara (mis. 'j' → j_salam.mp3). */
+  suara: string;
+  dialog: Record<Ucapan, string>;
   jawaban: Record<string, string>; // id pertanyaan temuan -> id pilihan yang benar
   catatan: string; // pembahasan singkat di layar hasil
 };
@@ -63,13 +68,23 @@ export const KASUS: Kasus[] = [
     batas: {kanan: {x: -GARIS.parasternal, y: SIC[4]}, atas: {x: GARIS.parasternal, y: SIC[2]}, bawah: {x: 9.5, y: SIC[5]}},
     batasTeks: {kanan: 'SIC 4 linea parasternal dextra', atas: 'SIC 2 linea parasternal sinistra', bawah: 'SIC 5 linea midclavicularis sinistra'},
     jvpCm: 2,
+    suara: 'j',
     dialog: {
-      salam: '“Selamat pagi juga, Dok.”',
-      identitas: '“Nama saya Joko Santoso, Dok. Umur 42 tahun.”',
-      keluhan: '“Dada saya sering nyeri, Dok, seperti ketindihan. Sampai ke bahu dan lengan kiri.”',
-      oldcarts: '“Sudah dua minggu, Dok. Munculnya waktu angkat material, lima menitan, hilang kalau istirahat. Nyerinya kira-kira 6 dari 10.”',
-      riwayat: '“Tensi saya katanya agak tinggi tapi jarang kontrol. Bapak saya meninggal karena serangan jantung. Saya merokok sebungkus sehari.”',
-      resume: '“Iya Dok, sudah benar semua.”',
+      salam: 'Selamat pagi juga, Dok.',
+      identitas: 'Nama saya Joko Santoso, Dok. Umur 42 tahun.',
+      keluhan: 'Dada saya sering nyeri, Dok, seperti ketindihan. Sampai ke bahu dan lengan kiri.',
+      oldcarts: 'Sudah dua minggu, Dok. Munculnya waktu angkat material, lima menitan, hilang kalau istirahat. Nyerinya kira-kira 6 dari 10.',
+      riwayat: 'Tensi saya katanya agak tinggi tapi jarang kontrol. Bapak saya meninggal karena serangan jantung. Saya merokok sebungkus sehari.',
+      resume: 'Iya Dok, sudah benar semua.',
+      izin: 'Iya, Dok, silakan.',
+      baik: 'Baik, Dok.',
+      baju: 'Baik, Dok… sebentar, saya buka dulu.',
+      toleh: 'Begini, Dok?',
+      dingin: 'Aduh, dingin, Dok!',
+      hasil: 'Oh, begitu ya, Dok. Jadi saya masih perlu diperiksa lagi?',
+      edukasi: 'Baik, Dok, saya ikuti. Terima kasih, Dok.',
+      kaget: 'Lho… mau diperiksa apa, Dok?',
+      sudah: 'Sudah, Dok.',
     },
     jawaban: {bentuk: 'normal', ictus: 'sic5', batas: 'normal', bunyi: 'normal', jvp: 'normal', kesimpulan: 'normal-lanjut'},
     catatan: 'Pemeriksaan fisik jantung dan JVP dalam batas normal. Keluhan nyeri dada saat aktivitas tetap perlu pemeriksaan lanjutan (mis. EKG) walaupun pemeriksaan fisik normal.',
@@ -87,13 +102,23 @@ export const KASUS: Kasus[] = [
     batas: {kanan: {x: -GARIS.parasternal, y: SIC[4]}, atas: {x: GARIS.parasternal, y: SIC[2]}, bawah: {x: 13.5, y: SIC[6]}},
     batasTeks: {kanan: 'SIC 4 linea parasternal dextra', atas: 'SIC 2 linea parasternal sinistra', bawah: 'SIC 6, dua jari lateral linea midclavicularis sinistra'},
     jvpCm: 2.5,
+    suara: 's',
     dialog: {
-      salam: '“Pagi, Dok.”',
-      identitas: '“Slamet Riyadi, Dok. Umur saya 58.”',
-      keluhan: '“Saya gampang ngos-ngosan, Dok, apalagi kalau naik tangga.”',
-      oldcarts: '“Sudah tiga bulanan, makin lama makin berat. Sekarang naik satu lantai saja harus berhenti. Tidur masih bisa pakai satu bantal.”',
-      riwayat: '“Saya darah tinggi sudah sepuluh tahun, Dok, obatnya sering lupa diminum. Di keluarga tidak ada sakit jantung. Sudah berhenti merokok.”',
-      resume: '“Betul, Dok.”',
+      salam: 'Pagi, Dok.',
+      identitas: 'Slamet Riyadi, Dok. Umur saya 58.',
+      keluhan: 'Saya gampang ngos-ngosan, Dok, apalagi kalau naik tangga.',
+      oldcarts: 'Sudah tiga bulanan, makin lama makin berat. Sekarang naik satu lantai saja harus berhenti. Tidur masih bisa pakai satu bantal.',
+      riwayat: 'Saya darah tinggi sudah sepuluh tahun, Dok, obatnya sering lupa diminum. Di keluarga tidak ada sakit jantung. Sudah berhenti merokok.',
+      resume: 'Betul, Dok.',
+      izin: 'Iya, Dok, silakan.',
+      baik: 'Baik, Dok.',
+      baju: 'Baik, Dok… sebentar, saya buka dulu.',
+      toleh: 'Begini, Dok?',
+      dingin: 'Wah, dingin, Dok.',
+      hasil: 'Jantung saya membesar, Dok? Terus saya harus bagaimana?',
+      edukasi: 'Iya, Dok, saya akan rajin minum obat. Terima kasih, Dok.',
+      kaget: 'Lho… mau diperiksa apa, Dok?',
+      sudah: 'Sudah, Dok.',
     },
     jawaban: {bentuk: 'normal', ictus: 'sic6', batas: 'lateral', bunyi: 'normal', jvp: 'normal', kesimpulan: 'kardiomegali'},
     catatan: 'Ictus cordis bergeser ke SIC 6, dua jari lateral linea midclavicularis sinistra, dan batas kiri-bawah jantung ikut melebar: kesan pembesaran jantung. S1–S2 reguler tanpa bising, JVP normal. Perlu pemeriksaan lanjutan (foto toraks, EKG, ekokardiografi) dan rujukan.',
@@ -180,10 +205,9 @@ export function perkusi(k: Kasus, p: Titik): BunyiPerkusi {
 export function palpasi(k: Kasus, p: Titik): {teks: string; ictus: boolean; katup?: AreaKatup} {
   const katup = URUTAN_KATUP.find(a => jarak(p, AREA_KATUP[a].titik) <= 2.2);
   const dIctus = jarak(p, k.ictus);
-  if (dIctus <= 2) return {ictus: true, katup, teks: `Teraba pulsasi ictus cordis di sini, diameter ±2 cm, ${k.ictusKuatAngkat ? 'kuat angkat' : 'tidak kuat angkat'}. Tidak ada thrill.`};
-  if (dIctus <= 4.5) return {ictus: false, katup, teks: 'Pulsasi terasa samar di tepi jari. Persempit area perabaan dan geser sedikit.'};
-  if (katup) return {ictus: false, katup, teks: `Area katup ${AREA_KATUP[katup].nama.toLowerCase()}: tidak teraba thrill maupun heaving.`};
-  return {ictus: false, teks: 'Tidak teraba pulsasi, thrill, atau heaving di sini.'};
+  if (dIctus <= 2) return {ictus: true, katup, teks: `Teraba pulsasi ictus cordis di bawah ujung jari, diameter ±2 cm, ${k.ictusKuatAngkat ? 'kuat angkat' : 'tidak kuat angkat'}.`};
+  if (dIctus <= 4.5) return {ictus: false, katup, teks: 'Ada denyut samar di tepi jari.'};
+  return {ictus: false, katup, teks: 'Tidak teraba thrill maupun heaving.'};
 }
 
 /** Area katup terdekat dalam radius toleransi. */
@@ -191,13 +215,25 @@ export function areaKatup(p: Titik, toleransi = 2.2): AreaKatup | undefined {
   return URUTAN_KATUP.find(a => jarak(p, AREA_KATUP[a].titik) <= toleransi);
 }
 
-/** Nama perkiraan lokasi (SIC dan garis) untuk titik di dada, dipakai di mode belajar. */
-export function namaLokasi(p: Titik): string {
-  if (p.y < 0) return p.x < 0 ? 'leher kanan' : 'leher kiri';
-  const sic = Object.entries(SIC).reduce((a, [n, y]) => Math.abs(y - p.y) < Math.abs(a.y - p.y) ? {n: +n, y} : a, {n: 1, y: SIC[1]});
-  const ax = Math.abs(p.x), sisi = p.x < 0 ? 'dextra' : 'sinistra';
-  const garis = ax < 1.5 ? 'linea midsternalis' : ax < 6 ? `linea parasternalis ${sisi}` : ax < 12.5 ? `linea midclavicularis ${sisi}` : `linea axillaris anterior ${sisi}`;
-  return Math.abs(sic.y - p.y) > 1.6 ? `sekitar iga, dekat SIC ${sic.n} ${garis}` : `SIC ${sic.n} ${garis}`;
+/** Apa yang teraba ujung jari di suatu titik: dipakai untuk menghitung sela iga sendiri.
+ *  Sengaja tidak menyebut nomor iga atau sela iga. */
+export function rabaan(p: Titik): string {
+  const ax = Math.abs(p.x);
+  if (p.y < -0.6) return ax < 1.5 ? 'Teraba trakea di garis tengah leher.' : 'Teraba otot leher yang lunak.';
+  if (p.y < 1.2) return ax < 2.2 ? 'Teraba lekukan di atas tulang dada (incisura jugularis).' : ax < 14 ? 'Teraba tulang selangka (klavikula).' : 'Teraba bahu.';
+  if (ax < 2) {
+    if (Math.abs(p.y - ANGULUS_STERNI.y) < 1.1) return 'Teraba tonjolan melintang pada tulang dada.';
+    if (p.y > 25) return 'Teraba dinding perut yang lunak.';
+    if (p.y > 22.5) return 'Teraba ujung bawah tulang dada yang lancip.';
+    return 'Teraba tulang dada (sternum).';
+  }
+  // iga ke-k (k ≥ 1) melintang di y ≈ 3,5k − 1,75; sela iga di antaranya
+  const batasBawah = 25 + Math.min(4, ax * 0.12);
+  if (p.y > batasBawah) return ax < 10 ? 'Teraba tepi lengkung iga, di bawahnya perut yang lunak.' : 'Teraba dinding perut samping.';
+  if (ax > 17) return 'Teraba iga di sisi dada, dekat ketiak.';
+  const posisiIga = (p.y + 1.75) / 3.5;
+  const dekat = Math.abs(posisiIga - Math.round(posisiIga)) * 3.5;
+  return dekat < 0.75 ? 'Teraba tulang iga yang keras.' : 'Teraba sela iga: cekungan lunak di antara dua iga.';
 }
 
 /** Posisi (y) puncak pulsasi vena jugularis di permukaan leher untuk sudut sandaran tertentu.

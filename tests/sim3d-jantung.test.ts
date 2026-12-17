@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {AREA_KATUP, KASUS, areaKatup, palpasi, perkusi, puncakJvp, tinggiVertikal, tunjukVena} from '../src/sim3d/jantung/kasus';
+import {AREA_KATUP, KASUS, areaKatup, palpasi, perkusi, puncakJvp, rabaan, tinggiVertikal, tunjukVena} from '../src/sim3d/jantung/kasus';
 import {nilai, rekamanBaru, rekamanSempurna} from '../src/sim3d/jantung/skor';
 
 test('simulasi 3D jantung: rekaman sempurna mendapat 45/45 di semua kasus', () => {
@@ -52,4 +52,23 @@ test('simulasi 3D jantung: JVP mengikuti sudut sandaran', () => {
   assert.equal(tunjukVena({x: -4.4, y: -6}), 'eksterna');
   assert.equal(tunjukVena({x: -2.9, y: -3}), 'interna');
   assert.equal(tunjukVena({x: 2.9, y: -3}), 'kiri');
+});
+
+test('simulasi 3D jantung: perabaan membantu menghitung sela iga tanpa menyebut nomornya', () => {
+  assert.match(rabaan({x: 0, y: 5}), /tonjolan melintang/); // angulus sterni
+  assert.match(rabaan({x: 0, y: 0.2}), /incisura jugularis/);
+  assert.match(rabaan({x: 6, y: 0.5}), /klavikula/);
+  // sela iga 2 (y = 7) di parasternal: cekungan; iga 3 (y = 8,75): tulang
+  assert.match(rabaan({x: 3.5, y: 7}), /sela iga/);
+  assert.match(rabaan({x: 3.5, y: 8.75}), /tulang iga/);
+  for (let y = -10; y <= 30; y += 0.5) for (const x of [-12, -4, 0, 4, 9, 14]) assert.doesNotMatch(rabaan({x, y}), /\d/, `rabaan menyebut angka di ${x},${y}`);
+  for (const k of KASUS) for (const p of [{x: 3.5, y: 7}, {x: -3.5, y: 7}, {x: 3.5, y: 14}, {x: 9, y: 17.5}]) assert.doesNotMatch(palpasi(k, p).teks, /katup|aorta|pulmonal|trikuspid|mitral|SIC/i);
+});
+
+test('simulasi 3D jantung: setiap ucapan pasien dan penguji punya berkas suara', async () => {
+  const {existsSync} = await import('node:fs');
+  const dir = new URL('../public/sim3d/jantung/suara/', import.meta.url);
+  for (const k of KASUS) for (const u of Object.keys(k.dialog)) assert.ok(existsSync(new URL(`${k.suara}_${u}.mp3`, dir)), `${k.suara}_${u}.mp3`);
+  for (const f of ['p_masuk', 'p_ttd', 'p_mulai', 'p_3menit', 'p_habis']) assert.ok(existsSync(new URL(`${f}.mp3`, dir)), f);
+  for (const f of ['pasien.glb', 'penguji.glb']) assert.ok(existsSync(new URL(`../${f}`, dir)), f);
 });

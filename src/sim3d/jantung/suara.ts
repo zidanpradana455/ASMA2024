@@ -148,5 +148,12 @@ export class Suara {
     s.connect(f).connect(g).connect(this.master); s.start(t); s.stop(t + durasi + 0.05);
   }
 
+  /** Bel pergantian station: dua nada logam yang meluruh. */
+  bel() {
+    const c = this.ctx; if (!c) return;
+    const t = c.currentTime + 0.02;
+    for (const [f, g] of [[880, 0.28], [1320, 0.12], [2210, 0.06]] as const) this.nada(t, f, f * 0.995, 2.2, g, this.master);
+  }
+
   tutup() { void this.ctx?.close(); this.ctx = null; }
 }

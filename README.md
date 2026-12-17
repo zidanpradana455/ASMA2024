@@ -65,7 +65,9 @@ public/checklist/          PDF checklist asli yang dibuka di viewer
 src/pages/Latihan.tsx      dashboard, halaman latihan, sumber
 src/pages/Home.tsx         beranda (landing page, gerakan gulir)
 src/pages/Materials.tsx    arsip per angkatan
-src/sim3d/jantung/         simulasi 3D jantung: kasus & anatomi (kasus.ts), nilai 15 item checklist (skor.ts), suara sintetis, scene (game.ts)
+src/sim3d/jantung/         simulasi 3D jantung: kasus & anatomi (kasus.ts), nilai 15 item checklist (skor.ts), ruang OSCE (ruang.ts), model manusia (manusia.ts), suara sintetis, alur station (game.ts)
+public/sim3d/jantung/      model pasien & penguji (GLB) dan suara dialog (mp3)
+scripts/sim3d/             perakit model manusia dari aset MakeHuman
 docs/                      bahan konten (mis. daftar alat per stase)
 tests/                     tes data, rute, skor, dan kecocokan konten
 ```
@@ -83,6 +85,11 @@ Peer OSCE KKD 1 memakai contoh checklist OSCE Semester 1 2026, satu checklist pe
 Pretest, materi, dan simulasi ditulis per skill di `content-src/konten/<skill>.json` (aturan isi di README folder itu) lalu digabung dengan `node scripts/import-konten.mjs`. Konten ini murni untuk latihan dan tidak perlu ditinjau dosen; catatan pengecekannya ada di `docs/tinjauan-konten/`.
 
 Skill yang sama dipakai di semua kurikulum yang merujuknya, jadi konten cukup ditulis sekali. Stase baru cukup ditambahkan di `src/data/osce/curricula.ts`.
+
+## Aset simulasi 3D
+
+- Model pasien dan penguji (`public/sim3d/jantung/*.glb`) dirakit oleh `scripts/sim3d/bangun_manusia.py` dari aset MakeHuman 1.1 (mesh dasar, target, rangka, rambut, pakaian, tekstur kulit). Aset MakeHuman dirilis dengan pengecualian CC0, jadi bebas dipakai tanpa atribusi; kredit tetap dicantumkan di menu simulasi. Cara mengunduh sumbernya ada di kepala skrip.
+- Suara dialog (`public/sim3d/jantung/suara/*.mp3`) dibuat dengan ElevenLabs. Bunyi jantung, perkusi, bel, dan stetoskop disintesis langsung di browser (`suara.ts`).
 
 ## Tema
 
